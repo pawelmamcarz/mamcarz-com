@@ -236,9 +236,9 @@ const task9ProtectedContentHashes = Object.freeze({
   "en/case-studies/index.html": "b6bfc26d540b8c07aef366815ab29d96ed1bb3ee6a949e97ba1129c3bb7e58af",
   "wiedza/index.html": "19a2600559581b0daaa8b55bc0ee5ef41cde09dcfdf1f4c93af716faf2b4b592",
   "en/wiedza/index.html": "722ace8014252a519a2ed8317012bdbf3e3c9e974b23947a837fa6ff78f7a35d",
-  "wystapienia/index.html": "692fccf2d1671afd21d81161501e1a84a9aa592d99d8616f1ba7cae086e45ef3",
-  "en/wystapienia/index.html": "92bea1421e0a93d8b39d44c821e1ea792e623f0b80b0cb1c506bbe4af88ac33a",
-  "procurement-2026/index.html": "11eb46ed658f123d26351c1c93c80e81bd94f22288f3e131ce3bd65e71d137ca"
+  "wystapienia/index.html": "fe2c090d5971c835ba749b1b99bdef7768ce7843b56937f5e8ad2b61ccf7377b",
+  "en/wystapienia/index.html": "17c011125aa573516cd23f9960a9d92c908cf7ee9b59c4c3aa12ab66b57c0fda",
+  "procurement-2026/index.html": "e2c21f0c7360e831c3eefa9f439d070505143d91cf55eae410091f7a19418171"
 });
 
 const task9ShellCopy = Object.freeze({
@@ -7068,6 +7068,8 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   const text = await readFile(resolve("llms-full.txt"), "utf8");
   const requiredLines = [
     "# Paweł Mamcarz: approved public fact index",
+    "- [conference.safe_space_summit_2026.program] Safe Space Summit 2026 took place on 19 November at the PKO Bank Polski Rotunda in Warsaw. The programme listed Michał Kociankowski and me as presenters of a calculator that helps identify organisational risks when people stay silent about mistakes.",
+    "- [foundation.nowe_przestrzenie.member] I am a member of Fundacja Nowe Przestrzenie.",
     "- [hero.experience_years] 25+ years of procurement experience.",
     "- [career.all_for_one.title] Sales Director",
     "- [career.apsolut.title] Associate Partner, CEE Region",
@@ -7079,7 +7081,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "e20edee41299e09d594e2972b063aceea1de70c0cfbad912a83fa1c0fb321570",
+    "5b861e815f433cc46019f8442266accdc9764887baf2b89cbb238575ce58c932",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7360,8 +7362,7 @@ function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
     const lastmod = ["/", "/en/", "/case-studies/", "/en/case-studies/", "/o-mnie/", "/en/o-mnie/"].includes(entry.route) ? "2026-11-23"
-      : ["/wystapienia/", "/en/wystapienia/"].includes(entry.route) ? "2026-11-20"
-      : ["/prywatnosc/", "/en/prywatnosc/"].includes(entry.route) ? "2026-10-27"
+      : ["/wystapienia/", "/en/wystapienia/", "/prywatnosc/", "/en/prywatnosc/", "/procurement-2026/", "/diagrams/diagram2_ariba"].includes(entry.route) ? "2026-11-30"
       : entry.route.startsWith("/diagrams/") ? "2026-09-04" : "2026-10-31";
     return `<url><loc>https://mamcarz.com${entry.route}</loc>${links}<lastmod>${lastmod}</lastmod></url>`;
   });
