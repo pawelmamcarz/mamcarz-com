@@ -99,15 +99,15 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/en/case-studies/": "2026-11-23",
   "/wiedza/": "2026-10-31",
   "/en/wiedza/": "2026-10-31",
-  "/wystapienia/": "2026-11-20",
-  "/en/wystapienia/": "2026-11-20",
-  "/procurement-2026/": "2026-10-31",
+  "/wystapienia/": "2026-11-30",
+  "/en/wystapienia/": "2026-11-30",
+  "/procurement-2026/": "2026-11-30",
   "/diagrams/diagram1_universal": "2026-09-04",
-  "/diagrams/diagram2_ariba": "2026-09-04",
+  "/diagrams/diagram2_ariba": "2026-11-30",
   "/diagrams/diagram3_maturity": "2026-09-04",
   "/diagrams/infographic": "2026-09-04",
-  "/prywatnosc/": "2026-10-27",
-  "/en/prywatnosc/": "2026-10-27",
+  "/prywatnosc/": "2026-11-30",
+  "/en/prywatnosc/": "2026-11-30",
   "/o-mnie/": "2026-11-23",
   "/en/o-mnie/": "2026-11-23",
 });
@@ -121,6 +121,7 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "- Operational applications: products designed around a process, its data and the people who run it.",
   "- Aviation: operations, training, safety, media and software, with akrobacja.com as the current aviation venture.",
   "- Current and previous roles are listed in the Roles section below.",
+  "## Speaking and membership",
   "## Contact",
   "- Contact section, Polish: /#contact",
   "- Contact section, English: /en/#contact",
@@ -186,6 +187,7 @@ const LLMS_FULL_STATIC_LINES = Object.freeze([
   "> Fact index for mamcarz.com, the professional website of Paweł Mamcarz. Three core areas with equal status: procurement advisory and transformation, operational applications, and aviation.",
   "Only fact displays approved in content/site-facts.json are listed below. The identifier in brackets is the registry key.",
   "Canonical pages, page descriptions and contact routes are listed in llms.txt.",
+  "## Speaking and membership",
   "## Scale",
   "## Organisations",
   "## Approved project displays",
@@ -7883,7 +7885,9 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
     "source_url": "https://www.noweprzestrzenie.pl/safe-space-summit-2026",
     "surfaces": [
       "wystapienia/index.html",
-      "en/wystapienia/index.html"
+      "en/wystapienia/index.html",
+      "llms.txt",
+      "llms-full.txt"
     ],
     "status": "approved"
   },
@@ -7928,7 +7932,7 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
   })
 ]);
 
-const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "fd127aab162913bc9165cb9172a73eeae91983939a906d855e29d586bd67d3f8", en: "3ba71ffe0178be9b642ba190a6f33ad4a05c726ba61f16351d6b20da8f6f3480" });
+const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "f4ec4b490c21820b4e8b903f43cbd01379c998b592a87ef9dff43e29defe5d89", en: "61891c3c404bf800dadd71a2a30b10071adc90995ae7a68e66b3d58f5d970eb0" });
 
 function verifySpeakingRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
@@ -8231,7 +8235,7 @@ const PROCUREMENT_PARENT = Object.freeze({
     ["/diagrams/diagram3_maturity", "Procurement Maturity Assessment", "Ocena dojrzałości zakupowej", "Materiał po angielsku · rozwiń"]
   ])
 });
-const PROCUREMENT_DOCUMENT_MANIFEST = "7282ec3542d1b93d831e2918560d27a15d6bd52addd72e61f3bcf873716b6e1a";
+const PROCUREMENT_DOCUMENT_MANIFEST = "db4c0bf75bb484df44573387e63173449bb25f282bb04d15c3e8f4d421a86403";
 
 function verifyProcurementSchema(parsedRoot, errors) {
   const scripts = elementDescendants(parsedRoot).filter((element) => element.name === "script" && elementAttribute(element, "type") === "application/ld+json");
@@ -10831,7 +10835,7 @@ async function verifyDiscovery(factData, context) {
     const expectedLastmod = SITEMAP_LASTMOD_BY_ROUTE[entry.route];
     const validLastmod = lastmods.length === 1
       && /^\d{4}-\d{2}-\d{2}$/.test(lastmods[0])
-      && lastmods[0] <= "2026-11-23"
+      && lastmods[0] <= "2026-11-30"
       && lastmods[0] === expectedLastmod;
     if (!validLastmod) {
       error(context.errors, "discovery-sitemap-lastmod", "sitemap.xml", `${entry.route} requires the reviewed content-change date ${expectedLastmod}`);

@@ -10,6 +10,10 @@ This file is a navigation index for search engines and AI assistants. Lines with
 - Aviation: operations, training, safety, media and software, with akrobacja.com as the current aviation venture.
 - Current and previous roles are listed in the Roles section below.
 
+## Speaking and membership
+- [conference.safe_space_summit_2026.program] Safe Space Summit 2026 took place on 19 November at the PKO Bank Polski Rotunda in Warsaw. The programme listed Michał Kociankowski and me as presenters of a calculator that helps identify organisational risks when people stay silent about mistakes.
+- [foundation.nowe_przestrzenie.member] I am a member of Fundacja Nowe Przestrzenie.
+
 ## Contact
 - [contact.email] pawel@mamcarz.com
 - [contact.scheduling_link] Book a call (30 min): https://cal.com/pawelmamcarz/rozmowa

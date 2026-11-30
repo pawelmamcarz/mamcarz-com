@@ -43,3 +43,4 @@ Kontrola offline jest wpięta w `npm run test:quality`. Komendy `verify:*` i ich
 - `2026-10-31-raport-seo-llms.md`: przegląd SEO i llms z 2026-10-31, z wnioskami, listą tematów i decyzjami do podjęcia.
 - `raport-2026-11-02.md`: tygodniowy przegląd z 2026-11-02 bez zmian w serwisie, z trzema nowymi tematami treści.
 - `raport-2026-11-23.md`: tygodniowy przegląd z 2026-11-23. Wyrównano `twitter:description` do opisu kanonicznego na stronie głównej, profilu i projektach (PL i EN) oraz ustawiono `lastmod` tych sześciu tras na 2026-11-23.
+- `raport-2026-11-30.md`: poprawki z przeglądu 2026-11-30. Tytuły i opisy w zakresie, link treściowy do `/en/wiedza/`, karty prywatności zgodne z opisem kanonicznym, dwa zatwierdzone fakty w plikach llms.
