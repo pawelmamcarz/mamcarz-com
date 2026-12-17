@@ -38,7 +38,7 @@ const unsupportedLlmsFullClauses = Object.freeze([
 // These exact stylesheet bytes received the Task 10 browser, viewport and interaction review.
 // Without a browser engine, a partial cascade model is unsound: any CSS byte change must trigger
 // renewed visual/cascade review followed by an explicit digest baseline refresh.
-const TASK10_REVIEWED_CSS_SHA256 = "6ccc15e44ff32228ae712640f728298f236d4a25f8ebf8a918540ebd3ed8e82c";
+const TASK10_REVIEWED_CSS_SHA256 = "824ed401582ddba3790bf52c360403421ae1666c65d2ddf325123890ca550f9a";
 const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com"});
 
 function approvedPublicationAnchor(anchor) {
@@ -75,6 +75,8 @@ export const PUBLIC_PAGES = Object.freeze([
   Object.freeze({ file: "en/prywatnosc/index.html", route: "/en/prywatnosc/", lang: "en", pair: "/prywatnosc/", schema: Object.freeze(["WebPage"]) }),
   Object.freeze({ file: "o-mnie/index.html", route: "/o-mnie/", lang: "pl", pair: "/en/o-mnie/", schema: Object.freeze(["WebPage"]) }),
   Object.freeze({ file: "en/o-mnie/index.html", route: "/en/o-mnie/", lang: "en", pair: "/o-mnie/", schema: Object.freeze(["WebPage"]) }),
+  Object.freeze({ file: "neuroscience-design/index.html", route: "/neuroscience-design/", lang: "pl", pair: "/en/neuroscience-design/", schema: Object.freeze(["WebPage"]) }),
+  Object.freeze({ file: "en/neuroscience-design/index.html", route: "/en/neuroscience-design/", lang: "en", pair: "/neuroscience-design/", schema: Object.freeze(["WebPage"]) }),
   Object.freeze({ file: "procurement-2026/index.html", route: "/procurement-2026/", lang: "pl", pair: null, schema: Object.freeze(["Article"]) }),
   Object.freeze({ file: "diagrams/diagram1_universal.html", route: "/diagrams/diagram1_universal", lang: "en", pair: null, schema: Object.freeze(["CreativeWork"]) }),
   Object.freeze({ file: "diagrams/diagram2_ariba.html", route: "/diagrams/diagram2_ariba", lang: "en", pair: null, schema: Object.freeze(["CreativeWork"]) }),
@@ -108,8 +110,10 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/diagrams/infographic": "2026-09-04",
   "/prywatnosc/": "2026-11-30",
   "/en/prywatnosc/": "2026-11-30",
-  "/o-mnie/": "2026-11-23",
-  "/en/o-mnie/": "2026-11-23",
+  "/o-mnie/": "2026-12-17",
+  "/en/o-mnie/": "2026-12-17",
+  "/neuroscience-design/": "2026-12-17",
+  "/en/neuroscience-design/": "2026-12-17",
 });
 
 const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
@@ -148,6 +152,8 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Projects, knowledge and speaking",
   "- [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.",
   "- [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.",
+  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interface review, payment example and project repository.",
+  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interface review, payment example and project repository.",
   "- [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.",
@@ -1508,7 +1514,7 @@ export function validatePresentationIndexOccurrences(entries = PRESENTATION_INDE
   return diagnostics;
 }
 
-const PLAN3_ARTIFACT_FILES = new Set(PUBLIC_PAGES.slice(19).map(({ file }) => file));
+const PLAN3_ARTIFACT_FILES = new Set(PUBLIC_PAGES.filter(({ file }) => file.startsWith("diagrams/")).map(({ file }) => file));
 const PLAN3_VALID_SCOPES = new Set(["all", "facts", "foundation", "home", "pages", "metadata", "discovery", "seo"]);
 const PLAN3_REJECTED_COPY = Object.freeze([
   /\u2014/u,
@@ -7340,6 +7346,8 @@ const SERVICE_PUBLIC_SURFACE_CONTRACT = Object.freeze([
   "en/index.html",
   "o-mnie/index.html",
   "en/o-mnie/index.html",
+  "neuroscience-design/index.html",
+  "en/neuroscience-design/index.html",
   "aplikacje-operacyjne/index.html",
   "en/aplikacje-operacyjne/index.html",
   "lotnictwo/index.html",
@@ -10835,7 +10843,7 @@ async function verifyDiscovery(factData, context) {
     const expectedLastmod = SITEMAP_LASTMOD_BY_ROUTE[entry.route];
     const validLastmod = lastmods.length === 1
       && /^\d{4}-\d{2}-\d{2}$/.test(lastmods[0])
-      && lastmods[0] <= "2026-11-30"
+      && lastmods[0] <= "2026-12-17"
       && lastmods[0] === expectedLastmod;
     if (!validLastmod) {
       error(context.errors, "discovery-sitemap-lastmod", "sitemap.xml", `${entry.route} requires the reviewed content-change date ${expectedLastmod}`);

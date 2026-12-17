@@ -170,3 +170,37 @@ test('SEO report flags metadata, heading, alt, em dash and llms drift', async ()
   assert.ok(llms.errors.some((item) => item.includes(page.route)));
   assert.ok(llms.errors.some((item) => item.includes('/missing/')));
 });
+
+test('both profiles lead to the localised Neuroscience Design example and its public sources', async () => {
+  const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
+  const { facts } = JSON.parse(await readFile('content/site-facts.json', 'utf8'));
+  const project = facts.filter(fact => fact.id.startsWith('portfolio.neuroscience_design'));
+  for (const [lang, prefix, other] of [['pl', '', '/en'], ['en', '/en', '']]) {
+    const profilePath = `${prefix}/o-mnie/index.html`.slice(1);
+    const route = `${prefix}/neuroscience-design/`;
+    const projectPath = route.slice(1) + 'index.html';
+    const profile = await readFile(profilePath, 'utf8');
+    const section = profile.match(/<section\b[^>]*id="neuroscience-design"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section?.includes(`href="${route}"`), profilePath);
+    const page = await readFile(projectPath, 'utf8');
+    assert.ok(page.includes(`href="${other}/neuroscience-design/" class="nav-lang"`));
+    assert.ok(page.includes(`href="${repository}"`));
+    assert.ok(page.includes(`href="${repository}/blob/main/examples/scored-save-flow.md"`));
+    const instructions = lang === 'pl' ? '/blob/main/README.pl.md#instalacja' : '#install';
+    assert.ok(page.includes(`href="${repository}${instructions}"`));
+    const demo = page.match(/<section\b[^>]*id="payment-example"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.equal(demo?.match(/<summary>/g)?.length, 3);
+    const states = [...demo.matchAll(/<details( open)?>/g)];
+    assert.deepEqual(states.map(match => Boolean(match[1])), [false, true, false]);
+    for (const [file, html] of [[profilePath, section], [projectPath, page]]) {
+      const expected = project.filter(fact => fact.surfaces.includes(file));
+      assert.ok(expected.some(fact => fact.id === 'portfolio.neuroscience_design'));
+      for (const fact of expected) {
+        assert.equal(fact.status, 'approved');
+        assert.equal(fact.source_type, 'public_source');
+        assert.ok(fact.source_url === repository || fact.source_url.startsWith(repository + '/'));
+        assert.ok(html.includes(`data-fact-id="${fact.id}">${fact['display_' + lang]}<`), file + ' ' + fact.id);
+      }
+    }
+  }
+});

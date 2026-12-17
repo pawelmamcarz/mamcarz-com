@@ -32,6 +32,7 @@ Wspólna wersja zasobów (query `?v=` przy `style.css` i `main.js`) to osobny to
 
 - `index.html`, `en/index.html`: strony główne.
 - `o-mnie/`, `en/o-mnie/`: profil, wybrane doświadczenie, edukacja i uprawnienia lotnicze.
+- Projekt Neuroscience Design ma strony `neuroscience-design/` i `en/neuroscience-design/` powiązane z profilem.
 - `uslugi/*/index.html`, `en/uslugi/*/index.html`: trzy usługi doradcze.
 - `aplikacje-operacyjne/`, `en/aplikacje-operacyjne/`: aplikacje operacyjne.
 - `lotnictwo/`, `en/lotnictwo/`: działalność lotnicza.
@@ -43,7 +44,7 @@ Wspólna wersja zasobów (query `?v=` przy `style.css` i `main.js`) to osobny to
 - `CHANGELOG.md`: dziennik wydań z perspektywy właściciela strony.
 - `content/site-facts.json`: rejestr zatwierdzonych faktów i powierzchni publikacji.
 - `worker/index.js`: czat; `worker/jev-policy.js`: pytania, kryteria i progi TypeSafe Jev; `worker/jev.js`: cienka osłona `typesafe/jev` przez `env.AI`.
-- `scripts/verify-site.mjs`: manifest `PUBLIC_PAGES` i kontrakty weryfikacyjne dla 27 publicznych dokumentów.
+- `scripts/verify-site.mjs`: manifest `PUBLIC_PAGES` i kontrakty weryfikacyjne dla 29 publicznych dokumentów.
 - `scripts/seo-report.mjs` (`npm run seo:report`): raport SEO i llms offline (`--check`, `--write`, opcjonalnie `--online`); opis, cotygodniowa lista kontrolna i raporty w `docs/seo/`.
 - `sitemap.xml`, `llms.txt`, `llms-full.txt`, `robots.txt`, `404.html`: powierzchnie discovery i błędów.
 

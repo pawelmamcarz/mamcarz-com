@@ -492,6 +492,8 @@ async function pageArchitectureFixture({ files, facts, public_claim_surfaces, ex
       "en/prywatnosc/index.html": await readFile(resolve("en/prywatnosc/index.html"), "utf8"),
       "o-mnie/index.html": await readFile(resolve("o-mnie/index.html"), "utf8"),
       "en/o-mnie/index.html": await readFile(resolve("en/o-mnie/index.html"), "utf8"),
+      "neuroscience-design/index.html": await readFile(resolve("neuroscience-design/index.html"), "utf8"),
+      "en/neuroscience-design/index.html": await readFile(resolve("en/neuroscience-design/index.html"), "utf8"),
       "assets/img/about-portrait-760.jpg": "fixture-jpg",
       "assets/img/about-portrait-480.webp": "fixture-webp",
       "assets/img/about-portrait-760.webp": "fixture-webp",
@@ -853,6 +855,8 @@ async function productionRegistryFixture(overrides = {}) {
       "en/wystapienia/index.html": speakingProductHtml.en,
       "o-mnie/index.html": await readFile(resolve("o-mnie/index.html"), "utf8"),
       "en/o-mnie/index.html": await readFile(resolve("en/o-mnie/index.html"), "utf8"),
+      "neuroscience-design/index.html": await readFile(resolve("neuroscience-design/index.html"), "utf8"),
+      "en/neuroscience-design/index.html": await readFile(resolve("en/neuroscience-design/index.html"), "utf8"),
       "assets/img/portfolio/akrobacja.webp": "fixture-webp",
       "assets/img/portfolio/akrobacja.jpg": "fixture-jpg",
       ...speakingProductAssets,
@@ -7074,14 +7078,15 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [career.all_for_one.title] Sales Director",
     "- [career.apsolut.title] Associate Partner, CEE Region",
     "- [portfolio.akrobacja_com.current_status] Current aviation venture: akrobacja.com.",
-    "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership."
+    "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
+    "- [portfolio.neuroscience_design] Neuroscience Design"
   ];
   for (const line of requiredLines) {
     assert.equal(text.split(/\r?\n/).filter((candidate) => candidate === line).length, 1, line);
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "5b861e815f433cc46019f8442266accdc9764887baf2b89cbb238575ce58c932",
+    "308fcebf6f73810dac6289e76d52c3168495c1b73a172cd0eeeded87dba91d56",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7089,7 +7094,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
 test("Plan 2 Task 10 fix round 3 independently owns the reviewed CSS SHA-256 literal", () => {
   assert.equal(
     createHash("sha256").update(foundationCss).digest("hex"),
-    "6ccc15e44ff32228ae712640f728298f236d4a25f8ebf8a918540ebd3ed8e82c",
+    "824ed401582ddba3790bf52c360403421ae1666c65d2ddf325123890ca550f9a",
     "the test-owned literal must identify the exact CSS bytes reviewed in Task 10"
   );
 });
@@ -7234,6 +7239,8 @@ const plan3ExpectedPublicPages = Object.freeze([
   { file: "en/prywatnosc/index.html", route: "/en/prywatnosc/", lang: "en", pair: "/prywatnosc/", schema: ["WebPage"] },
   { file: "o-mnie/index.html", route: "/o-mnie/", lang: "pl", pair: "/en/o-mnie/", schema: ["WebPage"] },
   { file: "en/o-mnie/index.html", route: "/en/o-mnie/", lang: "en", pair: "/o-mnie/", schema: ["WebPage"] },
+  { file: "neuroscience-design/index.html", route: "/neuroscience-design/", lang: "pl", pair: "/en/neuroscience-design/", schema: ["WebPage"] },
+  { file: "en/neuroscience-design/index.html", route: "/en/neuroscience-design/", lang: "en", pair: "/neuroscience-design/", schema: ["WebPage"] },
   { file: "procurement-2026/index.html", route: "/procurement-2026/", lang: "pl", pair: null, schema: ["Article"] },
   { file: "diagrams/diagram1_universal.html", route: "/diagrams/diagram1_universal", lang: "en", pair: null, schema: ["CreativeWork"] },
   { file: "diagrams/diagram2_ariba.html", route: "/diagrams/diagram2_ariba", lang: "en", pair: null, schema: ["CreativeWork"] },
@@ -7361,7 +7368,8 @@ function plan3RealPresentationBody() {
 function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
-    const lastmod = ["/", "/en/", "/case-studies/", "/en/case-studies/", "/o-mnie/", "/en/o-mnie/"].includes(entry.route) ? "2026-11-23"
+    const lastmod = ["/o-mnie/", "/en/o-mnie/", "/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-17"
+      : ["/", "/en/", "/case-studies/", "/en/case-studies/"].includes(entry.route) ? "2026-11-23"
       : ["/wystapienia/", "/en/wystapienia/", "/prywatnosc/", "/en/prywatnosc/", "/procurement-2026/", "/diagrams/diagram2_ariba"].includes(entry.route) ? "2026-11-30"
       : entry.route.startsWith("/diagrams/") ? "2026-09-04" : "2026-10-31";
     return `<url><loc>https://mamcarz.com${entry.route}</loc>${links}<lastmod>${lastmod}</lastmod></url>`;
@@ -7419,14 +7427,28 @@ async function plan3Root({ files = {}, facts = [plan3Fact()], publicClaimSurface
   return root;
 }
 
-test("Plan 3 Task 1 accepts the exact independent 27-route metadata manifest", async () => {
-  assert.equal(plan3ExpectedPublicPages.length, 27);
+test("Plan 3 Task 1 accepts the exact independent 29-route metadata manifest", async () => {
+  assert.equal(plan3ExpectedPublicPages.length, 29);
   assert.deepEqual(PUBLIC_PAGES, plan3ExpectedPublicPages);
   const root = await plan3Root();
   const result = await runVerification({ root, scope: "metadata" });
   const presentation = result.errors.filter((item) => item.startsWith("ERROR presentation-index-manifest "));
   assert.equal(presentation.length, 17, "synthetic route fixtures must not impersonate the 17 reviewed presentation-index files");
   assert.deepEqual(result.errors.filter((item) => !item.startsWith("ERROR presentation-index-manifest ")), []);
+});
+
+test("Bilingual WebPage routes require site assets and approved numeric claims", async () => {
+  const pages = plan3ExpectedPublicPages.filter((entry) => entry.schema.includes("WebPage"));
+  const files = Object.fromEntries(pages.map((entry) => [
+    entry.file, plan3Page(entry, { assets: "", body: "<p>12345</p>" })
+  ]));
+  const root = await plan3Root({ files });
+  const result = await runVerification({ root, scope: "metadata" });
+  for (const { file } of pages) {
+    for (const id of ["metadata-assets", "fact-visible-number"]) {
+      assert.ok(result.errors.some((line) => line.startsWith(`ERROR ${id} ${file}:`)), `${file} must enforce ${id}`);
+    }
+  }
 });
 
 test("Plan 3 Task 1 fails closed on missing fake and duplicate route metadata", async (t) => {
@@ -7454,8 +7476,8 @@ test("Plan 3 Task 1 fails closed on missing fake and duplicate route metadata", 
 test("Plan 3 Task 1 enforces paired PL-only and EN-only hreflang topologies", async (t) => {
   const cases = [
     ["paired page", plan3ExpectedPublicPages[0], (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="de"')],
-    ["PL-only page", plan3ExpectedPublicPages[18], (entry) => `${plan3Hreflang(entry)}<link rel="alternate" hreflang="en" href="https://mamcarz.com/en/procurement-2026/">`],
-    ["EN-only page", plan3ExpectedPublicPages[19], (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="pl"')]
+    ["PL-only page", plan3ExpectedPublicPages.find(({ route }) => route === "/procurement-2026/"), (entry) => `${plan3Hreflang(entry)}<link rel="alternate" hreflang="en" href="https://mamcarz.com/en/procurement-2026/">`],
+    ["EN-only page", plan3ExpectedPublicPages.find(({ route }) => route === "/diagrams/diagram1_universal"), (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="pl"')]
   ];
   for (const [label, entry, mutate] of cases) await t.test(label, async () => {
     const root = await plan3Root({ files: { [entry.file]: plan3Page(entry, { hreflang: mutate(entry) }) } });
@@ -7493,8 +7515,8 @@ test("Plan 3 Task 1 parses JSON-LD objects arrays graphs and reports malformed b
 test("Plan 3 Task 3 rejects speculative structured-data claims and disconnected home identities", async (t) => {
   const home = plan3ExpectedPublicPages[0];
   const service = plan3ExpectedPublicPages[2];
-  const article = plan3ExpectedPublicPages[18];
-  const helper = plan3ExpectedPublicPages[19];
+  const article = plan3ExpectedPublicPages.find(({ route }) => route === "/procurement-2026/");
+  const helper = plan3ExpectedPublicPages.find(({ route }) => route === "/diagrams/diagram1_universal");
 
   const cases = [
     [
@@ -7756,7 +7778,7 @@ test("Plan 3 Task 1 derives discovery coverage from the independent canonical ro
   await t.test("sitemap pins one exact content-change date per route", async () => {
     const cases = [
       ["wrong reviewed date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-08-25</lastmod>")],
-      ["future date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-10-28</lastmod>")],
+      ["future date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-12-18</lastmod>")],
       ["missing date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "")],
       ["duplicate date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-09-04</lastmod><lastmod>2026-09-04</lastmod>")]
     ];
@@ -8353,7 +8375,7 @@ test("Plan 3 Task 1 fix round 1 groups numeric findings by actionable element lo
   });
 });
 
-test("Plan 3 Task 1 fix round 1 derives exactly eleven bilingual pairs from the public manifest", async () => {
+test("Plan 3 Task 1 fix round 1 derives exactly twelve bilingual pairs from the public manifest", async () => {
   const verifier = await import("./verify-site.mjs");
   const expected = [
     ["index.html", "en/index.html", "/", "/en/"],
@@ -8366,7 +8388,8 @@ test("Plan 3 Task 1 fix round 1 derives exactly eleven bilingual pairs from the 
     ["wiedza/index.html", "en/wiedza/index.html", "/wiedza/", "/en/wiedza/"],
     ["wystapienia/index.html", "en/wystapienia/index.html", "/wystapienia/", "/en/wystapienia/"],
     ["prywatnosc/index.html", "en/prywatnosc/index.html", "/prywatnosc/", "/en/prywatnosc/"],
-    ["o-mnie/index.html", "en/o-mnie/index.html", "/o-mnie/", "/en/o-mnie/"]
+    ["o-mnie/index.html", "en/o-mnie/index.html", "/o-mnie/", "/en/o-mnie/"],
+    ["neuroscience-design/index.html", "en/neuroscience-design/index.html", "/neuroscience-design/", "/en/neuroscience-design/"]
   ];
   assert.deepEqual(verifier.PUBLIC_PAGE_PAIRS, expected);
   assert.equal(expected.some((pair) => pair.flat().some((value) => value.includes("procurement-2026") || value.includes("diagram"))), false);
@@ -9140,7 +9163,7 @@ test("Plan 3 Task 1 fix round 7 pins the reviewed presentation-index manifest", 
   const verifier = await import("./verify-site.mjs");
   const entries = verifier.PRESENTATION_INDEX_OCCURRENCES;
   assert.ok(Array.isArray(entries), "the verifier must export the reviewed occurrence manifest");
-  assert.equal(entries.length, 139, "every reviewed presentation index in the 27 public pages is inventoried");
+  assert.equal(entries.length, 139, "every reviewed presentation index in the 29 public pages is inventoried");
 
   const canonical = JSON.stringify([...entries].sort((left, right) => [
     left.file,

@@ -84,6 +84,8 @@ Canonical pages, page descriptions and contact routes are listed in llms.txt.
 - [portfolio.silence_tax.type] silence-tax.com: Calculator for the cost of silence in an organisation.
 - [portfolio.procuracost] ProcuraCost
 - [portfolio.procuracost.type] ProcuraCost: Procurement procedure cost calculator.
+- [portfolio.neuroscience_design] Neuroscience Design
+- [portfolio.neuroscience_design.type] I created a set of instructions for reviewing interfaces with Claude Code and Codex. It helps check whether people can tell what happened after a click and what to do next.
 
 ## Citation policy
 
