@@ -4497,6 +4497,18 @@ function hasExpectedPageScripts(path, elements) {
   ));
 }
 
+function hasExpectedPageStylesheets(path, elements) {
+  const expected = [SHARED_STYLESHEET_HREF];
+  if (path === "neuroscience-design/index.html" || path === "en/neuroscience-design/index.html") {
+    expected.push("/assets/css/neuroscience-demos.css");
+  }
+  const candidates = elements.filter((element) => element.name === "link" && (
+    elementAttributeTokens(element, "rel").includes("stylesheet")
+    || expected.some((href) => (elementAttribute(element, "href") ?? "").startsWith(href.split("?")[0]))));
+  return candidates.length === expected.length && expected.every((href) =>
+    candidates.some((element) => exactActiveLink(element, { rel: "stylesheet", href })));
+}
+
 function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
   const parsed = parseStaticHtml(html);
   for (const syntaxError of parsed.errors) {
@@ -4573,13 +4585,8 @@ function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
     error(errors, "page-hreflang", path, "requires exact active pl, en and x-default hreflang entries for the real route pair");
   }
 
-  const expectedStylesheet = SHARED_STYLESHEET_HREF;
-  const links = elements.filter((element) => element.name === "link");
-  const stylesheetCandidates = links.filter((element) => elementAttributeTokens(element, "rel").includes("stylesheet")
-    || (elementAttribute(element, "href") ?? "").startsWith("/assets/css/style.css"));
-  const validStylesheets = stylesheetCandidates.filter((element) => exactActiveLink(element, { rel: "stylesheet", href: expectedStylesheet }));
-  if (stylesheetCandidates.length !== 1 || validStylesheets.length !== 1) {
-    error(errors, "page-stylesheet", path, `requires one active shared stylesheet ${expectedStylesheet}`);
+  if (!hasExpectedPageStylesheets(path, elements)) {
+    error(errors, "page-stylesheet", path, `requires the exact active page stylesheets, including ${SHARED_STYLESHEET_HREF}`);
   }
 
   if (!hasExpectedPageScripts(path, elements)) {
@@ -10767,9 +10774,7 @@ async function verifyMetadata(factData, context) {
     plan3VerifyConservativeSchema(entry, schemaRoots, parsed.root, { h1: h1Text, description: description.value }, context.errors);
 
     if (!PLAN3_ARTIFACT_FILES.has(entry.file)) {
-      const stylesheets = all.filter((element) => element.name === "link" && (elementAttributeTokens(element, "rel").includes("stylesheet") || (elementAttribute(element, "href") ?? "").startsWith("/assets/css/style.css")));
-      const validStyles = stylesheets.filter((element) => elementIsActiveResource(element) && elementAttribute(element, "href") === SHARED_STYLESHEET_HREF);
-      if (stylesheets.length !== 1 || validStyles.length !== 1 || !hasExpectedPageScripts(entry.file, all)) {
+      if (!hasExpectedPageStylesheets(entry.file, all) || !hasExpectedPageScripts(entry.file, all)) {
         error(context.errors, "metadata-assets", entry.file, "site shell requires exact Flight Plan 3 CSS and deferred JS assets");
       }
     }

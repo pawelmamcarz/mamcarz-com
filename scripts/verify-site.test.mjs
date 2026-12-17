@@ -705,6 +705,7 @@ async function fixture({ facts = [fact()], blocked_claims = [blockedClaim()], pu
     mkdir(resolve(root, "assets/css"), { recursive: true }),
     mkdir(resolve(root, "assets/js"), { recursive: true }),
     mkdir(resolve(root, "assets/img"), { recursive: true }),
+    mkdir(resolve(root, "assets/video/neuroscience-demos"), { recursive: true }),
     mkdir(resolve(root, "en"), { recursive: true }),
     mkdir(resolve(root, "uslugi/wdrozenie-sap-ariba"), { recursive: true }),
     mkdir(resolve(root, "worker"), { recursive: true })
@@ -716,6 +717,9 @@ async function fixture({ facts = [fact()], blocked_claims = [blockedClaim()], pu
     writeFile(resolve(root, "uslugi/wdrozenie-sap-ariba/index.html"), serviceHtml),
     writeFile(resolve(root, "404.html"), notFoundHtml),
     writeFile(resolve(root, "assets/css/style.css"), css),
+    writeFile(resolve(root, "assets/css/neuroscience-demos.css"), "/* demo */"),
+    ...["save-flow", "ai-draft", "checkout-recovery"].map((name) =>
+      writeFile(resolve(root, "assets/video/neuroscience-demos", name + ".mp4"), "fixture")),
     writeFile(resolve(root, "assets/js/main.js"), js),
     writeFile(resolve(root, "assets/js/design-demo.js"), "// demo"),
     ...(heroImage === null ? [] : [writeFile(resolve(root, "assets/img/IMG_3284-480.webp"), heroImage)]),
@@ -7332,8 +7336,9 @@ const demoScript = `<script src="/assets/js/design-demo.js?v=${ASSET_CACHE_VERSI
 
 function plan3Page(entry, { body, head = "", schema = plan3Schema(entry), hreflang = plan3Hreflang(entry), assets = null } = {}) {
   const extraScript = entry.route.endsWith("/neuroscience-design/") ? demoScript : "";
+  const extraStyle = extraScript ? '<link rel="stylesheet" href="/assets/css/neuroscience-demos.css">\n' : "";
   const shellAssets = assets ?? (plan3ShellFiles.has(entry.file)
-    ? '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-12">\n<script src="/assets/js/main.js?v=20261217-flightplan-12" defer></script>' + extraScript
+    ? extraStyle + '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-12">\n<script src="/assets/js/main.js?v=20261217-flightplan-12" defer></script>' + extraScript
     : "");
   const content = body ?? (entry.file === "index.html" ? '<p data-fact-id="fixture.claim">Verified claim</p>' : "Page copy");
   const locale = entry.lang === "pl" ? "pl_PL" : "en_US";
