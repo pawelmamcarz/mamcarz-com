@@ -218,12 +218,12 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
   }
 });
 
-test('Neuroscience Design 2.2.3 links each plugin to the matching installation instructions', async () => {
+test('Neuroscience Design 2.2.4 links each plugin to the matching installation instructions', async () => {
   const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
   for (const [prefix, readme] of [['', '/blob/main/README.pl.md'], ['en/', '']]) {
     const page = await readFile(prefix + 'neuroscience-design/index.html', 'utf8');
     const hero = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
-    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.2\.3</);
+    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.2\.4</);
     assert.ok(hero.includes('href="#plugins"'));
     const section = page.match(/<section\b[^>]*id="plugins"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
@@ -232,7 +232,7 @@ test('Neuroscience Design 2.2.3 links each plugin to the matching installation i
     }
     assert.ok(section.includes('data-fact-id="portfolio.neuroscience_design.grok_command">/neuroscience-design:audit</code>'));
     const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1];
-    for (const term of ['2.2.3', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
+    for (const term of ['2.2.4', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
   }
 });
 

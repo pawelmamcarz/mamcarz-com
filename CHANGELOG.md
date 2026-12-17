@@ -4,6 +4,12 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.4 z dnia 17 grudnia 2026
+
+Na polskiej i angielskiej stronie Neuroscience Design oraz w indeksie dla asystentów AI widnieje wersja 2.2.4.
+
+Treść pochodzi z commita `aa6d660`. Wspólny token zasobów to `20261217-flightplan-11`.
+
 ## Wersja 2026.51.3 z dnia 17 grudnia 2026
 
 Na stronie Neuroscience Design 2.2.3 można sprawdzić, co się dzieje po jednym lub dwóch szybkich kliknięciach „Zapisz”. Dwa warianty formularza pokazują liczbę żądań i zapisów. Demo działa lokalnie w przeglądarce po polsku i angielsku. Bez JavaScriptu można przeczytać porównanie i test utraty potwierdzenia.
