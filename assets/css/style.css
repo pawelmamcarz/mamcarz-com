@@ -3425,3 +3425,122 @@ body > nav:not(.breadcrumb) {
   .design-hero .page-actions { margin-top: 1rem; }
   .payment-example { padding: clamp(20px, 5vw, 36px); }
 }
+
+/* Save simulation. The result is also readable as a static comparison. */
+.design-demo {
+  background: var(--sky-band);
+  border-block: var(--line);
+  padding-block: clamp(36px, 5vw, 76px);
+  scroll-margin-top: var(--nav-height);
+  overflow-wrap: anywhere;
+}
+.design-demo h2 {
+  margin-bottom: 1.25rem;
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 5vw, 4.75rem);
+  letter-spacing: -0.035em;
+}
+.design-demo h2 + p { max-width: 45ch; }
+.design-demo p[data-fact-id] {
+  margin: 1.1rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.demo-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.demo-actions button {
+  min-height: 48px;
+  min-width: 0;
+  cursor: pointer;
+  text-transform: none;
+  font: 600 0.97rem/1.2 var(--font-body);
+  letter-spacing: normal;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.demo-actions .btn-ghost { border-color: var(--runway-ink); }
+.demo-actions .btn-primary:hover { background: var(--runway-ink); border-color: var(--runway-ink); }
+.demo-actions .demo-reset {
+  display: grid;
+  place-items: center;
+  background: none;
+  width: 48px;
+  border: none;
+}
+.demo-actions .demo-reset:hover { background: var(--white); }
+.demo-actions button[aria-disabled="true"] { cursor: wait; background: var(--ink-secondary); border-color: var(--ink-secondary); color: var(--white); }
+.demo-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--white);
+  border-top: 3px solid var(--runway-ink);
+}
+.demo-variant {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding: clamp(14px, 2vw, 28px);
+}
+.demo-variant + .demo-variant { border-left: var(--line); }
+.demo-variant h3 {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: clamp(1.25rem, 1.85vw, 1.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: initial;
+}
+.demo-variant h3 span { color: var(--signal-dark); font: 500 1rem var(--font-mono); }
+.demo-state {
+  margin: 0.7rem 0 1.15rem;
+  font: 400 0.9rem/1.4 var(--font-mono);
+  color: var(--ink-secondary);
+}
+.demo-variant[data-state="pending"] .demo-state,
+.demo-variant[data-state="duplicate"] [data-writes] { color: var(--signal-dark); }
+.demo-variant dl { margin-bottom: 0; }
+.demo-variant dl > div {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.6rem;
+  border-top: var(--line);
+  font-size: 0.96rem;
+}
+.demo-variant dd { margin: 0; font: 500 1.4rem/1 var(--font-mono); }
+.demo-variant [data-writes] { font: 600 clamp(2.5rem, 4vw, 3.75rem)/1 var(--font-display); }
+.demo-readout [role="status"] { margin: 1.15rem 0 0.35rem; min-height: 3lh; }
+.design-demo + .design-review { background: var(--white); }
+@media (max-width: 899px) {
+  .demo-readout [role="status"] { min-height: auto; }
+}
+@media (max-width: 500px) {
+  .demo-actions { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 0.4rem; margin-top: 1rem; }
+  .demo-actions button { padding: 0.4rem; font-size: 0.9rem; }
+  .demo-actions .demo-reset { width: 44px; }
+  .demo-variant { padding: 0.75rem; }
+  .demo-variant h3 { display: block; }
+  .demo-variant h3 span { display: block; margin-bottom: 0.35rem; }
+  .demo-state { font-size: 0.8rem; margin-block: 0.5rem 0.8rem; }
+  .demo-variant dl > div { font-size: 0.875rem; flex-wrap: wrap; }
+}
+@media (forced-colors: active) {
+  .demo-actions .demo-reset { border: 1px solid ButtonText; }
+  .demo-actions button[aria-disabled="true"] { color: GrayText; }
+}
+.demo-variant:not([data-state]) dd { font: 600 1rem/1.5 var(--font-body); }
+.demo-test { margin-bottom: 0.4rem; border-block: var(--line); }
+.demo-test summary {
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.demo-test p { margin-bottom: 1rem; }

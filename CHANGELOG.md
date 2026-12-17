@@ -4,6 +4,14 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.3 z dnia 17 grudnia 2026
+
+Na stronie Neuroscience Design 2.2.3 można sprawdzić, co się dzieje po jednym lub dwóch szybkich kliknięciach „Zapisz”. Dwa warianty formularza pokazują liczbę żądań i zapisów. Demo działa lokalnie w przeglądarce po polsku i angielsku. Bez JavaScriptu można przeczytać porównanie i test utraty potwierdzenia.
+
+Przed demonstracją opowiadam, jak wieloletnia praktyka projektowania interfejsów i wyniki badań złożyły się na Neuroscience Design.
+
+Treść pochodzi z commita `d8783dc`. Wspólny token zasobów to `20261217-flightplan-10`.
+
 ## Wersja 2026.51.2 z dnia 17 grudnia 2026
 
 Na stronie Neuroscience Design 2.2.2 można wybrać instrukcję instalacji wtyczki do narzędzi Codex, Grok Build CLI i Claude Code. Opis projektu w profilu i na podstronie uwzględnia wszystkie trzy narzędzia po polsku i angielsku.

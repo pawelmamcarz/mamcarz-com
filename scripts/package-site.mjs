@@ -9,7 +9,7 @@ export const PUBLIC_ROOT_FILES = Object.freeze([
 ]);
 
 export async function publicationFiles(root) {
-  const files = [...PUBLIC_ROOT_FILES];
+  const files = [...PUBLIC_ROOT_FILES, 'assets/js/design-demo.js'];
   async function visit(directory) {
     for (const entry of await readdir(resolve(root, directory), { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;

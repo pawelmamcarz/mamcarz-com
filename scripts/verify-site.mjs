@@ -38,7 +38,7 @@ const unsupportedLlmsFullClauses = Object.freeze([
 // These exact stylesheet bytes received the Task 10 browser, viewport and interaction review.
 // Without a browser engine, a partial cascade model is unsound: any CSS byte change must trigger
 // renewed visual/cascade review followed by an explicit digest baseline refresh.
-const TASK10_REVIEWED_CSS_SHA256 = "e9ba5b8d320da9d9b13ee8e73f5c898e6b083c21f3bf5d189d56eeed95481f59";
+const TASK10_REVIEWED_CSS_SHA256 = "9079e5b81a6f18966f065ff2c66b0c212ed8a63debc60a6477b703dec33536ed";
 const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com"});
 
 function approvedPublicationAnchor(anchor) {
@@ -152,8 +152,8 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Projects, knowledge and speaking",
   "- [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.",
   "- [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.",
-  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interface review, payment example and project repository.",
-  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interface review, payment example and project repository.",
+  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
+  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
   "- [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.",
@@ -4485,6 +4485,18 @@ function expectedPageNavigation(lang) {
   ];
 }
 
+function hasExpectedPageScripts(path, elements) {
+  const scripts = elements.filter((element) => element.name === "script" && element.attributes.has("src"));
+  const expected = [SHARED_SCRIPT_SRC];
+  if (path === "neuroscience-design/index.html" || path === "en/neuroscience-design/index.html") {
+    expected.push(`/assets/js/design-demo.js?v=${ASSET_CACHE_VERSION}`);
+  }
+  return scripts.length === expected.length && expected.every((src) => scripts.some((script) =>
+    exactApplicationResourceAttributes(script, { src, defer: null })
+      && elementIsActiveResource(script) && rawElementText(script).trim() === ""
+  ));
+}
+
 function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
   const parsed = parseStaticHtml(html);
   for (const syntaxError of parsed.errors) {
@@ -4570,14 +4582,8 @@ function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
     error(errors, "page-stylesheet", path, `requires one active shared stylesheet ${expectedStylesheet}`);
   }
 
-  const expectedScript = SHARED_SCRIPT_SRC;
-  const scriptCandidates = elements.filter((element) => element.name === "script" && element.attributes.has("src"));
-  const validScripts = scriptCandidates.filter((element) => elementHasExactAttributeNames(element, new Set(["src", "defer"]))
-    && elementAttribute(element, "src") === expectedScript
-    && element.attributes.has("defer")
-    && elementIsActiveResource(element));
-  if (scriptCandidates.length !== 1 || validScripts.length !== 1) {
-    error(errors, "page-script", path, `requires one active deferred shared script ${expectedScript}`);
+  if (!hasExpectedPageScripts(path, elements)) {
+    error(errors, "page-script", path, "requires the exact deferred scripts for this page");
   }
 
   const siteNavs = activeElements.filter((element) => element.name === "nav" && elementHasClass(element, "site-nav"));
@@ -4949,8 +4955,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 203, digest: "1195ef74f33fe9baaf4815006ab9ac98678c033a44eccba9d6b56d0943aab81f" }),
-  en: Object.freeze({ elementCount: 203, digest: "227f2553947beb5e817481d1cdc70bb0e847d4aa056104fb3d0ad9d71adcbf74" })
+  pl: Object.freeze({ elementCount: 203, digest: "2698f0366c0e7fd2546bdca92a0d3c1487fdf04a5af630d798af44f1a54aa4e8" }),
+  en: Object.freeze({ elementCount: 203, digest: "fa2427f1e9e012fe53c6c14d38b45dda1d7b95820ee6711323d06113293cc16d" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
@@ -6115,8 +6121,8 @@ const AVIATION_RESOURCE_LINKS = Object.freeze({
 });
 
 const AVIATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 200, digest: "b58fae805f77f16d8ee9df568bb9eba9b225183058aac1293165a28843547775" }),
-  en: Object.freeze({ elementCount: 200, digest: "b8875770809d7bcf7a75f269f2e005c290221465ac27243da30e5a1ba6c8ca37" })
+  pl: Object.freeze({ elementCount: 200, digest: "39f105edd8a14d7f0cb2dcd0bcb3a5d3f8dbbea64e541dc2d5b42103800677c2" }),
+  en: Object.freeze({ elementCount: 200, digest: "a72f5f30e06ae959dcaf241eeb224c0318ee8c305e9ca06884b1ca946dcf60a5" })
 });
 
 const AVIATION_BODY_TEXT_LEAVES = Object.freeze({
@@ -7141,7 +7147,7 @@ const PROJECT_PAGE_CONTRACT = Object.freeze({
   pl: Object.freeze({ title: "Projekty", lead: "Wybrane wdrożenia i produkty: moja rola, zakres prac i wykorzystane rozwiązania.", description: "Wybrane wdrożenia i produkty: ORLEN, KGHM, Żabka Polska, PLL LOT i Motor Oil Hellas oraz aplikacje operacyjne i lotnicze. Rola, zakres prac i rozwiązania.", url: "https://mamcarz.com/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Projekt", ctaLabel: "Napisz o projekcie" }),
   en: Object.freeze({ title: "Projects", lead: "Selected implementations and products: my role, scope of work and the solutions used.", description: "Selected implementations and products: ORLEN, KGHM, Żabka Polska, PLL LOT and Motor Oil Hellas, plus operational and aviation products. Role, scope and solutions.", url: "https://mamcarz.com/en/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Project%20enquiry", ctaLabel: "Write about the project" })
 });
-const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "901e8378daa20dda441f92cecf580310a675aed2673488d1f77ca547ba3fab9e", en: "8937a25b809a16583bf8111d814424dcb0ecb74f42d34737bd08ac06969893b2" });
+const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "1445de481d714a60184682fae0a620ef5e8b74e6e239cff218d8f27553f7ba08", en: "7470606481aaf66d2dddb2e486fababdbc849be5eaa86592953e3493ca3740cd" });
 
 function projectExpectedPublicSurfaces() {
   return SERVICE_PUBLIC_SURFACE_CONTRACT;
@@ -7522,9 +7528,9 @@ async function hasCompleteServiceDocumentContext(root) {
 }
 
 const SERVICE_DOCUMENT_MANIFEST = Object.freeze({
-  transformation: Object.freeze({ pl: "3fc9a738b9ea0309da109bfb0ba42a9c3ccd4907f1d44086653a03f7c9389106", en: "35358514ff4900ef8c5f677c1cdad94ade0d9f085b9bf0554ee0c8c776a7cf21" }),
-  ariba: Object.freeze({ pl: "5e6490cffa57aa62b11b97e555ec43af44fc2a92ae8cc2237f405b7b1ef622ae", en: "5e8010a0929b95160def8306185458a34cd6544bef28cd45fba624e24302fa71" }),
-  publicProcurement: Object.freeze({ pl: "b20361171c6b94955b01115c4eb63c2bb0ee5f4ed00f2074cbb1451b788884f4", en: "55f43192e45934a5706e749d3db0edca2bc1a53984790b03673efae6376924a9" })
+  transformation: Object.freeze({ pl: "166376e10c97945a9e9e80442f5302b27d94a0ca25ece0faf4549e7f1fef2e8d", en: "f47fda372c5a4ac608201304e1cca35210cb470c6108cb8aded9379789c6d18a" }),
+  ariba: Object.freeze({ pl: "37d2100cad59288199b2eaf420a9b29cc8cf917fbb6383e519a5fa85b5f1c4d3", en: "0f588ff56473608fb735e4ed8ddea1a42bb19df35eaad57405dda7b92154ea2d" }),
+  publicProcurement: Object.freeze({ pl: "8f8115cc5eba110f05264e0c99ea4a6e0959c3f19079bcf47102e54c632a6b94", en: "97d32f4630908d2212bd0a025cd4f82bbff909d12ae12449dade67a39364b89f" })
 });
 
 function serviceKeyForPath(path) {
@@ -7940,7 +7946,7 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
   })
 ]);
 
-const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "5fe5bb20f27a41c246019ec22f9bcd1a80942f3a2acfcdc071c1e1e83d7ed83f", en: "99155b6f429fafa751ef061a91d8f98664f3e9e7b2c6e4f186a47b18edde54f1" });
+const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "a49336280e3318220c969fa063e4fab8ea57d65fa462ed850d4086f06fae9208", en: "4c3c1092fb460e490fba3c4d7138b3e57b4805decd46085de118dbc420a3b55e" });
 
 function verifySpeakingRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
@@ -8243,7 +8249,7 @@ const PROCUREMENT_PARENT = Object.freeze({
     ["/diagrams/diagram3_maturity", "Procurement Maturity Assessment", "Ocena dojrzałości zakupowej", "Materiał po angielsku · rozwiń"]
   ])
 });
-const PROCUREMENT_DOCUMENT_MANIFEST = "ec54bd5128be240fc3ea04b5e79292b86f1413ce0e8cebcd210ea839c3f2b3c6";
+const PROCUREMENT_DOCUMENT_MANIFEST = "a80e21e6caf42c426d87c3a7b5258e7d90a7dd4d591bec9eb1c9c541a5dddcb2";
 
 function verifyProcurementSchema(parsedRoot, errors) {
   const scripts = elementDescendants(parsedRoot).filter((element) => element.name === "script" && elementAttribute(element, "type") === "application/ld+json");
@@ -10762,12 +10768,8 @@ async function verifyMetadata(factData, context) {
 
     if (!PLAN3_ARTIFACT_FILES.has(entry.file)) {
       const stylesheets = all.filter((element) => element.name === "link" && (elementAttributeTokens(element, "rel").includes("stylesheet") || (elementAttribute(element, "href") ?? "").startsWith("/assets/css/style.css")));
-      const scripts = all.filter((element) => element.name === "script" && ((elementAttribute(element, "src") ?? "").startsWith("/assets/js/main.js") || element.attributes.has("src")));
       const validStyles = stylesheets.filter((element) => elementIsActiveResource(element) && elementAttribute(element, "href") === SHARED_STYLESHEET_HREF);
-      const validScripts = scripts.filter((element) => elementIsActiveResource(element)
-        && elementAttribute(element, "src") === SHARED_SCRIPT_SRC
-        && element.attributes.has("defer"));
-      if (stylesheets.length !== 1 || validStyles.length !== 1 || scripts.length !== 1 || validScripts.length !== 1) {
+      if (stylesheets.length !== 1 || validStyles.length !== 1 || !hasExpectedPageScripts(entry.file, all)) {
         error(context.errors, "metadata-assets", entry.file, "site shell requires exact Flight Plan 3 CSS and deferred JS assets");
       }
     }
