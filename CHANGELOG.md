@@ -4,6 +4,12 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.1 z dnia 17 grudnia 2026
+
+W profilu „O mnie” pojawił się projekt Neuroscience Design. Na nowej podstronie można prześledzić trzy stany płatności, wypróbować polecenie do audytu formularza i przejść do repozytorium. Obie wersje językowe działają również bez JavaScriptu.
+
+Treść pochodzi z commita `07e291a`. Wspólny token zasobów to `20261217-flightplan-8`.
+
 ## Wersja 2026.47.2 z dnia 20 listopada 2026
 
 Na profilu pojawiła się informacja o członkostwie w Fundacji Nowe Przestrzenie. Strona wystąpień zawiera opis Safe Space Summit, program i dwa zdjęcia z konferencji w wersji polskiej i angielskiej. Commit treści: `2ed93da`.
