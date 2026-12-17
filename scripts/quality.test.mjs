@@ -176,6 +176,8 @@ test('SEO report flags metadata, heading, alt, em dash and llms drift', async ()
   assert.ok(llms.errors.some((item) => item.includes('/missing/')));
 });
 
+const claudeDirectory = 'https://claude.ai/customize/plugins/id/a864a022-c7dd-4f98-9c10-155cc2b6a5b8%40anthropic-plugin-directory?via=directory';
+
 test('both profiles lead to the localised Neuroscience Design example and its public sources', async () => {
   const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
   const { facts } = JSON.parse(await readFile('content/site-facts.json', 'utf8'));
@@ -210,7 +212,13 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
           assert.deepEqual(fact.surfaces, ['neuroscience-design/index.html', 'en/neuroscience-design/index.html']);
         } else {
           assert.equal(fact.source_type, 'public_source');
-          assert.ok(fact.source_url === repository || fact.source_url.startsWith(repository + '/'));
+          if (fact.id === 'portfolio.neuroscience_design.claude_directory') {
+            assert.equal(fact.source_url, claudeDirectory);
+            assert.equal(fact.value, claudeDirectory);
+            assert.deepEqual(fact.surfaces, ['neuroscience-design/index.html', 'en/neuroscience-design/index.html']);
+          } else {
+            assert.ok(fact.source_url === repository || fact.source_url.startsWith(repository + '/'));
+          }
         }
         assert.ok(html.includes(`data-fact-id="${fact.id}">${fact['display_' + lang]}<`), file + ' ' + fact.id);
       }
@@ -220,13 +228,19 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
 
 test('Neuroscience Design 2.2.4 links each plugin to the matching installation instructions', async () => {
   const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
-  for (const [prefix, readme] of [['', '/blob/main/README.pl.md'], ['en/', '']]) {
+  for (const [prefix, readme, label] of [
+    ['', '/blob/main/README.pl.md', 'Otwórz w Claude Directory'],
+    ['en/', '', 'Open in Claude Directory']
+  ]) {
     const page = await readFile(prefix + 'neuroscience-design/index.html', 'utf8');
     const hero = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
     assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.2\.4</);
     assert.ok(hero.includes('href="#plugins"'));
     const section = page.match(/<section\b[^>]*id="plugins"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
+    const directoryLink = `href="${claudeDirectory}" data-fact-id="portfolio.neuroscience_design.claude_directory">${label}</a>`;
+    assert.ok(hero.includes(directoryLink), prefix + 'hero directory link');
+    assert.ok(section.includes(directoryLink), prefix + 'installation directory link');
     for (const [name, anchor] of [['Codex', 'codex'], ['Grok Build CLI', 'grok-build-cli'], ['Claude Code', 'claude-code']]) {
       assert.ok(section.includes(`href="${repository}${readme}#${anchor}">${name}</a>`), prefix + name);
     }
