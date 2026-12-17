@@ -3394,6 +3394,19 @@ body > nav:not(.breadcrumb) {
 }
 
 .design-review h2 + a { margin-top: 1rem; }
+.design-plugins { scroll-margin-top: var(--nav-height); }
+.design-plugins dl { margin: 0; }
+.design-plugins dl > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: var(--line);
+}
+.design-plugins dl > div:last-child { border-bottom: var(--line); }
+.design-plugins dd { margin: 0; align-self: center; overflow-wrap: anywhere; }
+.design-plugins code { display: block; font: 400 0.94rem/1.65 var(--font-mono); user-select: all; }
+
 .design-review blockquote {
   margin-inline: 0;
   padding-left: 1.25rem;
@@ -3408,6 +3421,7 @@ body > nav:not(.breadcrumb) {
   .design-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .design-hero .page-title { font-size: clamp(2.75rem, 14vw, 5.5rem); }
   .design-hero .breadcrumb { margin-bottom: 1rem; }
+  .design-plugins dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .design-hero .page-actions { margin-top: 1rem; }
   .payment-example { padding: clamp(20px, 5vw, 36px); }
 }
