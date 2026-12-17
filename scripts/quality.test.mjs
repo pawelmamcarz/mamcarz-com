@@ -204,8 +204,14 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
       assert.ok(expected.some(fact => fact.id === 'portfolio.neuroscience_design'));
       for (const fact of expected) {
         assert.equal(fact.status, 'approved');
-        assert.equal(fact.source_type, 'public_source');
-        assert.ok(fact.source_url === repository || fact.source_url.startsWith(repository + '/'));
+        if (['portfolio.neuroscience_design.practice', 'portfolio.neuroscience_design.origin'].includes(fact.id)) {
+          assert.equal(fact.source_type, 'owner_verified');
+          assert.equal(fact.source_url, null);
+          assert.deepEqual(fact.surfaces, ['neuroscience-design/index.html', 'en/neuroscience-design/index.html']);
+        } else {
+          assert.equal(fact.source_type, 'public_source');
+          assert.ok(fact.source_url === repository || fact.source_url.startsWith(repository + '/'));
+        }
         assert.ok(html.includes(`data-fact-id="${fact.id}">${fact['display_' + lang]}<`), file + ' ' + fact.id);
       }
     }
@@ -330,4 +336,17 @@ test('Save demo counts accepted clicks, blocks overlapping runs and cancels pend
   assert.deepEqual(writes(), ['1', '1']);
   assert.equal(report.textContent, 'single');
   assert.equal(timers.size, 0);
+});
+
+test('both project pages introduce the author’s experience and research before the simulation', async () => {
+  for (const prefix of ['', 'en/']) {
+    const page = await readFile(prefix + 'neuroscience-design/index.html', 'utf8');
+    const intro = page.match(/<section class="design-review" aria-labelledby="design-origin">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(intro && page.indexOf(intro) < page.indexOf('id="demo"'));
+    assert.ok(intro.includes('<h2 id="design-origin">'));
+    assert.ok(intro.includes('data-fact-id="portfolio.neuroscience_design.practice"'));
+    assert.ok(intro.includes('data-fact-id="portfolio.neuroscience_design.origin"'));
+    assert.match(intro, prefix ? /spent my life designing interfaces/ : /całe życie/);
+    assert.match(intro, prefix ? /research/ : /badań/);
+  }
 });
