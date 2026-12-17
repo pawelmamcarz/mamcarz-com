@@ -280,8 +280,14 @@ test('Save demo counts accepted clicks, blocks overlapping runs and cancels pend
     }
     now = end;
   }
+  const backToTop = { hidden: false };
+  let onIntersection;
   runInNewContext(script, {
-    document: { querySelector: () => demo },
+    document: { querySelector: () => demo, getElementById: () => backToTop },
+    IntersectionObserver: class {
+      constructor(fn) { onIntersection = fn; }
+      observe(target) { assert.equal(target, demo); }
+    },
     setTimeout(fn, delay) {
       const id = { fn, at: now + delay };
       timers.add(id);
@@ -291,6 +297,10 @@ test('Save demo counts accepted clicks, blocks overlapping runs and cancels pend
   });
   const values = selector => forms.map(form => form.fields[selector].textContent);
   const writes = () => values('[data-writes]');
+  onIntersection([{ isIntersecting: true }]);
+  assert.equal(backToTop.hidden, true);
+  onIntersection([{ isIntersecting: false }]);
+  assert.equal(backToTop.hidden, false);
   assert.equal(actions.hidden, false);
   assert.deepEqual(writes(), ['0', '0']);
   two.click();

@@ -3,6 +3,15 @@
   const demo = document.querySelector('.design-demo');
   if (!demo) return;
 
+  // A fixed control can otherwise cover Save counts or the reset button on short screens.
+  const backToTop = document.getElementById('backToTop');
+  if (backToTop && typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(entries => {
+      backToTop.hidden = entries[entries.length - 1].isIntersecting;
+    });
+    observer.observe(demo);
+  }
+
   const actions = demo.querySelector('.demo-actions');
   const buttons = actions.querySelectorAll('[data-clicks]');
   const reset = actions.querySelector('.demo-reset');
