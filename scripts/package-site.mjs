@@ -8,8 +8,15 @@ export const PUBLIC_ROOT_FILES = Object.freeze([
   '_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt'
 ]);
 
+export const DEMO_ASSETS = Object.freeze([
+  'assets/css/neuroscience-demos.css',
+  'assets/video/neuroscience-demos/save-flow.mp4',
+  'assets/video/neuroscience-demos/ai-draft.mp4',
+  'assets/video/neuroscience-demos/checkout-recovery.mp4'
+]);
+
 export async function publicationFiles(root) {
-  const files = [...PUBLIC_ROOT_FILES, 'assets/js/design-demo.js'];
+  const files = [...PUBLIC_ROOT_FILES, 'assets/js/design-demo.js', ...DEMO_ASSETS];
   async function visit(directory) {
     for (const entry of await readdir(resolve(root, directory), { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;

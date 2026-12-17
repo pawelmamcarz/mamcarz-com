@@ -1,0 +1,20 @@
+.design-videos { scroll-margin-top: var(--nav-height); }
+.design-videos .section-shell > p:not(.section-label) { max-width: 62ch; }
+.design-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.6rem;
+}
+.design-videos figure { margin: 0; min-width: 0; }
+.design-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #101721;
+  border-radius: .4rem;
+}
+.design-videos figcaption { margin-top: .75rem; }
+.design-videos h3 { margin: 0 0 .25rem; font-size: 1.45rem; line-height: 1.12; }
+.design-videos figcaption p { margin: 0; color: var(--ink-secondary); }

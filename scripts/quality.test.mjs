@@ -6,7 +6,7 @@ import { resolve, dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import { PUBLIC_PAGES } from './verify-site.mjs';
-import { packageSite, PUBLIC_ROOT_FILES } from './package-site.mjs';
+import { DEMO_ASSETS, packageSite, PUBLIC_ROOT_FILES } from './package-site.mjs';
 import { verifyRelease } from './verify-release.mjs';
 import { analyseLlms, analysePage, crossPageChecks, runSeoReport } from './seo-report.mjs';
 import { DESTINATIONS } from '../worker/navigation.js';
@@ -123,7 +123,7 @@ test('chat renders only existing destinations as text and links', async () => {
 test('release package excludes private sources, hidden files and stale bytes', async t => {
   const root=await mkdtemp(resolve(tmpdir(),'mamcarz-release-test-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
-  for(const file of [...PUBLIC_ROOT_FILES,'infographic_procurement_2026_EN.html']) {
+  for(const file of [...PUBLIC_ROOT_FILES,...DEMO_ASSETS,'infographic_procurement_2026_EN.html']) {
     await mkdir(dirname(resolve(root,file)),{recursive:true});
     await copyFile(resolve(file),resolve(root,file));
   }
@@ -133,6 +133,7 @@ test('release package excludes private sources, hidden files and stale bytes', a
   await writeFile(resolve(root,'assets/js/private.js'),'// private');
   await writeFile(resolve(root,'AGENTS.md'),'private');
   await writeFile(resolve(root,'assets/js/private.json'),'private');
+  await writeFile(resolve(root,'assets/video/neuroscience-demos/private.mp4'),'private');
   await mkdir(resolve(root,'assets/img/.private'),{recursive:true});
   await writeFile(resolve(root,'assets/img/.private.jpg'),'private');
   await writeFile(resolve(root,'assets/img/.private/photo.jpg'),'private');
@@ -141,6 +142,8 @@ test('release package excludes private sources, hidden files and stale bytes', a
   assert(!result.files.includes('assets/js/private.json'));
   assert(!result.files.includes('assets/js/private.js'));
   assert(result.files.includes('assets/js/design-demo.js'));
+  assert(DEMO_ASSETS.every(file=>result.files.includes(file)));
+  assert(!result.files.includes('assets/video/neuroscience-demos/private.mp4'));
   assert(!result.files.some(file=>file.includes('.private')));
   await verifyRelease({source:root});
   await writeFile(resolve(root,'.public/.secret'),'private');
