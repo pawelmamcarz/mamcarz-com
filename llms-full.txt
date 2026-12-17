@@ -85,7 +85,8 @@ Canonical pages, page descriptions and contact routes are listed in llms.txt.
 - [portfolio.procuracost] ProcuraCost
 - [portfolio.procuracost.type] ProcuraCost: Procurement procedure cost calculator.
 - [portfolio.neuroscience_design] Neuroscience Design
-- [portfolio.neuroscience_design.type] I created a set of instructions for reviewing interfaces with Claude Code and Codex. It helps check whether people can tell what happened after a click and what to do next.
+- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.
+- [portfolio.neuroscience_design.scope] Version 2.2.2 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.
 
 ## Citation policy
 

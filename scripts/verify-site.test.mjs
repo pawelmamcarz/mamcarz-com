@@ -7079,14 +7079,16 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [career.apsolut.title] Associate Partner, CEE Region",
     "- [portfolio.akrobacja_com.current_status] Current aviation venture: akrobacja.com.",
     "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
-    "- [portfolio.neuroscience_design] Neuroscience Design"
+    "- [portfolio.neuroscience_design] Neuroscience Design",
+    "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
+    "- [portfolio.neuroscience_design.scope] Version 2.2.2 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems."
   ];
   for (const line of requiredLines) {
     assert.equal(text.split(/\r?\n/).filter((candidate) => candidate === line).length, 1, line);
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "308fcebf6f73810dac6289e76d52c3168495c1b73a172cd0eeeded87dba91d56",
+    "127a7da764357d9a95e49380518589cae5313bf7320ef92d8881ea12e154156e",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7094,7 +7096,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
 test("Plan 2 Task 10 fix round 3 independently owns the reviewed CSS SHA-256 literal", () => {
   assert.equal(
     createHash("sha256").update(foundationCss).digest("hex"),
-    "824ed401582ddba3790bf52c360403421ae1666c65d2ddf325123890ca550f9a",
+    "e9ba5b8d320da9d9b13ee8e73f5c898e6b083c21f3bf5d189d56eeed95481f59",
     "the test-owned literal must identify the exact CSS bytes reviewed in Task 10"
   );
 });

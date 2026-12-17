@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neuroscience Design · Interface reviews · Paweł Mamcarz</title>
-<meta name="description" content="How do you review an interface with Claude Code and Codex? Explore a lost connection during checkout and try a review prompt on your own form.">
+<meta name="description" content="Install Neuroscience Design 2.2.2 for Codex, Grok Build or Claude Code. See how the plugin helps you review a checkout when the connection drops.">
 <meta name="author" content="Paweł Mamcarz">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mamcarz.com/en/neuroscience-design/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="en" href="https://mamcarz.com/en/neuroscience-design/">
 <link rel="alternate" hreflang="x-default" href="https://mamcarz.com/neuroscience-design/">
 <meta property="og:title" content="Neuroscience Design · Interface reviews · Paweł Mamcarz">
-<meta property="og:description" content="How do you review an interface with Claude Code and Codex? Explore a lost connection during checkout and try a review prompt on your own form.">
+<meta property="og:description" content="Install Neuroscience Design 2.2.2 for Codex, Grok Build or Claude Code. See how the plugin helps you review a checkout when the connection drops.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mamcarz.com/en/neuroscience-design/">
 <meta property="og:image" content="https://mamcarz.com/assets/img/portrait-og.jpg">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="Paweł Mamcarz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Neuroscience Design · Interface reviews · Paweł Mamcarz">
-<meta name="twitter:description" content="How do you review an interface with Claude Code and Codex? Explore a lost connection during checkout and try a review prompt on your own form.">
+<meta name="twitter:description" content="Install Neuroscience Design 2.2.2 for Codex, Grok Build or Claude Code. See how the plugin helps you review a checkout when the connection drops.">
 <meta name="twitter:image" content="https://mamcarz.com/assets/img/portrait-og.jpg">
 <script type="application/ld+json">
 {
@@ -32,7 +32,7 @@
   "@type": "WebPage",
   "name": "Neuroscience Design",
   "url": "https://mamcarz.com/en/neuroscience-design/",
-  "description": "How do you review an interface with Claude Code and Codex? Explore a lost connection during checkout and try a review prompt on your own form.",
+  "description": "Install Neuroscience Design 2.2.2 for Codex, Grok Build or Claude Code. See how the plugin helps you review a checkout when the connection drops.",
   "inLanguage": "en"
 }
 </script>
@@ -72,11 +72,12 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/o-mnie/#neuroscience-design">About</a><span aria-hidden="true">/</span><span aria-current="page">Neuroscience Design</span></nav>
       <div class="design-layout">
         <div>
-          <p class="section-label" data-fact-id="portfolio.neuroscience_design.license">Open source project</p>
+          <p class="section-label"><span data-fact-id="portfolio.neuroscience_design.license">Open source project</span> · <span data-fact-id="portfolio.neuroscience_design.version">Version 2.2.2</span></p>
           <h1 class="page-title" data-fact-id="portfolio.neuroscience_design">Neuroscience Design</h1>
-          <p class="page-lead" data-fact-id="portfolio.neuroscience_design.type">I created a set of instructions for reviewing interfaces with Claude Code and Codex. It helps check whether people can tell what happened after a click and what to do next.</p>
+          <p class="page-lead" data-fact-id="portfolio.neuroscience_design.type">I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.</p>
           <div class="page-actions">
-            <a class="btn-primary" href="https://github.com/pawelmamcarz/neuroscience-design">View project on GitHub</a>
+            <a class="btn-primary" href="#plugins">Install the plugin</a>
+            <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design">View project on GitHub</a>
             <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design/blob/main/LICENSE" data-fact-id="portfolio.neuroscience_design.mit">MIT licence</a>
           </div>
         </div>
@@ -107,20 +108,39 @@
       <h2>What does the AI agent check?</h2>
       <div>
         <p data-fact-id="portfolio.neuroscience_design.method">The agent follows a task from the first click to a confirmed outcome. It separates observations from assumptions and suggests a test for each proposed change.</p>
-        <p data-fact-id="portfolio.neuroscience_design.scope">Version 2.2 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.</p>
+        <p data-fact-id="portfolio.neuroscience_design.scope">Version 2.2.2 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.</p>
         <p data-fact-id="portfolio.neuroscience_design.evidence">Research on attention and what people expect after a click suggests changes worth exploring. Each idea still needs testing with users.</p>
         <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design/blob/main/references/scientific-sources.md">Research sources and limitations</a>
       </div>
     </div>
   </section>
-  <section class="design-review">
+  <section class="design-review design-plugins" id="plugins" aria-labelledby="plugins-title">
     <div class="section-shell design-layout">
       <div>
-        <h2>Try it on your own form</h2>
-        <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design#install">Installation instructions</a>
+        <h2 id="plugins-title">Plugin installation</h2>
+        <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design#install">All installation options</a>
       </div>
+      <dl>
+        <div>
+          <dt><a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design#codex">Codex</a></dt>
+          <dd data-fact-id="portfolio.neuroscience_design.codex">After installation, start a new session and select Neuroscience Design from the skills menu.</dd>
+        </div>
+        <div>
+          <dt><a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design#grok-build-cli">Grok Build CLI</a></dt>
+          <dd><span data-fact-id="portfolio.neuroscience_design.grok">In a new session, enter this command followed by the user’s task.</span> <code data-fact-id="portfolio.neuroscience_design.grok_command">/neuroscience-design:audit</code></dd>
+        </div>
+        <div>
+          <dt><a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design#claude-code">Claude Code</a></dt>
+          <dd data-fact-id="portfolio.neuroscience_design.claude">Describe what you want to check. Claude Code activates the skill when it recognises a matching task.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <section class="design-review">
+    <div class="section-shell design-layout">
+      <h2>Try it on your own form</h2>
       <div>
-        <blockquote>Use $neuroscience-design to review the form in a test environment. Check what happens when I tap “Save” twice, lose the connection and reopen the app. Do I see a single saved entry? Describe what you could verify, identify the risk and propose a test. Leave the code unchanged.</blockquote>
+        <blockquote>Review this form in a test environment. Check what happens when I tap “Save” twice, lose the connection and reopen the app. Do I see a single saved entry? Describe what you could verify, identify the risk and propose a test. Leave the code unchanged.</blockquote>
         <a class="text-link" href="https://github.com/pawelmamcarz/neuroscience-design/blob/main/examples/scored-save-flow.md">Read a sample review of saving a note</a>
       </div>
     </div>
