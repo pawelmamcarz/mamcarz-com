@@ -8,7 +8,9 @@ Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML st
 
 Na stronie Neuroscience Design 2.2.3 można sprawdzić, co się dzieje po jednym lub dwóch szybkich kliknięciach „Zapisz”. Dwa warianty formularza pokazują liczbę żądań i zapisów. Demo działa lokalnie w przeglądarce po polsku i angielsku. Bez JavaScriptu można przeczytać porównanie i test utraty potwierdzenia.
 
-Treść pochodzi z commita `29cdb13`. Wspólny token zasobów to `20261217-flightplan-10`.
+Przed demonstracją opowiadam, jak wieloletnia praktyka projektowania interfejsów i wyniki badań złożyły się na Neuroscience Design.
+
+Treść pochodzi z commita `d8783dc`. Wspólny token zasobów to `20261217-flightplan-10`.
 
 ## Wersja 2026.51.2 z dnia 17 grudnia 2026
 
