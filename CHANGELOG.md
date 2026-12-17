@@ -4,6 +4,12 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.5 z dnia 17 grudnia 2026
+
+Z polskiej i angielskiej strony Neuroscience Design można otworzyć wtyczkę w Claude Directory. Link znajduje się obok przycisku dema i w sekcji instalacji.
+
+Treść pochodzi z commita `ab7bef6`. Wspólny token zasobów to `20261217-flightplan-12`.
+
 ## Wersja 2026.51.4 z dnia 17 grudnia 2026
 
 Na polskiej i angielskiej stronie Neuroscience Design oraz w indeksie dla asystentów AI widnieje wersja 2.2.4.
