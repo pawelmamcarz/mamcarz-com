@@ -7083,7 +7083,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
     "- [portfolio.neuroscience_design] Neuroscience Design",
     "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
-    "- [portfolio.neuroscience_design.scope] Version 2.2.3 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.",
+    "- [portfolio.neuroscience_design.scope] Version 2.2.4 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.",
     "- [portfolio.neuroscience_design.demo] This simulation runs in your browser. It sends no requests and saves no data on a server."
   ];
   for (const line of requiredLines) {
@@ -7091,7 +7091,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "89bbcf406ee07de8d55fe96f49499de4fae2ae79527ed921f0d53ad5010fee64",
+    "2119c76ebb7365a17cde16935f17ce9f43de9f7a9f2bbafe67ba63d15c29776c",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
