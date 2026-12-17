@@ -283,7 +283,7 @@ test('Save demo counts accepted clicks, blocks overlapping runs and cancels pend
   const backToTop = { hidden: false };
   let onIntersection;
   runInNewContext(script, {
-    document: { querySelector: () => demo, getElementById: () => backToTop },
+    document: { querySelector: selector => selector === '.design-demo' ? demo : null, getElementById: () => backToTop },
     IntersectionObserver: class {
       constructor(fn) { onIntersection = fn; }
       observe(target) { assert.equal(target, demo); }

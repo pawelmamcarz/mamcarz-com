@@ -12,6 +12,15 @@
     observer.observe(demo);
   }
 
+  const languageLink = document.querySelector('.nav-lang');
+  if (languageLink) {
+    const syncAnchor = () => {
+      languageLink.hash = location.hash === '#demo' ? '#demo' : '';
+    };
+    syncAnchor();
+    window.addEventListener('hashchange', syncAnchor);
+  }
+
   const actions = demo.querySelector('.demo-actions');
   const buttons = actions.querySelectorAll('[data-clicks]');
   const reset = actions.querySelector('.demo-reset');
