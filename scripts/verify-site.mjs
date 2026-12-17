@@ -38,7 +38,7 @@ const unsupportedLlmsFullClauses = Object.freeze([
 // These exact stylesheet bytes received the Task 10 browser, viewport and interaction review.
 // Without a browser engine, a partial cascade model is unsound: any CSS byte change must trigger
 // renewed visual/cascade review followed by an explicit digest baseline refresh.
-const TASK10_REVIEWED_CSS_SHA256 = "e9ba5b8d320da9d9b13ee8e73f5c898e6b083c21f3bf5d189d56eeed95481f59";
+const TASK10_REVIEWED_CSS_SHA256 = "9079e5b81a6f18966f065ff2c66b0c212ed8a63debc60a6477b703dec33536ed";
 const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com"});
 
 function approvedPublicationAnchor(anchor) {
@@ -152,8 +152,8 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Projects, knowledge and speaking",
   "- [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.",
   "- [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.",
-  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interface review, payment example and project repository.",
-  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interface review, payment example and project repository.",
+  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
+  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
   "- [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.",
@@ -4485,6 +4485,18 @@ function expectedPageNavigation(lang) {
   ];
 }
 
+function hasExpectedPageScripts(path, elements) {
+  const scripts = elements.filter((element) => element.name === "script" && element.attributes.has("src"));
+  const expected = [SHARED_SCRIPT_SRC];
+  if (path === "neuroscience-design/index.html" || path === "en/neuroscience-design/index.html") {
+    expected.push(`/assets/js/design-demo.js?v=${ASSET_CACHE_VERSION}`);
+  }
+  return scripts.length === expected.length && expected.every((src) => scripts.some((script) =>
+    exactApplicationResourceAttributes(script, { src, defer: null })
+      && elementIsActiveResource(script) && rawElementText(script).trim() === ""
+  ));
+}
+
 function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
   const parsed = parseStaticHtml(html);
   for (const syntaxError of parsed.errors) {
@@ -4570,14 +4582,8 @@ function verifyPageShell(path, html, lang, route, pairedRoute, errors) {
     error(errors, "page-stylesheet", path, `requires one active shared stylesheet ${expectedStylesheet}`);
   }
 
-  const expectedScript = SHARED_SCRIPT_SRC;
-  const scriptCandidates = elements.filter((element) => element.name === "script" && element.attributes.has("src"));
-  const validScripts = scriptCandidates.filter((element) => elementHasExactAttributeNames(element, new Set(["src", "defer"]))
-    && elementAttribute(element, "src") === expectedScript
-    && element.attributes.has("defer")
-    && elementIsActiveResource(element));
-  if (scriptCandidates.length !== 1 || validScripts.length !== 1) {
-    error(errors, "page-script", path, `requires one active deferred shared script ${expectedScript}`);
+  if (!hasExpectedPageScripts(path, elements)) {
+    error(errors, "page-script", path, "requires the exact deferred scripts for this page");
   }
 
   const siteNavs = activeElements.filter((element) => element.name === "nav" && elementHasClass(element, "site-nav"));
@@ -10762,12 +10768,8 @@ async function verifyMetadata(factData, context) {
 
     if (!PLAN3_ARTIFACT_FILES.has(entry.file)) {
       const stylesheets = all.filter((element) => element.name === "link" && (elementAttributeTokens(element, "rel").includes("stylesheet") || (elementAttribute(element, "href") ?? "").startsWith("/assets/css/style.css")));
-      const scripts = all.filter((element) => element.name === "script" && ((elementAttribute(element, "src") ?? "").startsWith("/assets/js/main.js") || element.attributes.has("src")));
       const validStyles = stylesheets.filter((element) => elementIsActiveResource(element) && elementAttribute(element, "href") === SHARED_STYLESHEET_HREF);
-      const validScripts = scripts.filter((element) => elementIsActiveResource(element)
-        && elementAttribute(element, "src") === SHARED_SCRIPT_SRC
-        && element.attributes.has("defer"));
-      if (stylesheets.length !== 1 || validStyles.length !== 1 || scripts.length !== 1 || validScripts.length !== 1) {
+      if (stylesheets.length !== 1 || validStyles.length !== 1 || !hasExpectedPageScripts(entry.file, all)) {
         error(context.errors, "metadata-assets", entry.file, "site shell requires exact Flight Plan 3 CSS and deferred JS assets");
       }
     }

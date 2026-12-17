@@ -43,8 +43,8 @@ This file is a navigation index for search engines and AI assistants. Lines with
 ### Projects, knowledge and speaking
 - [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.
 - [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.
-- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interface review, payment example and project repository.
-- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interface review, payment example and project repository.
+- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.
+- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.
 - [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.
 - [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.
 - [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.

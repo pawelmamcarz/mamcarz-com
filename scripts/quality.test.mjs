@@ -10,6 +10,7 @@ import { packageSite, PUBLIC_ROOT_FILES } from './package-site.mjs';
 import { verifyRelease } from './verify-release.mjs';
 import { analyseLlms, analysePage, crossPageChecks, runSeoReport } from './seo-report.mjs';
 import { DESTINATIONS } from '../worker/navigation.js';
+import { ASSET_CACHE_VERSION } from '../version.js';
 
 const source = await readFile(new URL('../assets/js/main.js', import.meta.url), 'utf8');
 
@@ -128,6 +129,8 @@ test('release package excludes private sources, hidden files and stale bytes', a
   }
   await mkdir(resolve(root,'assets/js'),{recursive:true});
   await writeFile(resolve(root,'assets/js/main.js'),'// public');
+  await copyFile(resolve('assets/js/design-demo.js'),resolve(root,'assets/js/design-demo.js'));
+  await writeFile(resolve(root,'assets/js/private.js'),'// private');
   await writeFile(resolve(root,'AGENTS.md'),'private');
   await writeFile(resolve(root,'assets/js/private.json'),'private');
   await mkdir(resolve(root,'assets/img/.private'),{recursive:true});
@@ -136,6 +139,8 @@ test('release package excludes private sources, hidden files and stale bytes', a
   const result=await packageSite(root);
   assert(!result.files.includes('AGENTS.md'));
   assert(!result.files.includes('assets/js/private.json'));
+  assert(!result.files.includes('assets/js/private.js'));
+  assert(result.files.includes('assets/js/design-demo.js'));
   assert(!result.files.some(file=>file.includes('.private')));
   await verifyRelease({source:root});
   await writeFile(resolve(root,'.public/.secret'),'private');
@@ -185,7 +190,9 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
     const page = await readFile(projectPath, 'utf8');
     assert.ok(page.includes(`href="${other}/neuroscience-design/" class="nav-lang"`));
     assert.ok(page.includes(`href="${repository}"`));
-    assert.ok(page.includes(`href="${repository}/blob/main/examples/scored-save-flow.md"`));
+    const skill = `${repository}/blob/main/skills/neuroscience-design`;
+    assert.ok(page.includes(`href="${skill}/examples/scored-save-flow.md"`));
+    assert.ok(page.includes(`href="${skill}/references/scientific-sources.md"`));
     const instructions = lang === 'pl' ? '/blob/main/README.pl.md#instalacja' : '#install';
     assert.ok(page.includes(`href="${repository}${instructions}"`));
     const demo = page.match(/<section\b[^>]*id="payment-example"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -205,12 +212,12 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
   }
 });
 
-test('Neuroscience Design 2.2.2 links each plugin to the matching installation instructions', async () => {
+test('Neuroscience Design 2.2.3 links each plugin to the matching installation instructions', async () => {
   const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
   for (const [prefix, readme] of [['', '/blob/main/README.pl.md'], ['en/', '']]) {
     const page = await readFile(prefix + 'neuroscience-design/index.html', 'utf8');
     const hero = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
-    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.2\.2</);
+    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.2\.3</);
     assert.ok(hero.includes('href="#plugins"'));
     const section = page.match(/<section\b[^>]*id="plugins"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
@@ -219,6 +226,98 @@ test('Neuroscience Design 2.2.2 links each plugin to the matching installation i
     }
     assert.ok(section.includes('data-fact-id="portfolio.neuroscience_design.grok_command">/neuroscience-design:audit</code>'));
     const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1];
-    for (const term of ['2.2.2', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
+    for (const term of ['2.2.3', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
   }
+});
+
+test('the interactive demo is linked, labelled and loaded once on each project page', async () => {
+  const script = `<script src="/assets/js/design-demo.js?v=${ASSET_CACHE_VERSION}" defer></script>`;
+  for (const prefix of ['', 'en/']) {
+    const file = prefix + 'neuroscience-design/index.html';
+    const html = await readFile(file, 'utf8');
+    assert.ok(html.includes('href="#demo"'), file);
+    assert.ok(html.includes('<section class="design-demo" id="demo" aria-labelledby="demo-title">'), file);
+    assert.equal(html.match(/ id="demo-title"/g)?.length, 1, file);
+    assert.equal(html.split(script).length, 2, file);
+  }
+});
+
+test('Save demo counts accepted clicks, blocks overlapping runs and cancels pending writes on reset', async () => {
+  const script = await readFile('assets/js/design-demo.js', 'utf8');
+  function button(clicks) {
+    return {
+      dataset: { clicks },
+      addEventListener(name, fn) { this[name] = fn; },
+      setAttribute(name, value) { this[name] = value; }
+    };
+  }
+  const one = button('1'), two = button('2'), reset = button();
+  const report = { textContent: 'double', dataset: { idle: 'idle', single: 'single', running: 'running' } };
+  const labels = { ready: 'ready', pending: 'pending', saved: 'saved' };
+  const forms = ['off', 'on'].map(guard => ({
+    dataset: { guard },
+    fields: { '.demo-state': {}, '[data-requests]': {}, '[data-writes]': {} },
+    querySelector(selector) { return this.fields[selector]; }
+  }));
+  const actions = { hidden: true, querySelectorAll: () => [one, two], querySelector: () => reset };
+  const demo = {
+    querySelectorAll: () => forms,
+    querySelector: selector => ({
+      '.demo-actions': actions, '.demo-readout': { dataset: labels }, '[role="status"]': report
+    })[selector]
+  };
+  // Advance simulated time deterministically without opening a browser or waiting for timers.
+  let now = 0;
+  const timers = new Set();
+  function advance(ms) {
+    const end = now + ms;
+    while (timers.size) {
+      const first = [...timers].sort((a, b) => a.at - b.at)[0];
+      if (first.at > end) break;
+      timers.delete(first);
+      now = first.at;
+      first.fn();
+    }
+    now = end;
+  }
+  runInNewContext(script, {
+    document: { querySelector: () => demo },
+    setTimeout(fn, delay) {
+      const id = { fn, at: now + delay };
+      timers.add(id);
+      return id;
+    },
+    clearTimeout(id) { timers.delete(id); }
+  });
+  const values = selector => forms.map(form => form.fields[selector].textContent);
+  const writes = () => values('[data-writes]');
+  assert.equal(actions.hidden, false);
+  assert.deepEqual(writes(), ['0', '0']);
+  two.click();
+  one.click();
+  advance(150);
+  assert.equal(one['aria-disabled'], 'true');
+  assert.deepEqual(values('[data-requests]'), ['2', '1']);
+  assert.deepEqual(writes(), ['0', '0']);
+  advance(750);
+  assert.deepEqual(values('.demo-state'), ['pending', 'saved']);
+  advance(150);
+  assert.deepEqual(writes(), ['2', '1']);
+  assert.equal(report.textContent, 'double');
+  assert.equal(one['aria-disabled'], 'false');
+  two.click();
+  advance(50);
+  reset.click();
+  advance(1200);
+  assert.deepEqual(writes(), ['0', '0']);
+  assert.equal(report.textContent, 'idle');
+  two.click();
+  advance(250);
+  reset.click();
+  one.click();
+  advance(1100);
+  assert.deepEqual(values('[data-requests]'), ['1', '1']);
+  assert.deepEqual(writes(), ['1', '1']);
+  assert.equal(report.textContent, 'single');
+  assert.equal(timers.size, 0);
 });

@@ -9,6 +9,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 import { PUBLIC_PAGES, parseCssRules, readFacts, runVerification } from "./verify-site.mjs";
+import { ASSET_CACHE_VERSION } from "../version.js";
 
 const execFileAsync = promisify(execFile);
 const modulePath = resolve("scripts/verify-site.mjs");
@@ -716,6 +717,7 @@ async function fixture({ facts = [fact()], blocked_claims = [blockedClaim()], pu
     writeFile(resolve(root, "404.html"), notFoundHtml),
     writeFile(resolve(root, "assets/css/style.css"), css),
     writeFile(resolve(root, "assets/js/main.js"), js),
+    writeFile(resolve(root, "assets/js/design-demo.js"), "// demo"),
     ...(heroImage === null ? [] : [writeFile(resolve(root, "assets/img/IMG_3284-480.webp"), heroImage)]),
     writeFile(resolve(root, "llms.txt"), llms),
     writeFile(resolve(root, "llms-full.txt"), llmsFull),
@@ -7081,14 +7083,15 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
     "- [portfolio.neuroscience_design] Neuroscience Design",
     "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
-    "- [portfolio.neuroscience_design.scope] Version 2.2.2 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems."
+    "- [portfolio.neuroscience_design.scope] Version 2.2.3 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.",
+    "- [portfolio.neuroscience_design.demo] This simulation runs in your browser. It sends no requests and saves no data on a server."
   ];
   for (const line of requiredLines) {
     assert.equal(text.split(/\r?\n/).filter((candidate) => candidate === line).length, 1, line);
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "127a7da764357d9a95e49380518589cae5313bf7320ef92d8881ea12e154156e",
+    "89bbcf406ee07de8d55fe96f49499de4fae2ae79527ed921f0d53ad5010fee64",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7096,7 +7099,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
 test("Plan 2 Task 10 fix round 3 independently owns the reviewed CSS SHA-256 literal", () => {
   assert.equal(
     createHash("sha256").update(foundationCss).digest("hex"),
-    "e9ba5b8d320da9d9b13ee8e73f5c898e6b083c21f3bf5d189d56eeed95481f59",
+    "9079e5b81a6f18966f065ff2c66b0c212ed8a63debc60a6477b703dec33536ed",
     "the test-owned literal must identify the exact CSS bytes reviewed in Task 10"
   );
 });
@@ -7325,9 +7328,12 @@ function plan3Schema(entry, shape = "graph") {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [node] });
 }
 
+const demoScript = `<script src="/assets/js/design-demo.js?v=${ASSET_CACHE_VERSION}" defer></script>`;
+
 function plan3Page(entry, { body, head = "", schema = plan3Schema(entry), hreflang = plan3Hreflang(entry), assets = null } = {}) {
+  const extraScript = entry.route.endsWith("/neuroscience-design/") ? demoScript : "";
   const shellAssets = assets ?? (plan3ShellFiles.has(entry.file)
-    ? '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-9">\n<script src="/assets/js/main.js?v=20261217-flightplan-9" defer></script>'
+    ? '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-9">\n<script src="/assets/js/main.js?v=20261217-flightplan-9" defer></script>' + extraScript
     : "");
   const content = body ?? (entry.file === "index.html" ? '<p data-fact-id="fixture.claim">Verified claim</p>' : "Page copy");
   const locale = entry.lang === "pl" ? "pl_PL" : "en_US";
@@ -7437,6 +7443,23 @@ test("Plan 3 Task 1 accepts the exact independent 29-route metadata manifest", a
   const presentation = result.errors.filter((item) => item.startsWith("ERROR presentation-index-manifest "));
   assert.equal(presentation.length, 17, "synthetic route fixtures must not impersonate the 17 reviewed presentation-index files");
   assert.deepEqual(result.errors.filter((item) => !item.startsWith("ERROR presentation-index-manifest ")), []);
+});
+
+test("the demo script is required exactly once and only on Neuroscience Design routes", async () => {
+  const files = {};
+  for (const [file, replacement] of [
+    ["neuroscience-design/index.html", ""],
+    ["en/neuroscience-design/index.html", demoScript + demoScript],
+    ["o-mnie/index.html", demoScript]
+  ]) {
+    const entry = plan3ExpectedPublicPages.find((candidate) => candidate.file === file);
+    files[file] = plan3Page(entry).replace(demoScript, "").replace("</head>", replacement + "</head>");
+  }
+  const root = await plan3Root({ files });
+  const result = await runVerification({ root, scope: "metadata" });
+  for (const file of Object.keys(files)) {
+    assert.ok(result.errors.some((line) => line.startsWith(`ERROR metadata-assets ${file}:`)), file);
+  }
 });
 
 test("Bilingual WebPage routes require site assets and approved numeric claims", async () => {
