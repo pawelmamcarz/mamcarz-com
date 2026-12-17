@@ -294,18 +294,18 @@ function task9ExpectedShell(entry) {
   return Object.freeze({
     nav: `<nav class="site-nav" aria-label="${copy.navLabel}"><a href="${copy.home}" class="nav-logo"${logoCurrent}><b>PM</b> · Mamcarz.com</a><ul class="nav-list" id="nav-menu"><li><details class="nav-group"><summary>${copy.group}</summary><ul class="nav-submenu">${submenu}</ul></details></li>${primary}</ul><a href="${entry.counterpart}" class="nav-lang">${copy.language}</a><button class="nav-toggle" id="nav-toggle" aria-label="${copy.toggle}" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button></nav>`,
     controls: `<div class="nav-overlay" id="nav-overlay"></div><button class="back-to-top" id="backToTop" aria-label="${copy.back}">↑</button>`,
-    footer: `<footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${copy.home}" aria-label="${copy.logoLabel}"><img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${footer}</ul></footer>`
+    footer: `<footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${copy.home}" aria-label="${copy.logoLabel}"><img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${footer}</ul></footer>`
   });
 }
 
 function task9CanonicalHtml(entry, html = task9SiteShellProductHtml[entry.path]) {
   const shell = task9ExpectedShell(entry);
   return html
-    .replace(/\/assets\/css\/style\.css\?v=[^"']+/g, "/assets/css/style.css?v=20261120-flightplan-7")
+    .replace(/\/assets\/css\/style\.css\?v=[^"']+/g, "/assets/css/style.css?v=20261217-flightplan-8")
     .replace(/<nav class="site-nav"[\s\S]*?<\/nav>/, shell.nav)
     .replace(/<div class="nav-overlay"[\s\S]*?<\/div>\s*<button class="back-to-top"[\s\S]*?<\/button>/, shell.controls)
     .replace(/<footer(?: class="site-footer")?>[\s\S]*?<\/footer>/, shell.footer)
-    .replace(/<script src="\/assets\/js\/main\.js\?v=[^"]+" defer><\/script>/, '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>');
+    .replace(/<script src="\/assets\/js\/main\.js\?v=[^"]+" defer><\/script>/, '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>');
 }
 
 function task9ProtectedContent(html) {
@@ -419,15 +419,15 @@ function pageShellFixture({ lang, plRoute, enRoute, body = "", head = "", title 
     <link rel="alternate" hreflang="pl" href="https://mamcarz.com${plRoute}">
     <link rel="alternate" hreflang="en" href="https://mamcarz.com${enRoute}">
     <link rel="alternate" hreflang="x-default" href="https://mamcarz.com${plRoute}">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">
     ${head}
   </head><body data-page="${dataPage}">
     <a class="skip-link" href="#main">Skip</a>
     ${pageNavigationFixture(lang, pairedRoute, route)}
     <button class="back-to-top" id="backToTop" aria-label="${lang === "pl" ? "Wróć na górę" : "Back to top"}">↑</button>
     <main id="main" tabindex="-1"><header class="page-hero"><h1>${title}</h1>${lead ? `<p class="page-lead">${lead}</p>` : ""}</header>${body}</main>
-    <footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${lang === "pl" ? "/" : "/en/"}" aria-label="${lang === "pl" ? "Paweł Mamcarz, strona główna" : "Paweł Mamcarz, homepage"}"><img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${(lang === "pl" ? task9ShellCopy.pl.footer : task9ShellCopy.en.footer).map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></footer>
-    <script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>
+    <footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${lang === "pl" ? "/" : "/en/"}" aria-label="${lang === "pl" ? "Paweł Mamcarz, strona główna" : "Paweł Mamcarz, homepage"}"><img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${(lang === "pl" ? task9ShellCopy.pl.footer : task9ShellCopy.en.footer).map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></footer>
+    <script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>
   </body></html>`;
 }
 
@@ -492,6 +492,8 @@ async function pageArchitectureFixture({ files, facts, public_claim_surfaces, ex
       "en/prywatnosc/index.html": await readFile(resolve("en/prywatnosc/index.html"), "utf8"),
       "o-mnie/index.html": await readFile(resolve("o-mnie/index.html"), "utf8"),
       "en/o-mnie/index.html": await readFile(resolve("en/o-mnie/index.html"), "utf8"),
+      "neuroscience-design/index.html": await readFile(resolve("neuroscience-design/index.html"), "utf8"),
+      "en/neuroscience-design/index.html": await readFile(resolve("en/neuroscience-design/index.html"), "utf8"),
       "assets/img/about-portrait-760.jpg": "fixture-jpg",
       "assets/img/about-portrait-480.webp": "fixture-webp",
       "assets/img/about-portrait-760.webp": "fixture-webp",
@@ -645,7 +647,7 @@ function homepageFixture(lang, content) {
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite"},{"@type":"Person"}]}</script>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">
   </head><body>
     <a href="#main" class="skip-link">${skipLabel}</a>
     ${navigationFixture[lang]}<main id="main">
@@ -654,7 +656,7 @@ function homepageFixture(lang, content) {
     <section id="about">${controlledAboutFixture(lang)}</section>
     <section id="contact">${contactIntents.map(([label, subject]) => `<a class="contact-detail" href="mailto:pawel@mamcarz.com?subject=${subject}">${label}</a>`).join("")}<a class="js-email" href="mailto:pawel@mamcarz.com">pawel@mamcarz.com</a>${contactPortraitFixture(lang)}</section>
   </main><footer><a href="${projectsHref}">${projectsLabel}</a></footer><div id="ai-chat" hidden><input id="chat-input" maxlength="2000"></div><p data-chat-fallback>Email contact is available.</p>
-    <script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>
+    <script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>
   </body></html>`;
 }
 
@@ -853,6 +855,8 @@ async function productionRegistryFixture(overrides = {}) {
       "en/wystapienia/index.html": speakingProductHtml.en,
       "o-mnie/index.html": await readFile(resolve("o-mnie/index.html"), "utf8"),
       "en/o-mnie/index.html": await readFile(resolve("en/o-mnie/index.html"), "utf8"),
+      "neuroscience-design/index.html": await readFile(resolve("neuroscience-design/index.html"), "utf8"),
+      "en/neuroscience-design/index.html": await readFile(resolve("en/neuroscience-design/index.html"), "utf8"),
       "assets/img/portfolio/akrobacja.webp": "fixture-webp",
       "assets/img/portfolio/akrobacja.jpg": "fixture-jpg",
       ...speakingProductAssets,
@@ -1084,14 +1088,14 @@ function knowledgePageFixture(lang) {
     <link rel="canonical" href="${url}"><link rel="alternate" hreflang="pl" href="https://mamcarz.com${plRoute}"><link rel="alternate" hreflang="en" href="https://mamcarz.com${enRoute}"><link rel="alternate" hreflang="x-default" href="https://mamcarz.com${plRoute}">
     <meta property="og:title" content="${contract.metaTitle}"><meta property="og:description" content="${copy.description}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="https://mamcarz.com/assets/img/og.jpg"><meta property="og:image:alt" content="${contract.metaTitle}"><meta property="og:locale" content="${copy.ogLocale}"><meta property="og:locale:alternate" content="${lang === "pl" ? "en_US" : "pl_PL"}"><meta property="og:site_name" content="Paweł Mamcarz">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">
   </head><body class="knowledge-page" data-page="knowledge">
     <a href="#main" class="skip-link">${copy.skip}</a>
     <nav class="site-nav" aria-label="${copy.navLabel}"><a href="${copy.home}" class="nav-logo"><b>PM</b> · Mamcarz.com</a><ul class="nav-list" id="nav-menu"><li><details class="nav-group"><summary>${copy.advisory}</summary><ul class="nav-submenu">${submenu}</ul></details></li>${primary}</ul><a href="${copy.paired}" class="nav-lang">${copy.pairedLabel}</a><button class="nav-toggle" id="nav-toggle" aria-label="${copy.toggle}" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button></nav>
     <div class="nav-overlay" id="nav-overlay"></div><button class="back-to-top" id="backToTop" aria-label="${lang === "pl" ? "Wróć na górę" : "Back to top"}">↑</button>
     <main id="main" tabindex="-1"><header class="page-hero knowledge-hero"><div class="page-hero-content"><nav class="breadcrumb" aria-label="${copy.breadcrumbLabel}"><a href="${copy.home}">${copy.breadcrumbHome}</a><span aria-hidden="true">/</span><span aria-current="page">${contract.title}</span></nav><p class="knowledge-kicker">${copy.kicker}</p><h1 class="page-title">${contract.title}</h1><p class="page-lead">${contract.purpose}</p></div></header><section class="knowledge-index" data-section="resources"><div class="section-shell knowledge-index__head"><p class="section-label">${copy.catalogue}</p><p>${copy.catalogueCopy}</p></div>${resources}</section><aside class="knowledge-contact"><div class="section-shell knowledge-contact__inner"><p class="knowledge-contact__label">${copy.contactLabel}</p><p>${copy.contactCopy}</p><a class="btn-primary" href="${contract.ctaHref}">${contract.ctaLabel}</a></div></aside></main>
-    <footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${copy.home}" aria-label="${copy.logoLabel}"><img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${footer}</ul></footer>
-    <script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>
+    <footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="${copy.home}" aria-label="${copy.logoLabel}"><img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links">${footer}</ul></footer>
+    <script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>
   </body></html>`;
 }
 
@@ -1377,24 +1381,24 @@ test("Plan 2 Task 1 requires exact canonical, real hreflang and paired language 
 test("Plan 2 Task 1 rejects inactive asset decoys and navigation routes outside site-nav", async () => {
   const mutations = [
     ["stylesheet template decoy", "page-stylesheet", (html) => html.replace(
-      '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-      '<link rel="stylesheet" href="/assets/css/wrong.css"><template><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></template>'
+      '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+      '<link rel="stylesheet" href="/assets/css/wrong.css"><template><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></template>'
     )],
     ["stylesheet hidden decoy", "page-stylesheet", (html) => html.replace(
-      '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-      '<link rel="stylesheet" href="/assets/css/wrong.css"><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" hidden>'
+      '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+      '<link rel="stylesheet" href="/assets/css/wrong.css"><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" hidden>'
     )],
     ["script noscript decoy", "page-script", (html) => html.replace(
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7"></script><noscript><script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></noscript>'
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8"></script><noscript><script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></noscript>'
     )],
     ["script template decoy", "page-script", (html) => html.replace(
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7"></script><template><script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></template>'
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8"></script><template><script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></template>'
     )],
     ["script hidden decoy", "page-script", (html) => html.replace(
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-      '<script src="/assets/js/main.js?v=20261120-flightplan-7"></script><script src="/assets/js/main.js?v=20261120-flightplan-7" defer hidden></script>'
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+      '<script src="/assets/js/main.js?v=20261217-flightplan-8"></script><script src="/assets/js/main.js?v=20261217-flightplan-8" defer hidden></script>'
     )],
     ["route outside navigation", "page-navigation", (html) => html
       .replace('<a href="/lotnictwo/">Lotnictwo</a>', '<a href="/usunieta-trasa/">Lotnictwo</a>')
@@ -2638,7 +2642,7 @@ test("Plan 2 Task 2 fix round 5 rejects self-closing syntax on every non-void HT
     ["paragraph", (html) => html.replace('<p class="section-label">01 / Problem</p>', '<p class="section-label"/>')],
     ["details", (html) => html.replace('<details class="nav-group">', '<details class="nav-group"/>')],
     ["summary", (html) => html.replace("<summary>Doradztwo</summary>", "<summary/>")],
-    ["script", (html) => html.replace('<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>', '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer/>')],
+    ["script", (html) => html.replace('<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>', '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer/>')],
     ["style", (html) => html.replace("</footer>", "<style/></style></footer>")]
   ];
   const outcomes = await Promise.all(cases.map(async ([label, mutate]) => ({
@@ -2658,7 +2662,7 @@ test("Plan 2 Task 2 fix round 5 rejects self-closing syntax on every non-void HT
     ["attributes on a closing tag", (html) => html.replace("<span></span>", "<span></span claim>")],
     ["stray closing tag", (html) => html.replace("</footer>", "</claim></footer>")],
     ["stray opening tag", (html) => html.replace("</footer>", "<span></footer>")],
-    ["closing tag for a void element", (html) => html.replace('<img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async">', '<img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async"></img>')],
+    ["closing tag for a void element", (html) => html.replace('<img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async">', '<img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async"></img>')],
     ["mismatched nesting", (html) => html.replace("</footer>", "<div><span></div></span></footer>")],
     ["slash before stray opening-tag content", (html) => html.replace("<span></span>", "<span / claim></span>")]
   ];
@@ -3027,9 +3031,9 @@ test("Plan 2 Task 4 fix round 2 owns URL-valued metadata, itemid and statically 
 test("Plan 2 Task 4 fix round 2 pins full-document resources, metadata and actionable controls", async () => {
   const cases = [
     ["external OG image", (html) => html.replace('content="https://mamcarz.com/assets/img/og.jpg"', 'content="https://example.com/og.jpg"')],
-    ["signature URL attribute name drift", (html) => html.replace('img src="/assets/img/signature.png?v=20261120-flightplan-7"', 'img data="/assets/img/signature.png?v=20261120-flightplan-7"')],
+    ["signature URL attribute name drift", (html) => html.replace('img src="/assets/img/signature.png?v=20261217-flightplan-8"', 'img data="/assets/img/signature.png?v=20261217-flightplan-8"')],
     ["actionable footer button", (html) => html.replace("</footer>", '<button onclick="location.href=\'/#contact\'">Contact</button></footer>')],
-    ["stylesheet location drift", (html) => html.replace('<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">', '').replace("</body>", '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></body>')],
+    ["stylesheet location drift", (html) => html.replace('<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">', '').replace("</body>", '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></body>')],
     ["inactive resource extra", (html) => html.replace("</footer>", '<template><img src="https://example.com/hidden.png" alt=""></template></footer>')],
     ["unapproved event handler", (html) => html.replace('class="footer-sign"', 'class="footer-sign" onfocus="location.href=\'/#contact\'"')]
   ];
@@ -3167,8 +3171,8 @@ test("Plan 2 Task 2 fix round 5 independently inventories executable, style and 
 
   const duplicateStylesheetHref = await applicationPageMutation({
     mutate: (html) => html.replace(
-      '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-      '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" href="/assets/css/style.css?v=20261120-flightplan-7">'
+      '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+      '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" href="/assets/css/style.css?v=20261217-flightplan-8">'
     )
   });
   assert.ok(errorIds(duplicateStylesheetHref).includes("application-resource-census"), duplicateStylesheetHref.errors.join("\n"));
@@ -4251,7 +4255,7 @@ function notFoundContractFixture() {
     <title>404 · Strona nie istnieje | mamcarz.com</title>
     <meta name="description" content="Pod tym adresem nie ma strony.">
     <meta name="robots" content="noindex, follow">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">
     <style>[data-lang="en"]{display:none}html[lang="en"] [data-lang="pl"]{display:none}html[lang="en"] [data-lang="en"]{display:revert}</style>
     <script>(function(){var english=location.pathname.indexOf("/en/")===0;if(!english)return;document.documentElement.lang="en";document.title="404 · Page not found | mamcarz.com";var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute("content","There is no page at this address.");})();</script>
   </head><body>
@@ -4261,7 +4265,7 @@ function notFoundContractFixture() {
       <a href="/" data-lang="pl">Strona główna</a><a href="/#contact" data-lang="pl">Kontakt</a>
       <a href="/en/" data-lang="en">Home</a><a href="/en/#contact" data-lang="en">Contact</a>
     </main><footer class="site-footer">mamcarz.com</footer>
-    <script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>
+    <script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>
   </body></html>`;
 }
 
@@ -4274,7 +4278,7 @@ test("Plan 3 Task 5 requires one no-JS-safe bilingual 404 document", async (t) =
     ["second h1", "not-found-h1", (html) => html.replace("</main>", "<h1>Duplicate</h1></main>")],
     ["second main", "not-found-main", (html) => html.replace("</footer>", "<main></main></footer>")],
     ["indexable error", "not-found-robots", (html) => html.replace("noindex, follow", "index, follow")],
-    ["stale asset", "not-found-assets", (html) => html.replaceAll("20261120-flightplan-7", "stale")],
+    ["stale asset", "not-found-assets", (html) => html.replaceAll("20261217-flightplan-8", "stale")],
     ["missing English contact", "not-found-links", (html) => html.replace('href="/en/#contact"', 'href="/en/"')],
     ["duplicate id", "not-found-ids", (html) => html.replace("</main>", '<span id="main"></span></main>')],
     ["English default", "not-found-default", (html) => html.replace('<html lang="pl">', '<html lang="en">')],
@@ -5847,8 +5851,8 @@ const task7HomeMutations = [
   ["missing hero image width", "home-hero-image", (html) => html.replace(' width="960"', "")],
   ["missing hero image height", "home-hero-image", (html) => html.replace(' height="1280"', "")],
   ["missing high-priority hero fetch", "home-hero-image", (html) => html.replace(' fetchpriority="high"', "")],
-  ["stale stylesheet cache version", "home-cache-version", (html) => html.replace('style.css?v=20261120-flightplan-7', 'style.css?v=stale')],
-  ["stale browser-script cache version", "home-cache-version", (html) => html.replace('main.js?v=20261120-flightplan-7', 'main.js?v=stale')],
+  ["stale stylesheet cache version", "home-cache-version", (html) => html.replace('style.css?v=20261217-flightplan-8', 'style.css?v=stale')],
+  ["stale browser-script cache version", "home-cache-version", (html) => html.replace('main.js?v=20261217-flightplan-8', 'main.js?v=stale')],
   ["inline presentation style", "home-inline-style", (html) => html.replace('<section id="hero">', '<section id="hero" style="display:block">')]
 ];
 
@@ -5863,36 +5867,36 @@ for (const lang of ["pl", "en"]) {
 
 const task7Round3ExactResourceMutations = [
   ["alternate stylesheet rel", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="alternate stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="alternate stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">'
   )],
   ["stylesheet title attribute", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" title="decoy">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" title="decoy">'
   )],
   ["stylesheet integrity attribute", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" integrity="sha256-decoy">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" integrity="sha256-decoy">'
   )],
   ["stylesheet data decoy", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" data-decoy="true">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" data-decoy="true">'
   )],
   ["deferred async browser script", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer async>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer async>'
   )],
   ["typed browser script", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer type="text/javascript">'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer type="text/javascript">'
   )],
   ["browser script integrity attribute", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer integrity="sha256-decoy">'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer integrity="sha256-decoy">'
   )],
   ["browser script data decoy", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer data-decoy="true">'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer data-decoy="true">'
   )],
   ["disabled latin font preload", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
@@ -6002,12 +6006,12 @@ for (const lang of ["pl", "en"]) {
 
 const task7Round2ActiveResourceMutations = [
   ["stylesheet with inactive media", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" media="not all">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" media="not all">'
   )],
   ["disabled stylesheet", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" disabled>'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" disabled>'
   )],
   ["latin font preload with inactive media", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
@@ -6018,12 +6022,12 @@ const task7Round2ActiveResourceMutations = [
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin media="not all">'
   )],
   ["nomodule browser script", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer nomodule>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer nomodule>'
   )],
   ["stylesheet inside noscript", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<noscript><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></noscript>'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<noscript><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></noscript>'
   )],
   ["latin font preload inside noscript", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
@@ -6034,12 +6038,12 @@ const task7Round2ActiveResourceMutations = [
     '<noscript><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin></noscript>'
   )],
   ["browser script inside noscript", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-    '<noscript><script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></noscript>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+    '<noscript><script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></noscript>'
   )],
   ["stylesheet inside template", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<template><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></template>'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<template><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></template>'
   )],
   ["latin font preload inside template", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
@@ -6050,20 +6054,20 @@ const task7Round2ActiveResourceMutations = [
     '<template><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin></template>'
   )],
   ["browser script inside template", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-    '<template><script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></template>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+    '<template><script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></template>'
   )],
   ["stylesheet inside aria-hidden ancestor", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<div aria-hidden="true"><link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></div>'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<div aria-hidden="true"><link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></div>'
   )],
   ["font preload inside hidden ancestor", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
     '<div hidden><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin></div>'
   )],
   ["browser script inside aria-hidden ancestor", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-    '<div aria-hidden="true"><script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></div>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+    '<div aria-hidden="true"><script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></div>'
   )]
 ];
 
@@ -6094,36 +6098,36 @@ const task7ReviewHomeSemanticMutations = [
     '<div hidden><input id="chat-input" maxlength="2000"></div>'
   )],
   ["stylesheet changed to a style preload", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="preload" as="style" href="/assets/css/style.css?v=20261120-flightplan-7">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="preload" as="style" href="/assets/css/style.css?v=20261217-flightplan-8">'
   )],
   ["hidden stylesheet", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7" hidden>'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8" hidden>'
   )],
   ["stylesheet attributes on a meta decoy", "home-cache-version", (html) => html.replace(
-    '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '<meta rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">'
+    '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '<meta rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">'
   )],
   ["additional active stylesheet", "home-cache-version", (html) => html.replace(
     "</head>",
     '<link rel="stylesheet" href="/assets/css/extra.css">\n  </head>'
   )],
   ["non-executable JSON browser script", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" type="application/json" defer>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" type="application/json" defer>'
   )],
   ["browser script without defer", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7">'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8">'
   )],
   ["hidden browser script", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer>',
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer hidden>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer>',
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer hidden>'
   )],
   ["browser-script attributes on a meta decoy", "home-cache-version", (html) => html.replace(
-    '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>',
-    '<meta src="/assets/js/main.js?v=20261120-flightplan-7" defer>'
+    '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>',
+    '<meta src="/assets/js/main.js?v=20261217-flightplan-8" defer>'
   )],
   ["additional executable browser script", "home-cache-version", (html) => html.replace(
     "</body>",
@@ -6138,8 +6142,8 @@ const task7ReviewHomeSemanticMutations = [
     '/assets/fonts/dmsans-latext.woff2'
   )],
   ["third font preload", "home-font-preload", (html) => html.replace(
-    '    <link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">',
-    '    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dmmono-latin.woff2" crossorigin>\n    <link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">'
+    '    <link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">',
+    '    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dmmono-latin.woff2" crossorigin>\n    <link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">'
   )],
   ["font preload with the wrong rel", "home-font-preload", (html) => html.replace(
     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>',
@@ -6962,10 +6966,10 @@ test("Plan 2 Task 9 rejects required nav language footer asset and coordinated s
     })],
     ["signature asset swapped", task9Mutate("index.html", (html) => html.replace("/assets/img/signature.png", "/assets/img/og.jpg"))],
     ["signature dimensions removed", task9Mutate("index.html", (html) => html.replace(' width="160" height="50"', ""))],
-    ["stylesheet version changed", task9Mutate("index.html", (html) => html.replace("style.css?v=20261120-flightplan-7", "style.css?v=20260825-flightplan-1"))],
-    ["script version changed", task9Mutate("index.html", (html) => html.replace("main.js?v=20261120-flightplan-7", "main.js?v=20260825-flightplan-1"))],
-    ["duplicate stylesheet", task9Mutate("index.html", (html) => html.replace("</head>", '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7"></head>'))],
-    ["duplicate script", task9Mutate("index.html", (html) => html.replace("</body>", '<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script></body>'))],
+    ["stylesheet version changed", task9Mutate("index.html", (html) => html.replace("style.css?v=20261217-flightplan-8", "style.css?v=20260825-flightplan-1"))],
+    ["script version changed", task9Mutate("index.html", (html) => html.replace("main.js?v=20261217-flightplan-8", "main.js?v=20260825-flightplan-1"))],
+    ["duplicate stylesheet", task9Mutate("index.html", (html) => html.replace("</head>", '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8"></head>'))],
+    ["duplicate script", task9Mutate("index.html", (html) => html.replace("</body>", '<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script></body>'))],
     ["wrapper inside direct navigation text anchor", task9Mutate("index.html", (html) => html.replace(
       '<a href="/aplikacje-operacyjne/">Aplikacje</a>',
       '<a href="/aplikacje-operacyjne/"><span>Aplikacje</span></a>'
@@ -7026,7 +7030,7 @@ test("Plan 2 Task 9 permits formatting whitespace and comments in exact shell to
     .replace('<span></span><span></span><span></span></button>', '<span>\n<!-- bar --></span><span></span><span></span></button>')
     .replace('<div class="nav-overlay" id="nav-overlay"></div>', '<div class="nav-overlay" id="nav-overlay">\n<!-- overlay -->\n</div>')
     .replace('aria-label="Wróć na górę">↑</button>', 'aria-label="Wróć na górę">\n<!-- back -->↑\n</button>')
-    .replace('<img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async"></a>', '\n<!-- signature --><img src="/assets/img/signature.png?v=20261120-flightplan-7" alt="" width="160" height="50" loading="lazy" decoding="async">\n</a>')
+    .replace('<img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async"></a>', '\n<!-- signature --><img src="/assets/img/signature.png?v=20261217-flightplan-8" alt="" width="160" height="50" loading="lazy" decoding="async">\n</a>')
     .replace('© 1993–2026 Paweł Mamcarz · mamcarz.com</div>', '\n<!-- owner -->© 1993–2026 Paweł Mamcarz · mamcarz.com\n</div>')
     .replace('<ul class="footer-links">', '<ul class="footer-links">\n<!-- links -->'));
   const root = await task9SiteShellRoot(overrides);
@@ -7074,14 +7078,15 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [career.all_for_one.title] Sales Director",
     "- [career.apsolut.title] Associate Partner, CEE Region",
     "- [portfolio.akrobacja_com.current_status] Current aviation venture: akrobacja.com.",
-    "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership."
+    "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
+    "- [portfolio.neuroscience_design] Neuroscience Design"
   ];
   for (const line of requiredLines) {
     assert.equal(text.split(/\r?\n/).filter((candidate) => candidate === line).length, 1, line);
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "5b861e815f433cc46019f8442266accdc9764887baf2b89cbb238575ce58c932",
+    "308fcebf6f73810dac6289e76d52c3168495c1b73a172cd0eeeded87dba91d56",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7089,7 +7094,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
 test("Plan 2 Task 10 fix round 3 independently owns the reviewed CSS SHA-256 literal", () => {
   assert.equal(
     createHash("sha256").update(foundationCss).digest("hex"),
-    "6ccc15e44ff32228ae712640f728298f236d4a25f8ebf8a918540ebd3ed8e82c",
+    "824ed401582ddba3790bf52c360403421ae1666c65d2ddf325123890ca550f9a",
     "the test-owned literal must identify the exact CSS bytes reviewed in Task 10"
   );
 });
@@ -7234,6 +7239,8 @@ const plan3ExpectedPublicPages = Object.freeze([
   { file: "en/prywatnosc/index.html", route: "/en/prywatnosc/", lang: "en", pair: "/prywatnosc/", schema: ["WebPage"] },
   { file: "o-mnie/index.html", route: "/o-mnie/", lang: "pl", pair: "/en/o-mnie/", schema: ["WebPage"] },
   { file: "en/o-mnie/index.html", route: "/en/o-mnie/", lang: "en", pair: "/o-mnie/", schema: ["WebPage"] },
+  { file: "neuroscience-design/index.html", route: "/neuroscience-design/", lang: "pl", pair: "/en/neuroscience-design/", schema: ["WebPage"] },
+  { file: "en/neuroscience-design/index.html", route: "/en/neuroscience-design/", lang: "en", pair: "/neuroscience-design/", schema: ["WebPage"] },
   { file: "procurement-2026/index.html", route: "/procurement-2026/", lang: "pl", pair: null, schema: ["Article"] },
   { file: "diagrams/diagram1_universal.html", route: "/diagrams/diagram1_universal", lang: "en", pair: null, schema: ["CreativeWork"] },
   { file: "diagrams/diagram2_ariba.html", route: "/diagrams/diagram2_ariba", lang: "en", pair: null, schema: ["CreativeWork"] },
@@ -7318,7 +7325,7 @@ function plan3Schema(entry, shape = "graph") {
 
 function plan3Page(entry, { body, head = "", schema = plan3Schema(entry), hreflang = plan3Hreflang(entry), assets = null } = {}) {
   const shellAssets = assets ?? (plan3ShellFiles.has(entry.file)
-    ? '<link rel="stylesheet" href="/assets/css/style.css?v=20261120-flightplan-7">\n<script src="/assets/js/main.js?v=20261120-flightplan-7" defer></script>'
+    ? '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-8">\n<script src="/assets/js/main.js?v=20261217-flightplan-8" defer></script>'
     : "");
   const content = body ?? (entry.file === "index.html" ? '<p data-fact-id="fixture.claim">Verified claim</p>' : "Page copy");
   const locale = entry.lang === "pl" ? "pl_PL" : "en_US";
@@ -7361,7 +7368,8 @@ function plan3RealPresentationBody() {
 function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
-    const lastmod = ["/", "/en/", "/case-studies/", "/en/case-studies/", "/o-mnie/", "/en/o-mnie/"].includes(entry.route) ? "2026-11-23"
+    const lastmod = ["/o-mnie/", "/en/o-mnie/", "/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-17"
+      : ["/", "/en/", "/case-studies/", "/en/case-studies/"].includes(entry.route) ? "2026-11-23"
       : ["/wystapienia/", "/en/wystapienia/", "/prywatnosc/", "/en/prywatnosc/", "/procurement-2026/", "/diagrams/diagram2_ariba"].includes(entry.route) ? "2026-11-30"
       : entry.route.startsWith("/diagrams/") ? "2026-09-04" : "2026-10-31";
     return `<url><loc>https://mamcarz.com${entry.route}</loc>${links}<lastmod>${lastmod}</lastmod></url>`;
@@ -7419,14 +7427,28 @@ async function plan3Root({ files = {}, facts = [plan3Fact()], publicClaimSurface
   return root;
 }
 
-test("Plan 3 Task 1 accepts the exact independent 27-route metadata manifest", async () => {
-  assert.equal(plan3ExpectedPublicPages.length, 27);
+test("Plan 3 Task 1 accepts the exact independent 29-route metadata manifest", async () => {
+  assert.equal(plan3ExpectedPublicPages.length, 29);
   assert.deepEqual(PUBLIC_PAGES, plan3ExpectedPublicPages);
   const root = await plan3Root();
   const result = await runVerification({ root, scope: "metadata" });
   const presentation = result.errors.filter((item) => item.startsWith("ERROR presentation-index-manifest "));
   assert.equal(presentation.length, 17, "synthetic route fixtures must not impersonate the 17 reviewed presentation-index files");
   assert.deepEqual(result.errors.filter((item) => !item.startsWith("ERROR presentation-index-manifest ")), []);
+});
+
+test("Bilingual WebPage routes require site assets and approved numeric claims", async () => {
+  const pages = plan3ExpectedPublicPages.filter((entry) => entry.schema.includes("WebPage"));
+  const files = Object.fromEntries(pages.map((entry) => [
+    entry.file, plan3Page(entry, { assets: "", body: "<p>12345</p>" })
+  ]));
+  const root = await plan3Root({ files });
+  const result = await runVerification({ root, scope: "metadata" });
+  for (const { file } of pages) {
+    for (const id of ["metadata-assets", "fact-visible-number"]) {
+      assert.ok(result.errors.some((line) => line.startsWith(`ERROR ${id} ${file}:`)), `${file} must enforce ${id}`);
+    }
+  }
 });
 
 test("Plan 3 Task 1 fails closed on missing fake and duplicate route metadata", async (t) => {
@@ -7454,8 +7476,8 @@ test("Plan 3 Task 1 fails closed on missing fake and duplicate route metadata", 
 test("Plan 3 Task 1 enforces paired PL-only and EN-only hreflang topologies", async (t) => {
   const cases = [
     ["paired page", plan3ExpectedPublicPages[0], (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="de"')],
-    ["PL-only page", plan3ExpectedPublicPages[18], (entry) => `${plan3Hreflang(entry)}<link rel="alternate" hreflang="en" href="https://mamcarz.com/en/procurement-2026/">`],
-    ["EN-only page", plan3ExpectedPublicPages[19], (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="pl"')]
+    ["PL-only page", plan3ExpectedPublicPages.find(({ route }) => route === "/procurement-2026/"), (entry) => `${plan3Hreflang(entry)}<link rel="alternate" hreflang="en" href="https://mamcarz.com/en/procurement-2026/">`],
+    ["EN-only page", plan3ExpectedPublicPages.find(({ route }) => route === "/diagrams/diagram1_universal"), (entry) => plan3Hreflang(entry).replace('hreflang="en"', 'hreflang="pl"')]
   ];
   for (const [label, entry, mutate] of cases) await t.test(label, async () => {
     const root = await plan3Root({ files: { [entry.file]: plan3Page(entry, { hreflang: mutate(entry) }) } });
@@ -7493,8 +7515,8 @@ test("Plan 3 Task 1 parses JSON-LD objects arrays graphs and reports malformed b
 test("Plan 3 Task 3 rejects speculative structured-data claims and disconnected home identities", async (t) => {
   const home = plan3ExpectedPublicPages[0];
   const service = plan3ExpectedPublicPages[2];
-  const article = plan3ExpectedPublicPages[18];
-  const helper = plan3ExpectedPublicPages[19];
+  const article = plan3ExpectedPublicPages.find(({ route }) => route === "/procurement-2026/");
+  const helper = plan3ExpectedPublicPages.find(({ route }) => route === "/diagrams/diagram1_universal");
 
   const cases = [
     [
@@ -7756,7 +7778,7 @@ test("Plan 3 Task 1 derives discovery coverage from the independent canonical ro
   await t.test("sitemap pins one exact content-change date per route", async () => {
     const cases = [
       ["wrong reviewed date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-08-25</lastmod>")],
-      ["future date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-10-28</lastmod>")],
+      ["future date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-12-18</lastmod>")],
       ["missing date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "")],
       ["duplicate date", plan3Sitemap().replace("<lastmod>2026-09-04</lastmod>", "<lastmod>2026-09-04</lastmod><lastmod>2026-09-04</lastmod>")]
     ];
@@ -8353,7 +8375,7 @@ test("Plan 3 Task 1 fix round 1 groups numeric findings by actionable element lo
   });
 });
 
-test("Plan 3 Task 1 fix round 1 derives exactly eleven bilingual pairs from the public manifest", async () => {
+test("Plan 3 Task 1 fix round 1 derives exactly twelve bilingual pairs from the public manifest", async () => {
   const verifier = await import("./verify-site.mjs");
   const expected = [
     ["index.html", "en/index.html", "/", "/en/"],
@@ -8366,7 +8388,8 @@ test("Plan 3 Task 1 fix round 1 derives exactly eleven bilingual pairs from the 
     ["wiedza/index.html", "en/wiedza/index.html", "/wiedza/", "/en/wiedza/"],
     ["wystapienia/index.html", "en/wystapienia/index.html", "/wystapienia/", "/en/wystapienia/"],
     ["prywatnosc/index.html", "en/prywatnosc/index.html", "/prywatnosc/", "/en/prywatnosc/"],
-    ["o-mnie/index.html", "en/o-mnie/index.html", "/o-mnie/", "/en/o-mnie/"]
+    ["o-mnie/index.html", "en/o-mnie/index.html", "/o-mnie/", "/en/o-mnie/"],
+    ["neuroscience-design/index.html", "en/neuroscience-design/index.html", "/neuroscience-design/", "/en/neuroscience-design/"]
   ];
   assert.deepEqual(verifier.PUBLIC_PAGE_PAIRS, expected);
   assert.equal(expected.some((pair) => pair.flat().some((value) => value.includes("procurement-2026") || value.includes("diagram"))), false);
@@ -9140,7 +9163,7 @@ test("Plan 3 Task 1 fix round 7 pins the reviewed presentation-index manifest", 
   const verifier = await import("./verify-site.mjs");
   const entries = verifier.PRESENTATION_INDEX_OCCURRENCES;
   assert.ok(Array.isArray(entries), "the verifier must export the reviewed occurrence manifest");
-  assert.equal(entries.length, 139, "every reviewed presentation index in the 27 public pages is inventoried");
+  assert.equal(entries.length, 139, "every reviewed presentation index in the 29 public pages is inventoried");
 
   const canonical = JSON.stringify([...entries].sort((left, right) => [
     left.file,
