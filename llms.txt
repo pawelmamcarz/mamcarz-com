@@ -37,6 +37,7 @@ This file is a navigation index for search engines and AI assistants. Lines with
 ### Operational applications / Aplikacje operacyjne
 - [Aplikacje operacyjne (PL)](https://mamcarz.com/aplikacje-operacyjne/): how operational applications are designed and the products built so far.
 - [Operational applications (EN)](https://mamcarz.com/en/aplikacje-operacyjne/): how operational applications are designed and the products built so far.
+- [Folwark (PL only)](https://mamcarz.com/folwark/): AI ERP for Polish firms; the model runs on the firm's hardware and data stays with the firm.
 ### Aviation / Lotnictwo
 - [Lotnictwo (PL)](https://mamcarz.com/lotnictwo/): aviation operations, training and safety, media, software and aviation ventures.
 - [Aviation (EN)](https://mamcarz.com/en/lotnictwo/): aviation operations, training and safety, media, software and aviation ventures.

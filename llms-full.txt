@@ -84,6 +84,8 @@ Canonical pages, page descriptions and contact routes are listed in llms.txt.
 - [portfolio.silence_tax.type] silence-tax.com: Calculator for the cost of silence in an organisation.
 - [portfolio.procuracost] ProcuraCost
 - [portfolio.procuracost.type] ProcuraCost: Procurement procedure cost calculator.
+- [portfolio.folwark] Folwark
+- [portfolio.folwark.type] Folwark: AI ERP for Polish firms. Data stays with you.
 - [portfolio.neuroscience_design] Neuroscience Design
 - [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.
 - [portfolio.neuroscience_design.scope] Version 2.2.4 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.

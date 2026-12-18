@@ -10,6 +10,7 @@ export const PUBLIC_ROOT_FILES = Object.freeze([
 
 export const DEMO_ASSETS = Object.freeze([
   'assets/css/neuroscience-demos.css',
+  'assets/css/folwark.css',
   'assets/video/neuroscience-demos/save-flow.mp4',
   'assets/video/neuroscience-demos/ai-draft.mp4',
   'assets/video/neuroscience-demos/checkout-recovery.mp4'

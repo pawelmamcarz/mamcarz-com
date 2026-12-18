@@ -229,8 +229,8 @@ const task9ProtectedContentHashes = Object.freeze({
   "en/uslugi/wdrozenie-sap-ariba/index.html": "f528ef38c3ac191312cd862ef2fe3f7642cbff1743a0cb6b48ce9dd917af70b1",
   "uslugi/doradztwo-zamowienia-publiczne/index.html": "c5e92ffe0bb0dbe5acf99518349348c6911c70274cedcd550f9e8d6d18d2340f",
   "en/uslugi/doradztwo-zamowienia-publiczne/index.html": "a76d15114c54aa800459e88c8de6df25798227f7ac61a13476d74dfe6ad5e8c9",
-  "aplikacje-operacyjne/index.html": "71729bd36f6f1f824c4847f1648fc202f1c9d5cd53983821ef7022dfcc0af457",
-  "en/aplikacje-operacyjne/index.html": "ba360427af494de376cc316a49f2cc32001d664798940da5eca96e025cf319a3",
+  "aplikacje-operacyjne/index.html": "17f530aaf162605cd6416b7ffe93f49c15b56027cb321d50628d2f864a63a428",
+  "en/aplikacje-operacyjne/index.html": "3718d2fb4523f54f839492cf8be4e3159b76ad0b07970cf53a35c7d7f0eac6e6",
   "lotnictwo/index.html": "18665f8dc0c3425612b6052edd56abf8ca7e933464fcb306f6f0c9cf26e8e8a0",
   "en/lotnictwo/index.html": "248b837b757505ab1358930a3c8731537eb82d29a127a8708e308a951f665f68",
   "case-studies/index.html": "cb36bcfd865429ddc6afd0add565328f229bd7e90ffeb455b250b95fe11196b3",
@@ -815,6 +815,7 @@ const productionFactSurfaceControls = {
     "Przypominamy.com: Notification platform for organisations.",
     "silence-tax.com: Calculator for the cost of silence in an organisation.",
     "ProcuraCost: Procurement procedure cost calculator.",
+    "Folwark: AI ERP for Polish firms. Data stays with you.",
     "Neutral context after the controlled claims."
   ].join("\n"),
   worker: `import factRegistry from "../content/site-facts.json" with { type: "json" };\nconst verifiedFacts = ${JSON.stringify([
@@ -1145,21 +1146,24 @@ const applicationEvidenceFacts = [
   ["portfolio.procuracost", "ProcuraCost", "ProcuraCost"],
   ["portfolio.procuracost.type", "Kalkulator kosztów procedur zakupowych.", "Procurement procedure cost calculator."],
   ["portfolio.silence_tax", "silence-tax.com", "silence-tax.com"],
-  ["portfolio.silence_tax.type", "Kalkulator kosztów milczenia w organizacji.", "Calculator for the cost of silence in an organisation."]
+  ["portfolio.silence_tax.type", "Kalkulator kosztów milczenia w organizacji.", "Calculator for the cost of silence in an organisation."],
+  ["portfolio.folwark", "Folwark", "Folwark"],
+  ["portfolio.folwark.type", "AI ERP dla polskich firm. Dane zostają u Ciebie.", "AI ERP for Polish firms. Data stays with you."]
 ];
 
 const applicationEvidenceRows = [
   ["portfolio.czympojade_pl", "portfolio.czympojade_pl.type"],
   ["portfolio.przypominamy_com", "portfolio.przypominamy_com.type"],
   ["portfolio.procuracost", "portfolio.procuracost.type"],
-  ["portfolio.silence_tax", "portfolio.silence_tax.type"]
+  ["portfolio.silence_tax", "portfolio.silence_tax.type"],
+  ["portfolio.folwark", "portfolio.folwark.type"]
 ];
 
 function applicationFactRecords() {
   const surfaces = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
   return applicationEvidenceFacts.map(([id, displayPl, displayEn]) => fact({
     id,
-    ...({"portfolio.czympojade_pl":"https://czympojade.pl","portfolio.przypominamy_com":"https://przypominamy.com","portfolio.procuracost":"https://procuracost.com"}[id] ? {publication_url: {"portfolio.czympojade_pl":"https://czympojade.pl","portfolio.przypominamy_com":"https://przypominamy.com","portfolio.procuracost":"https://procuracost.com"}[id]} : {}),
+    ...({"portfolio.czympojade_pl":"https://czympojade.pl","portfolio.przypominamy_com":"https://przypominamy.com","portfolio.procuracost":"https://procuracost.com","portfolio.folwark":"https://mamcarz.com/folwark/"}[id] ? {publication_url: {"portfolio.czympojade_pl":"https://czympojade.pl","portfolio.przypominamy_com":"https://przypominamy.com","portfolio.procuracost":"https://procuracost.com","portfolio.folwark":"https://mamcarz.com/folwark/"}[id]} : {}),
     value: displayEn,
     display_pl: displayPl,
     display_en: displayEn,
@@ -7085,6 +7089,8 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [career.apsolut.title] Associate Partner, CEE Region",
     "- [portfolio.akrobacja_com.current_status] Current aviation venture: akrobacja.com.",
     "- [portfolio.czympojade_pl.type] czympojade.pl: Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
+    "- [portfolio.folwark] Folwark",
+    "- [portfolio.folwark.type] Folwark: AI ERP for Polish firms. Data stays with you.",
     "- [portfolio.neuroscience_design] Neuroscience Design",
     "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
     "- [portfolio.neuroscience_design.scope] Version 2.2.4 includes 30 design heuristics and 21 playbooks covering topics such as forms, checkout and ERP systems.",
@@ -7095,7 +7101,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "2119c76ebb7365a17cde16935f17ce9f43de9f7a9f2bbafe67ba63d15c29776c",
+    "51efaf6b2a4bcea6918d3622c78be3c8d1eb4a312af6e85a9affa22a29c3d524",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7236,6 +7242,7 @@ const plan3ExpectedPublicPages = Object.freeze([
   { file: "en/uslugi/doradztwo-zamowienia-publiczne/index.html", route: "/en/uslugi/doradztwo-zamowienia-publiczne/", lang: "en", pair: "/uslugi/doradztwo-zamowienia-publiczne/", schema: ["Service"] },
   { file: "aplikacje-operacyjne/index.html", route: "/aplikacje-operacyjne/", lang: "pl", pair: "/en/aplikacje-operacyjne/", schema: ["Service"] },
   { file: "en/aplikacje-operacyjne/index.html", route: "/en/aplikacje-operacyjne/", lang: "en", pair: "/aplikacje-operacyjne/", schema: ["Service"] },
+  { file: "folwark/index.html", route: "/folwark/", lang: "pl", pair: null, schema: ["Service"] },
   { file: "lotnictwo/index.html", route: "/lotnictwo/", lang: "pl", pair: "/en/lotnictwo/", schema: ["Service"] },
   { file: "en/lotnictwo/index.html", route: "/en/lotnictwo/", lang: "en", pair: "/lotnictwo/", schema: ["Service"] },
   { file: "case-studies/index.html", route: "/case-studies/", lang: "pl", pair: "/en/case-studies/", schema: ["CollectionPage", "ItemList"] },
@@ -7271,7 +7278,7 @@ async function plan3ProductMetadataRoot(files = {}) {
   });
 }
 
-const plan3ShellFiles = new Set(plan3ExpectedPublicPages.filter(entry => entry.pair || entry.file === "procurement-2026/index.html").map(({ file }) => file));
+const plan3ShellFiles = new Set(plan3ExpectedPublicPages.filter(entry => entry.pair || entry.file === "procurement-2026/index.html" || entry.file === "folwark/index.html").map(({ file }) => file));
 
 function plan3Fact(overrides = {}) {
   return {
@@ -7336,7 +7343,11 @@ const demoScript = `<script src="/assets/js/design-demo.js?v=${ASSET_CACHE_VERSI
 
 function plan3Page(entry, { body, head = "", schema = plan3Schema(entry), hreflang = plan3Hreflang(entry), assets = null } = {}) {
   const extraScript = entry.route.endsWith("/neuroscience-design/") ? demoScript : "";
-  const extraStyle = extraScript ? '<link rel="stylesheet" href="/assets/css/neuroscience-demos.css">\n' : "";
+  const extraStyle = extraScript
+    ? '<link rel="stylesheet" href="/assets/css/neuroscience-demos.css">\n'
+    : entry.route === "/folwark/"
+      ? '<link rel="stylesheet" href="/assets/css/folwark.css">\n'
+      : "";
   const shellAssets = assets ?? (plan3ShellFiles.has(entry.file)
     ? extraStyle + '<link rel="stylesheet" href="/assets/css/style.css?v=20261217-flightplan-12">\n<script src="/assets/js/main.js?v=20261217-flightplan-12" defer></script>' + extraScript
     : "");
@@ -7381,7 +7392,8 @@ function plan3RealPresentationBody() {
 function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
-    const lastmod = ["/o-mnie/", "/en/o-mnie/", "/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-17"
+    const lastmod = ["/aplikacje-operacyjne/", "/en/aplikacje-operacyjne/", "/folwark/"].includes(entry.route) ? "2026-12-18"
+      : ["/o-mnie/", "/en/o-mnie/", "/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-17"
       : ["/", "/en/", "/case-studies/", "/en/case-studies/"].includes(entry.route) ? "2026-11-23"
       : ["/wystapienia/", "/en/wystapienia/", "/prywatnosc/", "/en/prywatnosc/", "/procurement-2026/", "/diagrams/diagram2_ariba"].includes(entry.route) ? "2026-11-30"
       : entry.route.startsWith("/diagrams/") ? "2026-09-04" : "2026-10-31";
@@ -7440,13 +7452,13 @@ async function plan3Root({ files = {}, facts = [plan3Fact()], publicClaimSurface
   return root;
 }
 
-test("Plan 3 Task 1 accepts the exact independent 29-route metadata manifest", async () => {
-  assert.equal(plan3ExpectedPublicPages.length, 29);
+test("Plan 3 Task 1 accepts the exact independent 30-route metadata manifest", async () => {
+  assert.equal(plan3ExpectedPublicPages.length, 30);
   assert.deepEqual(PUBLIC_PAGES, plan3ExpectedPublicPages);
   const root = await plan3Root();
   const result = await runVerification({ root, scope: "metadata" });
   const presentation = result.errors.filter((item) => item.startsWith("ERROR presentation-index-manifest "));
-  assert.equal(presentation.length, 17, "synthetic route fixtures must not impersonate the 17 reviewed presentation-index files");
+  assert.equal(presentation.length, 18, "synthetic route fixtures must not impersonate the 18 reviewed presentation-index files");
   assert.deepEqual(result.errors.filter((item) => !item.startsWith("ERROR presentation-index-manifest ")), []);
 });
 
@@ -9193,7 +9205,7 @@ test("Plan 3 Task 1 fix round 7 pins the reviewed presentation-index manifest", 
   const verifier = await import("./verify-site.mjs");
   const entries = verifier.PRESENTATION_INDEX_OCCURRENCES;
   assert.ok(Array.isArray(entries), "the verifier must export the reviewed occurrence manifest");
-  assert.equal(entries.length, 139, "every reviewed presentation index in the 29 public pages is inventoried");
+  assert.equal(entries.length, 153, "every reviewed presentation index in the 30 public pages is inventoried");
 
   const canonical = JSON.stringify([...entries].sort((left, right) => [
     left.file,
@@ -9210,7 +9222,7 @@ test("Plan 3 Task 1 fix round 7 pins the reviewed presentation-index manifest", 
   ].join("\0"))));
   assert.equal(
     createHash("sha256").update(canonical).digest("hex"),
-    "f6c9fb51bbf504ed466b7f1fc68e9364876277bae3fdcf9a86781ba760db11b2",
+    "1606223cb6cfd99c9e3efec0c722a4560301767070749ba431bd0bc79b3f7e53",
     "presentation markup changes require an explicit inventory audit and baseline refresh"
   );
 });

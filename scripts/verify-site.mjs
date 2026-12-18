@@ -39,7 +39,7 @@ const unsupportedLlmsFullClauses = Object.freeze([
 // Without a browser engine, a partial cascade model is unsound: any CSS byte change must trigger
 // renewed visual/cascade review followed by an explicit digest baseline refresh.
 const TASK10_REVIEWED_CSS_SHA256 = "9079e5b81a6f18966f065ff2c66b0c212ed8a63debc60a6477b703dec33536ed";
-const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com"});
+const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com", "portfolio.folwark": "https://mamcarz.com/folwark/"});
 
 function approvedPublicationAnchor(anchor) {
   const parent = anchor.parent;
@@ -63,6 +63,7 @@ export const PUBLIC_PAGES = Object.freeze([
   Object.freeze({ file: "en/uslugi/doradztwo-zamowienia-publiczne/index.html", route: "/en/uslugi/doradztwo-zamowienia-publiczne/", lang: "en", pair: "/uslugi/doradztwo-zamowienia-publiczne/", schema: Object.freeze(["Service"]) }),
   Object.freeze({ file: "aplikacje-operacyjne/index.html", route: "/aplikacje-operacyjne/", lang: "pl", pair: "/en/aplikacje-operacyjne/", schema: Object.freeze(["Service"]) }),
   Object.freeze({ file: "en/aplikacje-operacyjne/index.html", route: "/en/aplikacje-operacyjne/", lang: "en", pair: "/aplikacje-operacyjne/", schema: Object.freeze(["Service"]) }),
+  Object.freeze({ file: "folwark/index.html", route: "/folwark/", lang: "pl", pair: null, schema: Object.freeze(["Service"]) }),
   Object.freeze({ file: "lotnictwo/index.html", route: "/lotnictwo/", lang: "pl", pair: "/en/lotnictwo/", schema: Object.freeze(["Service"]) }),
   Object.freeze({ file: "en/lotnictwo/index.html", route: "/en/lotnictwo/", lang: "en", pair: "/lotnictwo/", schema: Object.freeze(["Service"]) }),
   Object.freeze({ file: "case-studies/index.html", route: "/case-studies/", lang: "pl", pair: "/en/case-studies/", schema: Object.freeze(["CollectionPage", "ItemList"]) }),
@@ -93,8 +94,9 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/en/uslugi/wdrozenie-sap-ariba/": "2026-10-31",
   "/uslugi/doradztwo-zamowienia-publiczne/": "2026-10-31",
   "/en/uslugi/doradztwo-zamowienia-publiczne/": "2026-10-31",
-  "/aplikacje-operacyjne/": "2026-10-31",
-  "/en/aplikacje-operacyjne/": "2026-10-31",
+  "/aplikacje-operacyjne/": "2026-12-18",
+  "/en/aplikacje-operacyjne/": "2026-12-18",
+  "/folwark/": "2026-12-18",
   "/lotnictwo/": "2026-10-31",
   "/en/lotnictwo/": "2026-10-31",
   "/case-studies/": "2026-11-23",
@@ -146,6 +148,7 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Operational applications / Aplikacje operacyjne",
   "- [Aplikacje operacyjne (PL)](https://mamcarz.com/aplikacje-operacyjne/): how operational applications are designed and the products built so far.",
   "- [Operational applications (EN)](https://mamcarz.com/en/aplikacje-operacyjne/): how operational applications are designed and the products built so far.",
+  "- [Folwark (PL only)](https://mamcarz.com/folwark/): AI ERP for Polish firms; the model runs on the firm's hardware and data stays with the firm.",
   "### Aviation / Lotnictwo",
   "- [Lotnictwo (PL)](https://mamcarz.com/lotnictwo/): aviation operations, training and safety, media, software and aviation ventures.",
   "- [Aviation (EN)](https://mamcarz.com/en/lotnictwo/): aviation operations, training and safety, media, software and aviation ventures.",
@@ -1468,6 +1471,132 @@ const PRESENTATION_INDEX_OCCURRENCE_DATA = [
     "occurrence": 1,
     "ownerText": "05 / Kontakt",
     "containerSignature": "body{class=\"speaking-page\",data-page=\"speaking\"}>main{id=\"main\",tabindex=\"-1\"}>section{class=\"speaking-group speaking-contact\",data-section=\"contact\",id=\"contact\"}>div{}>p{class=\"section-label\"}|parentText=\"05 / KontaktNajpierw kontekst\"|parentChildren=[[\"p{class=\\\"section-label\\\"}\",\"05 / Kontakt\"],[\"h2{}\",\"Najpierw kontekst\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[1]>div[1]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[1]>div[1]>p[1]",
+    "token": "01",
+    "occurrence": 1,
+    "ownerText": "01 / Jedna procedura",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-flow\",class=\"flow\",id=\"procedura\"}>div{class=\"shell flow-inner\"}>div{class=\"section-head\"}>div{}>p{class=\"label\"}|parentText=\"01 / Jedna proceduraWydatek ponad limit zatrzymuje się przed zamówieniem.\"|parentChildren=[[\"p{class=\\\"label\\\"}\",\"01 / Jedna procedura\"],[\"h2{id=\\\"h-flow\\\"}\",\"Wydatek ponad limit zatrzymuje się przed zamówieniem.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[9]>span[2]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[9]>span[2]",
+    "token": "01",
+    "occurrence": 1,
+    "ownerText": "01",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-flow\",class=\"flow\",id=\"procedura\"}>div{class=\"shell flow-inner\"}>div{class=\"lanes\"}>div{class=\"step on s1\"}>span{class=\"n\"}|parentText=\"Człowiek01Zgłasza transportKwota 2 300 zł.\"|parentChildren=[[\"span{class=\\\"who-step\\\"}\",\"Człowiek\"],[\"span{class=\\\"n\\\"}\",\"01\"],[\"strong{}\",\"Zgłasza transport\"],[\"p{}\",\"Kwota 2 300 zł.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[10]>span[2]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[10]>span[2]",
+    "token": "02",
+    "occurrence": 1,
+    "ownerText": "02",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-flow\",class=\"flow\",id=\"procedura\"}>div{class=\"shell flow-inner\"}>div{class=\"lanes\"}>div{class=\"step on s2\"}>span{class=\"n\"}|parentText=\"Agent AI02Przygotowuje szkicWedług procedury zakupów w firmie.\"|parentChildren=[[\"span{class=\\\"who-step\\\"}\",\"Agent AI\"],[\"span{class=\\\"n\\\"}\",\"02\"],[\"strong{}\",\"Przygotowuje szkic\"],[\"p{}\",\"Według procedury zakupów w firmie.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[11]>span[2]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[11]>span[2]",
+    "token": "03",
+    "occurrence": 1,
+    "ownerText": "03",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-flow\",class=\"flow\",id=\"procedura\"}>div{class=\"shell flow-inner\"}>div{class=\"lanes\"}>div{class=\"step stop s3\"}>span{class=\"n\"}|parentText=\"Kod systemu03Wstrzymuje zamówienieLimit to 2 000 zł. Kwota jest wyższa o 300 zł.\"|parentChildren=[[\"span{class=\\\"who-step\\\"}\",\"Kod systemu\"],[\"span{class=\\\"n\\\"}\",\"03\"],[\"strong{}\",\"Wstrzymuje zamówienie\"],[\"p{}\",\"Limit to 2 000 zł. Kwota jest wyższa o 300 zł.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[12]>span[2]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[1]>div[1]>div[2]>div[12]>span[2]",
+    "token": "04",
+    "occurrence": 1,
+    "ownerText": "04",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-flow\",class=\"flow\",id=\"procedura\"}>div{class=\"shell flow-inner\"}>div{class=\"lanes\"}>div{class=\"step wait s4\"}>span{class=\"n\"}|parentText=\"Człowiek04Zatwierdza albo odrzucaDo decyzji nic nie zostaje zamówione.\"|parentChildren=[[\"span{class=\\\"who-step\\\"}\",\"Człowiek\"],[\"span{class=\\\"n\\\"}\",\"04\"],[\"strong{}\",\"Zatwierdza albo odrzuca\"],[\"p{}\",\"Do decyzji nic nie zostaje zamówione.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[1]>div[1]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[1]>div[1]>p[1]",
+    "token": "02",
+    "occurrence": 1,
+    "ownerText": "02 / Pozostałe procedury",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-proc\",class=\"section\"}>div{class=\"shell\"}>div{class=\"section-head\"}>div{}>p{class=\"label\"}|parentText=\"02 / Pozostałe proceduryAgent przygotowuje, człowiek decyduje.\"|parentChildren=[[\"p{class=\\\"label\\\"}\",\"02 / Pozostałe procedury\"],[\"h2{id=\\\"h-proc\\\"}\",\"Agent przygotowuje, człowiek decyduje.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[1]>div[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[1]>div[1]",
+    "token": "01",
+    "occurrence": 1,
+    "ownerText": "01",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-proc\",class=\"section\"}>div{class=\"shell\"}>div{class=\"rows\"}>article{class=\"row\"}>div{class=\"no\"}|parentText=\"01Płatności z Przelewy24Agent porównuje zamówienia ze sklepu z wpłatami i dzieli je na zgodne, rozbieżne z podaną kwotą różnicy oraz bez wpłaty.Wynik: zestawienie rozbieżności\"|parentChildren=[[\"div{class=\\\"no\\\"}\",\"01\"],[\"h3{}\",\"Płatności z Przelewy24\"],[\"p{}\",\"Agent porównuje zamówienia ze sklepu z wpłatami i dzieli je na zgodne, rozbieżne z podaną kwotą różnicy oraz bez wpłaty.\"],[\"div{class=\\\"out\\\"}\",\"Wynik: zestawienie rozbieżności\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[2]>div[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[2]>div[1]",
+    "token": "02",
+    "occurrence": 1,
+    "ownerText": "02",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-proc\",class=\"section\"}>div{class=\"shell\"}>div{class=\"rows\"}>article{class=\"row\"}>div{class=\"no\"}|parentText=\"02Stany magazynoweGdy stan spada do minimum, agent przygotowuje szkice zamówień u dostawców.Wynik: szkice zamówień do wysłania\"|parentChildren=[[\"div{class=\\\"no\\\"}\",\"02\"],[\"h3{}\",\"Stany magazynowe\"],[\"p{}\",\"Gdy stan spada do minimum, agent przygotowuje szkice zamówień u dostawców.\"],[\"div{class=\\\"out\\\"}\",\"Wynik: szkice zamówień do wysłania\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[3]>div[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[2]>div[1]>div[2]>article[3]>div[1]",
+    "token": "03",
+    "occurrence": 1,
+    "ownerText": "03",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-proc\",class=\"section\"}>div{class=\"shell\"}>div{class=\"rows\"}>article{class=\"row\"}>div{class=\"no\"}|parentText=\"03Kampanie Google i MetaAgent zestawia ROAS kampanii z obu paneli w jednym rankingu i wskazuje najsłabszą kampanię.Wynik: ranking kampanii\"|parentChildren=[[\"div{class=\\\"no\\\"}\",\"03\"],[\"h3{}\",\"Kampanie Google i Meta\"],[\"p{}\",\"Agent zestawia ROAS kampanii z obu paneli w jednym rankingu i wskazuje najsłabszą kampanię.\"],[\"div{class=\\\"out\\\"}\",\"Wynik: ranking kampanii\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[1]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[1]>p[1]",
+    "token": "03",
+    "occurrence": 1,
+    "ownerText": "03 / Dane i modele",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-data\",class=\"section\"}>div{class=\"shell split\"}>div{}>p{class=\"label\"}|parentText=\"03 / Dane i modele Model pracuje tam, gdzie są Twoje dane. Domyślnie Folwark używa modeli lokalnych. Można też podłączyć model chmurowy zgodny z OpenAI. Bielikmodel lokalny Qwenmodel lokalny Stratamodel lokalny\"|parentChildren=[[\"p{class=\\\"label\\\"}\",\"03 / Dane i modele\"],[\"h2{id=\\\"h-data\\\"}\",\"Model pracuje tam, gdzie są Twoje dane.\"],[\"p{class=\\\"lead\\\"}\",\"Domyślnie Folwark używa modeli lokalnych. Można też podłączyć model chmurowy zgodny z OpenAI.\"],[\"div{class=\\\"models\\\"}\",\"Bielikmodel lokalny Qwenmodel lokalny Stratamodel lokalny\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[4]>div[1]>div[1]>div[1]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[4]>div[1]>div[1]>div[1]>p[1]",
+    "token": "04",
+    "occurrence": 1,
+    "ownerText": "04 / Dla kogo",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-who\",class=\"section band\"}>div{class=\"shell\"}>div{class=\"section-head\"}>div{}>p{class=\"label\"}|parentText=\"04 / Dla kogoDla firm, które chcą mieć dane u siebie.\"|parentChildren=[[\"p{class=\\\"label\\\"}\",\"04 / Dla kogo\"],[\"h2{id=\\\"h-who\\\"}\",\"Dla firm, które chcą mieć dane u siebie.\"]]"
+  },
+  {
+    "file": "folwark/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[5]>div[1]>div[1]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[5]>div[1]>div[1]>p[1]",
+    "token": "05",
+    "occurrence": 1,
+    "ownerText": "05 / Pilotaż",
+    "containerSignature": "body{class=\"folwark-page\",data-page=\"folwark\"}>main{id=\"main\",tabindex=\"-1\"}>section{aria-labelledby=\"h-pilot\",class=\"section pilot\",id=\"kontakt\"}>div{class=\"shell pilot-grid\"}>div{}>p{class=\"label\"}|parentText=\"05 / Pilotaż Szukamy firm do pilotażu. Folwark jest we wczesnej wersji. Jeśli chcesz sprawdzić go na jednej swojej procedurze, na przykład uzgodnieniu płatności albo akceptacji wydatków, napisz.\"|parentChildren=[[\"p{class=\\\"label\\\"}\",\"05 / Pilotaż\"],[\"h2{id=\\\"h-pilot\\\"}\",\"Szukamy firm do pilotażu.\"],[\"p{}\",\"Folwark jest we wczesnej wersji. Jeśli chcesz sprawdzić go na jednej swojej procedurze, na przykład uzgodnieniu płatności albo akceptacji wydatków, napisz.\"]]"
+  },
+  {
+    "file": "aplikacje-operacyjne/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[2]>article[5]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[2]>article[5]>p[1]",
+    "token": "05",
+    "occurrence": 1,
+    "ownerText": "Produkt / 05",
+    "containerSignature": "body{class=\"applications-page\",data-page=\"applications\"}>main{id=\"main\",tabindex=\"-1\"}>section{class=\"applications-section application-evidence\",data-section=\"evidence\",id=\"products\"}>div{class=\"section-shell\"}>div{class=\"applications-evidence-list\"}>article{class=\"evidence-row\",data-fact-ids=\"portfolio.folwark portfolio.folwark.type\"}>p{class=\"evidence-row__context\"}|parentText=\"Produkt / 05 Folwark Funkcja AI ERP dla polskich firm. Dane zostają u Ciebie.\"|parentChildren=[[\"p{class=\\\"evidence-row__context\\\"}\",\"Produkt / 05\"],[\"h3{class=\\\"evidence-row__title\\\"}\",\"Folwark\"],[\"dl{class=\\\"evidence-row__ledger\\\"}\",\"Funkcja AI ERP dla polskich firm. Dane zostają u Ciebie.\"]]"
+  },
+  {
+    "file": "en/aplikacje-operacyjne/index.html",
+    "sourcePath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[2]>article[5]>p[1]",
+    "ownerPath": "html[1]>body[1]>main[1]>section[3]>div[1]>div[2]>article[5]>p[1]",
+    "token": "05",
+    "occurrence": 1,
+    "ownerText": "Product / 05",
+    "containerSignature": "body{class=\"applications-page\",data-page=\"applications\"}>main{id=\"main\",tabindex=\"-1\"}>section{class=\"applications-section application-evidence\",data-section=\"evidence\",id=\"products\"}>div{class=\"section-shell\"}>div{class=\"applications-evidence-list\"}>article{class=\"evidence-row\",data-fact-ids=\"portfolio.folwark portfolio.folwark.type\"}>p{class=\"evidence-row__context\"}|parentText=\"Product / 05 Folwark Function AI ERP for Polish firms. Data stays with you.\"|parentChildren=[[\"p{class=\\\"evidence-row__context\\\"}\",\"Product / 05\"],[\"h3{class=\\\"evidence-row__title\\\"}\",\"Folwark\"],[\"dl{class=\\\"evidence-row__ledger\\\"}\",\"Function AI ERP for Polish firms. Data stays with you.\"]]"
   }
 ];
 export const PRESENTATION_INDEX_OCCURRENCES = Object.freeze(
@@ -4502,6 +4631,9 @@ function hasExpectedPageStylesheets(path, elements) {
   if (path === "neuroscience-design/index.html" || path === "en/neuroscience-design/index.html") {
     expected.push("/assets/css/neuroscience-demos.css");
   }
+  if (path === "folwark/index.html") {
+    expected.push("/assets/css/folwark.css");
+  }
   const candidates = elements.filter((element) => element.name === "link" && (
     elementAttributeTokens(element, "rel").includes("stylesheet")
     || expected.some((href) => (elementAttribute(element, "href") ?? "").startsWith(href.split("?")[0]))));
@@ -4685,6 +4817,11 @@ const APPLICATION_EVIDENCE_CONTRACT = Object.freeze([
     ids: Object.freeze(["portfolio.silence_tax", "portfolio.silence_tax.type"]),
     pl: Object.freeze({ context: "Produkt / 04", name: "silence-tax.com", label: "Funkcja", meaning: "Kalkulator kosztów milczenia w organizacji." }),
     en: Object.freeze({ context: "Product / 04", name: "silence-tax.com", label: "Function", meaning: "Calculator for the cost of silence in an organisation." })
+  }),
+  Object.freeze({
+    ids: Object.freeze(["portfolio.folwark", "portfolio.folwark.type"]),
+    pl: Object.freeze({ context: "Produkt / 05", name: "Folwark", label: "Funkcja", meaning: "AI ERP dla polskich firm. Dane zostają u Ciebie." }),
+    en: Object.freeze({ context: "Product / 05", name: "Folwark", label: "Function", meaning: "AI ERP for Polish firms. Data stays with you." })
   })
 ]);
 
@@ -4741,7 +4878,8 @@ const APPLICATION_LITERAL_CONTRACT = Object.freeze({
         "Produkt / 01", "czympojade.pl", "Funkcja", "Kalkulator TCO floty wykorzystujący model Bielik do analizy kosztów posiadania.",
         "Produkt / 02", "Przypominamy.com", "Funkcja", "Platforma powiadomień dla organizacji.",
         "Produkt / 03", "ProcuraCost", "Funkcja", "Kalkulator kosztów procedur zakupowych.",
-        "Produkt / 04", "silence-tax.com", "Funkcja", "Kalkulator kosztów milczenia w organizacji."
+        "Produkt / 04", "silence-tax.com", "Funkcja", "Kalkulator kosztów milczenia w organizacji.",
+        "Produkt / 05", "Folwark", "Funkcja", "AI ERP dla polskich firm. Dane zostają u Ciebie."
       ]),
       fit: Object.freeze([
         "04 / Współpraca", "Warunki dobrego dopasowania.",
@@ -4822,7 +4960,8 @@ const APPLICATION_LITERAL_CONTRACT = Object.freeze({
         "Product / 01", "czympojade.pl", "Function", "Fleet TCO calculator using the Bielik model to analyse total cost of ownership.",
         "Product / 02", "Przypominamy.com", "Function", "Notification platform for organisations.",
         "Product / 03", "ProcuraCost", "Function", "Procurement procedure cost calculator.",
-        "Product / 04", "silence-tax.com", "Function", "Calculator for the cost of silence in an organisation."
+        "Product / 04", "silence-tax.com", "Function", "Calculator for the cost of silence in an organisation.",
+        "Product / 05", "Folwark", "Function", "AI ERP for Polish firms. Data stays with you."
       ]),
       fit: Object.freeze([
         "04 / Fit", "Conditions for a good fit.",
@@ -4962,8 +5101,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 203, digest: "85b556f9744fa82ccd07d43aa4cbe0dcfccf57b1f19add4013d8777aa654f881" }),
-  en: Object.freeze({ elementCount: 203, digest: "dd0dbe0dddcba387f59a9bd46f9134a3e20c5debcd15901c58db930232559eb7" })
+  pl: Object.freeze({ elementCount: 210, digest: "6effc40af0e3dd24d983d1319a15074e0691ea257e8825d47c6561b2d302a54c" }),
+  en: Object.freeze({ elementCount: 210, digest: "8f9f1b532b31395b321b666f4792e6e5ae3d2f5a6c2fbf4de12935b9678d3a4d" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
@@ -10318,6 +10457,10 @@ function plan3ReviewedStaticNumber(path, unit, token) {
     if (token.value === "2026" && ownerText === "Procurement Process 2026") return true;
     if (token.value === "04" && elementHasClass(owner, "procurement-kicker") && ownerText === "MODEL PROCESU ZAKUPOWEGO") return true;
   }
+  if (path === "folwark/index.html") {
+    if (token.value === "Przelewy24") return true;
+    if (new Set(["1", "2", "3", "4", "000", "300"]).has(token.value)) return true;
+  }
   return false;
 }
 
@@ -10850,7 +10993,7 @@ async function verifyDiscovery(factData, context) {
     const expectedLastmod = SITEMAP_LASTMOD_BY_ROUTE[entry.route];
     const validLastmod = lastmods.length === 1
       && /^\d{4}-\d{2}-\d{2}$/.test(lastmods[0])
-      && lastmods[0] <= "2026-12-17"
+      && lastmods[0] <= "2026-12-18"
       && lastmods[0] === expectedLastmod;
     if (!validLastmod) {
       error(context.errors, "discovery-sitemap-lastmod", "sitemap.xml", `${entry.route} requires the reviewed content-change date ${expectedLastmod}`);
