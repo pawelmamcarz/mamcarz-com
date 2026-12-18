@@ -1,0 +1,609 @@
+/* Folwark offer page (Variant C). Scoped so it does not change the shared Flight Plan cascade. */
+.folwark-page {
+  --fw-section-space: clamp(64px, 8vw, 128px);
+}
+
+.folwark-page p {
+  max-width: none;
+}
+
+.folwark-page ul {
+  padding-left: 0;
+}
+
+.folwark-page .shell {
+  inline-size: min(100% - 2 * var(--page-gutter), var(--content-max));
+  margin-inline: auto;
+}
+
+.folwark-page .label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.folwark-page .label::after {
+  inline-size: 48px;
+  block-size: 1px;
+  background: var(--boundary);
+  content: "";
+}
+
+.folwark-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.folwark-page .poster {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) 0;
+}
+
+.folwark-page .poster-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--runway-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .poster-top .st {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--runway-ink);
+}
+
+.folwark-page .poster-top .st::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  background: var(--signal);
+}
+
+.folwark-page .wordmark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+
+.folwark-page .wordmark h1 {
+  font-size: clamp(6rem, 2rem + 20vw, 21rem);
+  line-height: 0.78;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: nowrap;
+}
+
+.folwark-page .wordmark img {
+  inline-size: clamp(84px, 12vw, 200px);
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.folwark-page .poster-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--fw-section-space);
+  border-top: 1px solid var(--runway-ink);
+}
+
+.folwark-page .poster-bottom h2 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem);
+  line-height: 1;
+}
+
+.folwark-page .poster-bottom h2 span {
+  display: block;
+  color: var(--signal-dark);
+}
+
+.folwark-page .poster-bottom .lead {
+  max-inline-size: 58ch;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+  color: var(--ink-secondary);
+}
+
+.folwark-page .poster-bottom .actions {
+  margin-top: 1.6rem;
+}
+
+.folwark-page .section {
+  padding-block: var(--fw-section-space);
+  border-top: 1px solid var(--runway-ink);
+}
+
+.folwark-page .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.folwark-page .section-head h2 {
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem);
+}
+
+.folwark-page .section-head p {
+  max-inline-size: 46ch;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .flow {
+  background: var(--white);
+  border-block: 1px solid var(--runway-ink);
+}
+
+.folwark-page .flow-inner {
+  padding-block: var(--fw-section-space);
+}
+
+.folwark-page .lanes {
+  display: grid;
+  grid-template-columns: 11rem repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--runway-ink);
+}
+
+.folwark-page .lane-label {
+  padding: 1.2rem 1rem 1.2rem 0;
+  border-bottom: var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+}
+
+.folwark-page .step {
+  position: relative;
+  padding: 1.2rem 1.1rem 1.4rem;
+  border-bottom: var(--line);
+  border-inline-start: var(--line);
+  min-block-size: 8.5rem;
+}
+
+.folwark-page .step .n {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  color: var(--signal-dark);
+}
+
+.folwark-page .step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.02;
+}
+
+.folwark-page .step p {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .step.on {
+  background: var(--sky-paper);
+}
+
+.folwark-page .step.stop {
+  background: #FBE9E3;
+}
+
+.folwark-page .step.stop strong {
+  color: var(--signal-dark);
+}
+
+.folwark-page .step.wait {
+  background: var(--panel-deep);
+  color: var(--white);
+}
+
+.folwark-page .step.wait p {
+  color: #C3D0D4;
+}
+
+.folwark-page .step.wait .n {
+  color: var(--signal-light);
+}
+
+.folwark-page .lane-head {
+  padding: 0.9rem 1.1rem;
+  border-inline-start: var(--line);
+  border-bottom: 1px solid var(--runway-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.folwark-page .lane-head b {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--runway-ink);
+}
+
+.folwark-page .amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .amounts b {
+  font-weight: 400;
+  color: var(--runway-ink);
+}
+
+.folwark-page .rows {
+  border-top: var(--line);
+}
+
+.folwark-page .row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 0.8rem clamp(1rem, 2.5vw, 2.5rem);
+  padding-block: 1.6rem;
+  border-bottom: var(--line);
+  align-items: baseline;
+}
+
+.folwark-page .row .no {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--signal-dark);
+}
+
+.folwark-page .row h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem);
+}
+
+.folwark-page .row p {
+  color: var(--ink-secondary);
+}
+
+.folwark-page .row .out {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--runway-ink);
+}
+
+.folwark-page .demo-note {
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.folwark-page .split h2 {
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.2rem);
+}
+
+.folwark-page .split .lead {
+  margin-top: 1.3rem;
+  max-inline-size: 48ch;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .models {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--runway-ink);
+}
+
+.folwark-page .models div {
+  padding: 1rem 1rem 1rem 0;
+}
+
+.folwark-page .models div + div {
+  padding-inline-start: 1rem;
+  border-inline-start: var(--line);
+}
+
+.folwark-page .models strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.folwark-page .models span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.folwark-page .facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folwark-page .facts li {
+  padding-block: 1.2rem;
+  border-top: var(--line);
+}
+
+.folwark-page .facts li:last-child {
+  border-bottom: var(--line);
+}
+
+.folwark-page .facts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.02;
+}
+
+.folwark-page .facts span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .band {
+  background: var(--panel-deep);
+  color: var(--white);
+  border-top: 0;
+}
+
+.folwark-page .band .label {
+  color: #A9BCC2;
+}
+
+.folwark-page .band .label::after {
+  background: #4C6A74;
+}
+
+.folwark-page .who {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: w;
+}
+
+.folwark-page .who li {
+  counter-increment: w;
+  padding-block: 1.3rem;
+  border-top: 1px solid #5C7C86;
+  font-size: 1.1rem;
+}
+
+.folwark-page .who li::before {
+  content: "0" counter(w);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--signal-light);
+}
+
+.folwark-page .origin {
+  margin-top: 2.5rem;
+  max-inline-size: 64ch;
+  color: #C3D0D4;
+}
+
+.folwark-page .pilot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.folwark-page .pilot h2 {
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 5rem);
+}
+
+.folwark-page .pilot p {
+  margin-top: 1.2rem;
+  max-inline-size: 50ch;
+  color: var(--ink-secondary);
+}
+
+.folwark-page .pilot .actions {
+  justify-content: flex-end;
+}
+
+.folwark-page .step .who-step {
+  display: none;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.folwark-page .step.wait .who-step {
+  color: #A9BCC2;
+}
+
+@media (max-width: 1000px) {
+  .folwark-page .lanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .lane-label,
+  .folwark-page .lane-head,
+  .folwark-page .lanes > .lane-label:first-child {
+    display: none;
+  }
+
+  .folwark-page .step {
+    border-inline-start: 0;
+    min-block-size: 0;
+    padding: 0.9rem 1rem 1rem;
+    border-bottom: 0;
+    border-top: var(--line);
+    margin-block-start: 0.6rem;
+  }
+
+  .folwark-page .step.blank {
+    display: none;
+  }
+
+  .folwark-page .step .who-step {
+    display: block;
+  }
+
+  .folwark-page .poster-bottom,
+  .folwark-page .section-head,
+  .folwark-page .split,
+  .folwark-page .pilot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .folwark-page .row p,
+  .folwark-page .row .out {
+    grid-column: 2;
+  }
+
+  .folwark-page .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .pilot .actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1001px) {
+  .folwark-page .lanes > .lane-label.corner {
+    visibility: hidden;
+  }
+
+  .folwark-page .lanes .l-human {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .folwark-page .lanes .l-agent {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .folwark-page .lanes .l-code {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .folwark-page .lanes .s1 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .folwark-page .lanes .s2 {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .folwark-page .lanes .s3 {
+    grid-column: 4;
+    grid-row: 4;
+  }
+
+  .folwark-page .lanes .s4 {
+    grid-column: 5;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .folwark-page .wordmark {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .wordmark img {
+    inline-size: 84px;
+    order: -1;
+  }
+
+  .folwark-page .wordmark h1 {
+    font-size: clamp(3.8rem, 22vw, 7rem);
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .folwark-page .models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .models div + div {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-top: var(--line);
+  }
+
+  .folwark-page .actions .btn-primary,
+  .folwark-page .actions .btn-ghost {
+    inline-size: 100%;
+  }
+
+  .folwark-page .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folwark-page .row p,
+  .folwark-page .row .out {
+    grid-column: 1;
+  }
+}
