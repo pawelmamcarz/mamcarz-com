@@ -5102,8 +5102,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 210, digest: "8856c311b32701f5d95c42b5018314162d756eeb1599bb22d93cf5ea551dd391" }),
-  en: Object.freeze({ elementCount: 210, digest: "ffc12e1702ad37188f6cb9ca8c9f5bd59648e20ee294383dcf54cea31a534d1a" })
+  pl: Object.freeze({ elementCount: 210, digest: "8313a3dd8d6101bd655933e9eb67edee5a45866b7d5a14e36ec7b99693b0c4f4" }),
+  en: Object.freeze({ elementCount: 210, digest: "45e22ec0d989be402df98c56dd5929cd91c181979ba1db308267e1884e520819" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
@@ -6268,8 +6268,8 @@ const AVIATION_RESOURCE_LINKS = Object.freeze({
 });
 
 const AVIATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 200, digest: "84d2e896671d20c9ff3637bad07c9cb85da0689b3bbc80d375fa91751e64e3d7" }),
-  en: Object.freeze({ elementCount: 200, digest: "ffa246c059bafd1abdccd30cba5255f336662cfa131286dfa0409108738bd378" })
+  pl: Object.freeze({ elementCount: 200, digest: "de32ceff2de800f95c135ae6254921a7c1586047d68ee244d72de355948a8401" }),
+  en: Object.freeze({ elementCount: 200, digest: "e24d0da87e3652976d4fb37f95deac96e995e31e5af5ec7e70d77ee0080c6484" })
 });
 
 const AVIATION_BODY_TEXT_LEAVES = Object.freeze({
@@ -7294,7 +7294,7 @@ const PROJECT_PAGE_CONTRACT = Object.freeze({
   pl: Object.freeze({ title: "Projekty", lead: "Wybrane wdrożenia i produkty: moja rola, zakres prac i wykorzystane rozwiązania.", description: "Wybrane wdrożenia i produkty: ORLEN, KGHM, Żabka Polska, PLL LOT i Motor Oil Hellas oraz aplikacje operacyjne i lotnicze. Rola, zakres prac i rozwiązania.", url: "https://mamcarz.com/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Projekt", ctaLabel: "Napisz o projekcie" }),
   en: Object.freeze({ title: "Projects", lead: "Selected implementations and products: my role, scope of work and the solutions used.", description: "Selected implementations and products: ORLEN, KGHM, Żabka Polska, PLL LOT and Motor Oil Hellas, plus operational and aviation products. Role, scope and solutions.", url: "https://mamcarz.com/en/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Project%20enquiry", ctaLabel: "Write about the project" })
 });
-const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "937460bce727c5f12a9e2174a8013d9d36f399ad9dfb16fb60638c74bdcaf7da", en: "bffddfb549bdf89e88d273ff705c846170f522376bb3ee2ddc50af4212e6752c" });
+const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "902e390b45fcc85e202b1d60e2c3edf2d0d591ef75546bdc4abd5e45e7819990", en: "60bfdf29a4a514c8c1c0bc96305059b062fb01e8a9914b2536e09e61a13ee0f8" });
 
 function projectExpectedPublicSurfaces() {
   return SERVICE_PUBLIC_SURFACE_CONTRACT;
@@ -7684,9 +7684,9 @@ async function hasCompleteServiceDocumentContext(root) {
 }
 
 const SERVICE_DOCUMENT_MANIFEST = Object.freeze({
-  transformation: Object.freeze({ pl: "6a016a527f979a035b45390603869120202c0ccf57ad4c8b70efe5ffec390947", en: "4ea18406c88010c029ff61667d73756ccd0f2edeafcecdc7cb6292c61025ac03" }),
-  ariba: Object.freeze({ pl: "897ef5d9d9656ee72c729a8e12d284f47bd7ebdc54e0f0e357f0055aedf8f9c7", en: "fc6ed4084650b1329bf41af7f907232864c4afcb2425c5c482501f65633208f5" }),
-  publicProcurement: Object.freeze({ pl: "535e1b19b1c06a52258760e180cf17fc967ad90feb160ab38e8f14dfde159153", en: "c721c36bd64f1e747a296740d7ab8fdd54ccd4c132914fc6df6a4aaec2cfcf6b" })
+  transformation: Object.freeze({ pl: "f94b552edcb3c3482ddb8389622023821aa815da802ec0f148b8caf63e6a85c2", en: "c20f4d4c36a30a5df3ec4abe249664e9904d43c8a812c6fa92fca616fe56e1a8" }),
+  ariba: Object.freeze({ pl: "284caede07f3112cd87a7bf3cdeb73b3d674ed39e118285edec7ca72dba7bc92", en: "1630edde1b47a9e8fd3685a35649706dcc03fb316cb7ead2a3d05a9216bebaf5" }),
+  publicProcurement: Object.freeze({ pl: "bedc6df4fff7c98287c62e22e192f3ad279616397a98ea5cd276a02fadae1456", en: "127109a325e7ea402ba069947456ba5b839f86aaa77b6349c2f00046520d9212" })
 });
 
 function serviceKeyForPath(path) {
@@ -8117,7 +8117,7 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
   })
 ]);
 
-const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "9881642f309eaafe94e6e9da2493eeb5b519cc7a1df3b9341ec173a46d02555c", en: "207e604a18606104496e5c9934c02f1ace3f4903c2cf5fa6812007a4d2c0bbe4" });
+const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "4cbb444324dfe14388c5c6f1357ac3afe848858377416a4d155d997c80870033", en: "39c10990b31da07aa1675941259340a18ba56264c6568e41c97f2fa2ddeccd1c" });
 
 function verifySpeakingRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
@@ -8420,7 +8420,7 @@ const PROCUREMENT_PARENT = Object.freeze({
     ["/diagrams/diagram3_maturity", "Procurement Maturity Assessment", "Ocena dojrzałości zakupowej", "Materiał po angielsku · rozwiń"]
   ])
 });
-const PROCUREMENT_DOCUMENT_MANIFEST = "a59b8248aaaa1c4fad6a3b8ac1ad91b43fd3aa5cae278b2cf80cef5c24fe6535";
+const PROCUREMENT_DOCUMENT_MANIFEST = "a0702cc73063d5eddcaff35adb02c45dbbcae53b480cf998de9de713fc8da474";
 
 function verifyProcurementSchema(parsedRoot, errors) {
   const scripts = elementDescendants(parsedRoot).filter((element) => element.name === "script" && elementAttribute(element, "type") === "application/ld+json");

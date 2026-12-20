@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.8 z dnia 20 grudnia 2026
+
+Po wypróbowaniu dema Neuroscience Design w obu językach można przejść do repozytorium i dodać projekt do ulubionych na GitHubie.
+
 ## Wersja 2026.51.7 z dnia 20 grudnia 2026
 
 W obu językach można napisać do Pawła z poziomu strony, skopiować adres lub otworzyć kalendarz bez opuszczania serwisu. Formularz dopasowuje temat do podstrony, chroni zgłoszenia przez Turnstile i zachowuje treść przy błędzie. Czat otwiera się na żądanie i pozwala poprawić pytanie po nieudanej próbie.
