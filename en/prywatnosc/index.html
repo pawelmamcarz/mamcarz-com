@@ -28,7 +28,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261220-flightplan-13">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261220-flightplan-14">
 </head>
 
 <body class="knowledge-page" data-page="privacy">
@@ -54,11 +54,11 @@
     <h2>Who runs this site</h2>
     <p>mamcarz.com is run by Paweł Mamcarz. For anything concerning data: <!--email_off--><a href="mailto:pawel@mamcarz.com">pawel@mamcarz.com</a><!--/email_off-->.</p>
 
-    <h2>What this site does not do</h2>
+    <h2>How the site works</h2>
     <ul>
-      <li>It sets no cookies.</li>
+      <li>This site itself sets no cookies. The external calendar may use its own cookies.</li>
       <li>It uses no tracking pixels.</li>
-      <li>It embeds nothing from third-party domains. The only resource loaded from outside this domain is the Cloudflare traffic measurement script described below. Links to external sites, including YouTube, LinkedIn and Cal.com, are plain links. Nothing loads from them until you click.</li>
+      <li>The form uses Cloudflare Turnstile for spam protection. The Cal.com calendar loads only when you choose to book a call.</li>
       <li>It loads no fonts from third-party providers. Every typeface is served from this domain.</li>
       <li>It runs no newsletter and no sign-up forms.</li>
     </ul>
@@ -82,9 +82,10 @@
     <p>The site runs on Cloudflare Pages and the chat on Cloudflare Workers. As the infrastructure provider, Cloudflare processes technical request data, including IP addresses, to the extent needed to serve the site and protect it from abuse. This happens at platform level, independently of this site's code.</p>
 
     <h2>Booking a call</h2>
-    <p>The “Book a call” link on the homepage leads to Cal.com, an external meeting booking service. If you book a call, the data you enter when booking is processed by Cal.com under its own privacy policy, and I receive the details of the booked meeting.</p>
+    <p>Choosing to book a call opens the Cal.com calendar. Cal.com receives technical connection data and the details you enter when booking.</p>
 
-    <h2>Email contact</h2>
+    <h2>Contact form and email</h2>
+    <p>Cloudflare Workers and Email Sending forward the topic, message and reply address to me. The form does not send your message to an AI model. Cloudflare Turnstile checks the browser, and a daily hash of the IP address limits submissions. I keep form messages for as long as needed for our correspondence.</p>
     <p>If you write to <!--email_off--><a href="mailto:pawel@mamcarz.com">pawel@mamcarz.com</a><!--/email_off-->, I keep the message and the sender address for as long as the correspondence requires.</p>
 
     <h2>Your rights</h2>
@@ -94,8 +95,8 @@
   </section>
 </main>
 
-<footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="/en/" aria-label="Paweł Mamcarz, homepage"><img src="/assets/img/signature.png?v=20261220-flightplan-13" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links"><li><a href="/en/">Home</a></li><li><a href="/en/uslugi/transformacja-zakupow/">Advisory</a></li><li><a href="/en/aplikacje-operacyjne/">Applications</a></li><li><a href="/en/lotnictwo/">Aviation</a></li><li><a href="/en/case-studies/">Projects</a></li><li><a href="/en/wiedza/">Insights</a></li><li><a href="/en/o-mnie/">About</a></li><li><a href="/en/#contact">Contact</a></li><li><a href="/en/prywatnosc/">Privacy</a></li></ul></footer>
+<footer class="site-footer"><div class="footer-brand"><a class="footer-sign" href="/en/" aria-label="Paweł Mamcarz, homepage"><img src="/assets/img/signature.png?v=20261220-flightplan-14" alt="" width="160" height="50" loading="lazy" decoding="async"></a><div class="footer-copy">© 1993–2026 Paweł Mamcarz · mamcarz.com</div></div><ul class="footer-links"><li><a href="/en/">Home</a></li><li><a href="/en/uslugi/transformacja-zakupow/">Advisory</a></li><li><a href="/en/aplikacje-operacyjne/">Applications</a></li><li><a href="/en/lotnictwo/">Aviation</a></li><li><a href="/en/case-studies/">Projects</a></li><li><a href="/en/wiedza/">Insights</a></li><li><a href="/en/o-mnie/">About</a></li><li><a href="/en/#contact">Contact</a></li><li><a href="/en/prywatnosc/">Privacy</a></li></ul></footer>
 
-<script src="/assets/js/main.js?v=20261220-flightplan-13" defer></script>
+<script src="/assets/js/main.js?v=20261220-flightplan-14" defer></script>
 </body>
 </html>

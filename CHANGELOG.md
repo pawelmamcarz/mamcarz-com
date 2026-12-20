@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.7 z dnia 20 grudnia 2026
+
+W obu językach można napisać do Pawła z poziomu strony, skopiować adres lub otworzyć kalendarz bez opuszczania serwisu. Formularz dopasowuje temat do podstrony, chroni zgłoszenia przez Turnstile i zachowuje treść przy błędzie. Czat otwiera się na żądanie i pozwala poprawić pytanie po nieudanej próbie.
+
 ## Wersja 2026.51.6 z dnia 20 grudnia 2026
 
 Na obu stronach Neuroscience Design 2.3.0 można rozwinąć historię przykładowego zamówienia i sprawdzić, które informacje pozostają widoczne na telefonie i komputerze.

@@ -38,7 +38,7 @@ const unsupportedLlmsFullClauses = Object.freeze([
 // These exact stylesheet bytes received the Task 10 browser, viewport and interaction review.
 // Without a browser engine, a partial cascade model is unsound: any CSS byte change must trigger
 // renewed visual/cascade review followed by an explicit digest baseline refresh.
-const TASK10_REVIEWED_CSS_SHA256 = "9079e5b81a6f18966f065ff2c66b0c212ed8a63debc60a6477b703dec33536ed";
+const TASK10_REVIEWED_CSS_SHA256 = "8443a4f2b98cf66c52b91e277945217d6a73e96e4802f05ede41198bb36aff27";
 const PUBLICATION_URLS = Object.freeze({"portfolio.akrobacja_com": "https://akrobacja.com", "portfolio.filmolot_pl": "https://filmolot.pl", "portfolio.czympojade_pl": "https://czympojade.pl", "portfolio.przypominamy_com": "https://przypominamy.com", "portfolio.procurement_process_2026": "/procurement-2026/", "portfolio.silence_tax": "https://silence-tax.com", "portfolio.procuracost": "https://procuracost.com", "portfolio.folwark": "https://mamcarz.com/folwark/"});
 
 function approvedPublicationAnchor(anchor) {
@@ -86,14 +86,14 @@ export const PUBLIC_PAGES = Object.freeze([
 ]);
 
 const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
-  "/": "2026-11-23",
-  "/en/": "2026-11-23",
-  "/uslugi/transformacja-zakupow/": "2026-10-31",
-  "/en/uslugi/transformacja-zakupow/": "2026-10-31",
-  "/uslugi/wdrozenie-sap-ariba/": "2026-10-31",
-  "/en/uslugi/wdrozenie-sap-ariba/": "2026-10-31",
-  "/uslugi/doradztwo-zamowienia-publiczne/": "2026-10-31",
-  "/en/uslugi/doradztwo-zamowienia-publiczne/": "2026-10-31",
+  "/": "2026-12-20",
+  "/en/": "2026-12-20",
+  "/uslugi/transformacja-zakupow/": "2026-12-20",
+  "/en/uslugi/transformacja-zakupow/": "2026-12-20",
+  "/uslugi/wdrozenie-sap-ariba/": "2026-12-20",
+  "/en/uslugi/wdrozenie-sap-ariba/": "2026-12-20",
+  "/uslugi/doradztwo-zamowienia-publiczne/": "2026-12-20",
+  "/en/uslugi/doradztwo-zamowienia-publiczne/": "2026-12-20",
   "/aplikacje-operacyjne/": "2026-12-18",
   "/en/aplikacje-operacyjne/": "2026-12-18",
   "/folwark/": "2026-12-18",
@@ -110,8 +110,8 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/diagrams/diagram2_ariba": "2026-11-30",
   "/diagrams/diagram3_maturity": "2026-09-04",
   "/diagrams/infographic": "2026-09-04",
-  "/prywatnosc/": "2026-11-30",
-  "/en/prywatnosc/": "2026-11-30",
+  "/prywatnosc/": "2026-12-20",
+  "/en/prywatnosc/": "2026-12-20",
   "/o-mnie/": "2026-12-17",
   "/en/o-mnie/": "2026-12-17",
   "/neuroscience-design/": "2026-12-20",
@@ -2175,6 +2175,7 @@ const aboutCopyContracts = {
 const homeDomainOrder = ["advisory", "applications", "aviation"];
 
 const localizedHomeRoutes = new Map([
+  ["/?topic=procurement#contact", "/en/?topic=procurement#contact"],
   ["/prywatnosc/", "/en/prywatnosc/"],
   ["/", "/en/"],
   ["/o-mnie/", "/en/o-mnie/"],
@@ -2330,14 +2331,14 @@ function verifyHomeStructures(activeBody, page, errors) {
 
   const contact = sectionBlock(activeBody, { section: "contact" });
   if (contact) {
-    const expectedIntents = page.lang === "pl"
-      ? [["mailto:pawel@mamcarz.com?subject=Doradztwo", "Doradztwo"], ["mailto:pawel@mamcarz.com?subject=Aplikacja%20operacyjna", "Aplikacja operacyjna"], ["mailto:pawel@mamcarz.com?subject=Lotnictwo", "Lotnictwo"]]
-      : [["mailto:pawel@mamcarz.com?subject=Advisory", "Advisory"], ["mailto:pawel@mamcarz.com?subject=Operational%20application", "Operational application"], ["mailto:pawel@mamcarz.com?subject=Aviation", "Aviation"]];
-    const intents = tagBlocks(contact.full, "a")
-      .map((block) => [attributeValue(block.opening, "href"), renderedText(block.content)])
-      .filter(([href]) => href?.startsWith("mailto:pawel@mamcarz.com?subject="));
-    const valid = intents.length === expectedIntents.length && expectedIntents.every(([href, label], index) => intents[index]?.[0] === href && intents[index]?.[1] === normalize(label));
-    if (!valid) error(errors, "home-contact-intents", page.path, "Contact requires the exact ordered localized Advisory, Operational application and Aviation mailto intents");
+    const labels = page.lang === "pl" ? ["Zakupy", "Aplikacje", "Lotnictwo", "Inne"] : ["Procurement", "Apps", "Aviation", "Other"];
+    const choices = tagBlocks(contact.full, "label").filter(block => openingTags(block.full, "input").length);
+    const valid = choices.length === 4 && ["procurement", "apps", "aviation", "other"].every((topic, index) => {
+      const [input] = openingTags(choices[index].full, "input");
+      return attributeValue(input, "name") === "topic" && attributeValue(input, "type") === "radio"
+        && attributeValue(input, "value") === topic && renderedText(choices[index].content) === normalize(labels[index]);
+    });
+    if (!valid) error(errors, "home-contact-intents", page.path, "Contact requires all four localized topic choices in order");
 
     const figures = tagBlocks(contact.full, "figure").filter((block) => hasClass(block.opening, "contact-portrait"));
     const sources = figures.length === 1 ? openingTags(figures[0].full, "source") : [];
@@ -5101,8 +5102,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 210, digest: "fdae39135cd88035734bc74422c909b3ab15f0ef43effd8d4277c184d00358a1" }),
-  en: Object.freeze({ elementCount: 210, digest: "982b98656cc834a1f93f176b014cf16ffe58b0dd01056556db61e7062a465bc9" })
+  pl: Object.freeze({ elementCount: 210, digest: "8856c311b32701f5d95c42b5018314162d756eeb1599bb22d93cf5ea551dd391" }),
+  en: Object.freeze({ elementCount: 210, digest: "ffc12e1702ad37188f6cb9ca8c9f5bd59648e20ee294383dcf54cea31a534d1a" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
@@ -6267,8 +6268,8 @@ const AVIATION_RESOURCE_LINKS = Object.freeze({
 });
 
 const AVIATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 200, digest: "13812ac8b4e1df8d37c8b2e4096f2042edd0112033fa8a85a08338a7fd7efa9b" }),
-  en: Object.freeze({ elementCount: 200, digest: "ae5c0371b8a910bbaa0215427f23d2d00c397a83197ee404b46179446492bb43" })
+  pl: Object.freeze({ elementCount: 200, digest: "84d2e896671d20c9ff3637bad07c9cb85da0689b3bbc80d375fa91751e64e3d7" }),
+  en: Object.freeze({ elementCount: 200, digest: "ffa246c059bafd1abdccd30cba5255f336662cfa131286dfa0409108738bd378" })
 });
 
 const AVIATION_BODY_TEXT_LEAVES = Object.freeze({
@@ -7293,7 +7294,7 @@ const PROJECT_PAGE_CONTRACT = Object.freeze({
   pl: Object.freeze({ title: "Projekty", lead: "Wybrane wdrożenia i produkty: moja rola, zakres prac i wykorzystane rozwiązania.", description: "Wybrane wdrożenia i produkty: ORLEN, KGHM, Żabka Polska, PLL LOT i Motor Oil Hellas oraz aplikacje operacyjne i lotnicze. Rola, zakres prac i rozwiązania.", url: "https://mamcarz.com/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Projekt", ctaLabel: "Napisz o projekcie" }),
   en: Object.freeze({ title: "Projects", lead: "Selected implementations and products: my role, scope of work and the solutions used.", description: "Selected implementations and products: ORLEN, KGHM, Żabka Polska, PLL LOT and Motor Oil Hellas, plus operational and aviation products. Role, scope and solutions.", url: "https://mamcarz.com/en/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Project%20enquiry", ctaLabel: "Write about the project" })
 });
-const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "0f5676a122703391bca02819343841f0f8c53d256cc5abcb84906a21c0714ced", en: "45184d81f1f97f431dee6a9843878dcf3ab93bd721c5cae43b2aee0f007ad7bb" });
+const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "937460bce727c5f12a9e2174a8013d9d36f399ad9dfb16fb60638c74bdcaf7da", en: "bffddfb549bdf89e88d273ff705c846170f522376bb3ee2ddc50af4212e6752c" });
 
 function projectExpectedPublicSurfaces() {
   return SERVICE_PUBLIC_SURFACE_CONTRACT;
@@ -7529,8 +7530,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/uslugi/transformacja-zakupow/",
       sectionTitles: Object.freeze(["Model operacyjny przed narzędziem.", "Od czego zaczynamy.", "Co obejmuje transformacja.", "Jak przebiega współpraca.", "Wybrane projekty.", "Ustalmy projekt zmiany."]),
       method: Object.freeze(["Diagnoza", "Projekt", "Sekwencja", "Governance"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=Transformacja%20zakup%C3%B3w",
-      ctaLabel: "Porozmawiaj o transformacji zakupów"
+      ctaHref: "/?topic=transformation#contact",
+      ctaLabel: "Napisz do mnie"
     }),
     en: Object.freeze({
       title: "Procurement transformation",
@@ -7539,8 +7540,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/en/uslugi/transformacja-zakupow/",
       sectionTitles: Object.freeze(["Operating model before tooling.", "Where we start.", "What the transformation covers.", "How we work together.", "Selected projects.", "Define the change project."]),
       method: Object.freeze(["Diagnosis", "Design", "Sequence", "Governance"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=Procurement%20transformation",
-      ctaLabel: "Discuss procurement transformation"
+      ctaHref: "/en/?topic=transformation#contact",
+      ctaLabel: "Send a message"
     })
   }),
   ariba: Object.freeze({
@@ -7557,8 +7558,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/uslugi/wdrozenie-sap-ariba/",
       sectionTitles: Object.freeze(["Proces wyznacza konfigurację.", "Co uzgadniamy przed wdrożeniem.", "Zakres wdrożenia.", "Od decyzji do uruchomienia.", "Przykłady wdrożeń.", "Ustalmy zakres wdrożenia."]),
       method: Object.freeze(["Decyzje procesowe", "Dane i integracja", "Testy", "Uruchomienie"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=Wdro%C5%BCenie%20SAP%20Ariba",
-      ctaLabel: "Porozmawiaj o wdrożeniu SAP Ariba"
+      ctaHref: "/?topic=ariba#contact",
+      ctaLabel: "Napisz do mnie"
     }),
     en: Object.freeze({
       title: "SAP Ariba implementation",
@@ -7567,8 +7568,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/en/uslugi/wdrozenie-sap-ariba/",
       sectionTitles: Object.freeze(["Process determines configuration.", "What we agree before implementation.", "Implementation scope.", "From decisions to launch.", "Implementation examples.", "Define the implementation scope."]),
       method: Object.freeze(["Process decisions", "Data and integration", "Testing", "Launch"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=SAP%20Ariba%20implementation",
-      ctaLabel: "Discuss an SAP Ariba implementation"
+      ctaHref: "/en/?topic=ariba#contact",
+      ctaLabel: "Send a message"
     })
   }),
   publicProcurement: Object.freeze({
@@ -7581,8 +7582,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/uslugi/doradztwo-zamowienia-publiczne/",
       sectionTitles: Object.freeze(["Decyzje przed dokumentami.", "Granica odpowiedzialności jest częścią zakresu.", "Zakres doradztwa.", "Porządek postępowania.", "Doświadczenie zawodowe.", "Ustalmy zakres doradztwa."]),
       method: Object.freeze(["Strategia", "Role", "Dokumenty robocze", "Governance"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=Zam%C3%B3wienia%20publiczne",
-      ctaLabel: "Porozmawiaj o zamówieniach publicznych"
+      ctaHref: "/?topic=public#contact",
+      ctaLabel: "Napisz do mnie"
     }),
     en: Object.freeze({
       title: "Public procurement advisory",
@@ -7591,8 +7592,8 @@ const SERVICE_CONTRACTS = Object.freeze({
       url: "https://mamcarz.com/en/uslugi/doradztwo-zamowienia-publiczne/",
       sectionTitles: Object.freeze(["Decisions before documents.", "The responsibility boundary is part of scope.", "Advisory scope.", "Procedure working order.", "Professional experience.", "Define the advisory scope."]),
       method: Object.freeze(["Strategy", "Roles", "Working documents", "Governance"]),
-      ctaHref: "mailto:pawel@mamcarz.com?subject=Public%20procurement%20advisory",
-      ctaLabel: "Discuss public procurement advisory"
+      ctaHref: "/en/?topic=public#contact",
+      ctaLabel: "Send a message"
     })
   })
 });
@@ -7622,6 +7623,15 @@ const SERVICE_FACT_CONTRACT = Object.freeze([
   ["career.pkp_plk.responsibility", "SAP AG framework agreement negotiation for the PKP Group", "Negocjowałem umowę ramową z SAP AG dla grupy PKP.", "I negotiated an SAP AG framework agreement for the PKP Group.", "Owner-confirmed pre-Task-5 responsibility, 2026-08-26", [...SERVICE_SURFACES.publicProcurement]]
 ].map(([id, value, display_pl, display_en, source_label, surfaces]) => Object.freeze({ id, value, display_pl, display_en, kind: "constant", as_of: null, source_type: "owner_verified", source_label, source_url: null, surfaces: Object.freeze(surfaces), status: "approved" })));
 
+const SERVICE_BOOKING = Object.freeze({
+  id: "contact.scheduling_link",
+  value: "https://cal.com/pawelmamcarz/rozmowa",
+  display_pl: "Umów rozmowę (30 min)",
+  display_en: "Book a call (30 min)",
+  surfaces: ["index.html", "en/index.html", ...SERVICE_SURFACE_LIST, "llms.txt"],
+  status: "approved"
+});
+
 function verifyServiceRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
   const publicSurfaces = Array.isArray(factData.public_claim_surfaces) ? factData.public_claim_surfaces : [];
@@ -7637,7 +7647,7 @@ function verifyServiceRegistryInventory(factData, errors, { required = false } =
   }
 
   for (const surface of SERVICE_SURFACE_LIST) {
-    const expectedIds = SERVICE_FACT_CONTRACT
+    const expectedIds = [...SERVICE_FACT_CONTRACT, SERVICE_BOOKING]
       .filter((record) => record.status === "approved" && record.surfaces.includes(surface))
       .map((record) => record.id)
       .sort();
@@ -7650,7 +7660,7 @@ function verifyServiceRegistryInventory(factData, errors, { required = false } =
     }
   }
 
-  for (const expected of SERVICE_FACT_CONTRACT) {
+  for (const expected of [...SERVICE_FACT_CONTRACT, SERVICE_BOOKING]) {
     const matches = records.filter((record) => record?.id === expected.id);
     if (matches.length !== 1 || JSON.stringify(matches[0].surfaces) !== JSON.stringify(expected.surfaces)) {
       failures.push(`${expected.id} must retain its exact complete surface inventory`);
@@ -7674,9 +7684,9 @@ async function hasCompleteServiceDocumentContext(root) {
 }
 
 const SERVICE_DOCUMENT_MANIFEST = Object.freeze({
-  transformation: Object.freeze({ pl: "25601ad393ff6336f1387a3bee02e381ef6675bb3318fce84d9a91d1a9a92301", en: "596ad91564bfea59f94337e67b1d9c0ded0799a8642e06eb3b9d34cc607570ae" }),
-  ariba: Object.freeze({ pl: "c3e02c63559db729882394a26ce0b9f246796bb69b9931bee45a7a43f2e35cfc", en: "aaa390abacfbe8c9d1cba50a2cfbd0520d74356d4872c77587d978a4ea4746bd" }),
-  publicProcurement: Object.freeze({ pl: "6798201e9abe5e40660435dd5eb6ffc8190e004b4388e7b188f608a9700320d0", en: "2bc1defded32afd8b6df4835e062205fbd48b8de5ddd1f40cd51e93080f4d06d" })
+  transformation: Object.freeze({ pl: "6a016a527f979a035b45390603869120202c0ccf57ad4c8b70efe5ffec390947", en: "4ea18406c88010c029ff61667d73756ccd0f2edeafcecdc7cb6292c61025ac03" }),
+  ariba: Object.freeze({ pl: "897ef5d9d9656ee72c729a8e12d284f47bd7ebdc54e0f0e357f0055aedf8f9c7", en: "fc6ed4084650b1329bf41af7f907232864c4afcb2425c5c482501f65633208f5" }),
+  publicProcurement: Object.freeze({ pl: "535e1b19b1c06a52258760e180cf17fc967ad90feb160ab38e8f14dfde159153", en: "c721c36bd64f1e747a296740d7ab8fdd54ccd4c132914fc6df6a4aaec2cfcf6b" })
 });
 
 function serviceKeyForPath(path) {
@@ -7751,10 +7761,10 @@ function verifyServiceResourceCensus(path, parsedRoot, lang, contract, errors) {
   });
   const externalAnchors = elements.filter((element) => element.name === "a").filter((anchor) => {
     const href = browserNormalizedUrl(elementAttribute(anchor, "href"));
-    return !nonEmptyString(href) || (!href.startsWith("/") && !href.startsWith("#") && href !== contract.ctaHref);
+    return !nonEmptyString(href) || (!href.startsWith("/") && !href.startsWith("#") && href !== SERVICE_BOOKING.value);
   });
   if (!validSignature || elements.some((element) => forbiddenTags.has(element.name)) || eventOrStyle || extraExecutable || externalAnchors.length > 0) {
-    error(errors, "service-resource-census", path, "allows only the shared shell signature, exact local navigation resources, one bounded schema, one shared script and the contextual mail CTA");
+    error(errors, "service-resource-census", path, "allows only the shared shell signature, exact local navigation resources, one bounded schema, one shared script and the booking link");
   }
 }
 
@@ -7817,13 +7827,28 @@ function verifyServicePage(path, parsedRoot, lang, factData, errors) {
     });
   if (!evidenceValid) error(errors, "service-evidence", path, "requires the exact ordered immutable evidence IDs and localized literals");
 
-  const controls = all.filter((element) => (element.name === "a" || element.name === "button")
-    && (["btn-primary", "btn-secondary", "btn-ghost", "cta-link"].some((className) => elementHasClass(element, className))
-      || /^mailto:/i.test(browserNormalizedUrl(elementAttribute(element, "href")) ?? "")));
-  const contact = sectionMarkers.find((section) => elementAttribute(section, "data-section") === "contact");
-  if (!exactContextualControls(controls, contract, parsedRoot, `${lang === "en" ? "/en" : ""}/case-studies/#advisory`)
-    || !elementIsWithin(controls.at(-1), contact)) {
-    error(errors, "service-controls", path, "requires exact hero and closing contact CTAs plus the project shortcut");
+  const groups = all.filter(node => elementHasClass(node, "service-actions"));
+  const contact = sectionMarkers.find(section => elementAttribute(section, "data-section") === "contact");
+  const actions = all.filter(node => elementHasClass(node, "page-actions"));
+  const booking = factData.facts?.find(record => record.id === SERVICE_BOOKING.id);
+  const validGroups = groups.length === 2 && actions.length === 1
+    && groups[0].parent === actions[0] && elementIsWithin(groups[1], contact)
+    && groups.every(group => {
+      const links = directElementChildren(group, "a");
+      return links.length === 2 && links.every(node => pageElementIsActive(node))
+        && exactElementAttributes(links[0], { class: "btn-primary", href: contract.ctaHref })
+        && publishedStaticText(links[0]) === normalizeExactLiteral(contract.ctaLabel)
+        && exactElementAttributes(links[1], { class: "btn-ghost", href: SERVICE_BOOKING.value, target: "_blank", rel: "noopener noreferrer" })
+        && publishedStaticText(links[1]) === normalizeExactLiteral(SERVICE_BOOKING["display_" + lang]);
+    });
+  const shortcuts = actions.length === 1 ? directElementChildren(actions[0], "a") : [];
+  const controls = all.filter(node => (node.name === "a" || node.name === "button")
+    && (["btn-primary", "btn-secondary", "btn-ghost", "cta-link"].some(cls => elementHasClass(node, cls))
+      || /^mailto:/i.test(elementAttribute(node, "href") ?? "") || elementAttribute(node, "href") === SERVICE_BOOKING.value));
+  if (!validGroups || controls.length !== 4 || shortcuts.length !== 1
+    || !exactElementAttributes(shortcuts[0], { class: "text-link", href: lang === "en" ? "/en/case-studies/#advisory" : "/case-studies/#advisory" })
+    || !["value", "display_pl", "display_en", "status"].every(key => booking?.[key] === SERVICE_BOOKING[key])) {
+    error(errors, "service-controls", path, "requires contextual forms and booking links in hero and contact plus the project shortcut");
   }
 
   const nav = all.find((element) => element.name === "nav" && elementHasClass(element, "site-nav") && pageElementIsActive(element));
@@ -8092,7 +8117,7 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
   })
 ]);
 
-const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "ca26b43bfd9cfdbe93e73cccf350cfaaee52c140d714dfd256afa7e5f8ebe234", en: "d2dc127d8b7a913da23da002933518fb7a7d95554e2842dce9996107ee02ca8d" });
+const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "9881642f309eaafe94e6e9da2493eeb5b519cc7a1df3b9341ec173a46d02555c", en: "207e604a18606104496e5c9934c02f1ace3f4903c2cf5fa6812007a4d2c0bbe4" });
 
 function verifySpeakingRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
@@ -8395,7 +8420,7 @@ const PROCUREMENT_PARENT = Object.freeze({
     ["/diagrams/diagram3_maturity", "Procurement Maturity Assessment", "Ocena dojrzałości zakupowej", "Materiał po angielsku · rozwiń"]
   ])
 });
-const PROCUREMENT_DOCUMENT_MANIFEST = "d7602bcc7406ac510e0fa8c813caedfad218abcad1f56073c810b292ff3b8a7a";
+const PROCUREMENT_DOCUMENT_MANIFEST = "a59b8248aaaa1c4fad6a3b8ac1ad91b43fd3aa5cae278b2cf80cef5c24fe6535";
 
 function verifyProcurementSchema(parsedRoot, errors) {
   const scripts = elementDescendants(parsedRoot).filter((element) => element.name === "script" && elementAttribute(element, "type") === "application/ld+json");

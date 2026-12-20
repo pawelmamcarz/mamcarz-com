@@ -271,6 +271,7 @@ test("rate limiting returns 429 with retry guidance and never calls AI", async (
   const payload = await json(response);
   assert.equal(response.status, 429);
   assert.equal(response.headers.get("Retry-After"), "60");
+  assert.equal(response.headers.get("Access-Control-Expose-Headers"), "Retry-After");
   assert.equal(calls.limiter.length, 1);
   assert.equal(calls.ai.length, 0);
   assertRequestId(response, payload);
@@ -511,10 +512,15 @@ test("Wrangler configuration pins the reviewed limiter and observability contrac
     'name = "CHAT_NETWORK_RATE_LIMITER"',
     'namespace_id = "2026090401"',
     "limit = 30",
+    'name = "CONTACT_LIMITER"',
+    'namespace_id = "2026122001"',
+    "limit = 5",
+    'allowed_destination_addresses = ["pawel@mamcarz.com"]',
+    'allowed_sender_addresses = ["formularz@kontakt.mamcarz.com"]',
     "period = 60",
     "head_sampling_rate = 0.01"
   ]) assert.ok(config.includes(exact), exact);
-  assert.equal((config.match(/\[\[ratelimits\]\]/gu) ?? []).length, 2);
+  assert.equal((config.match(/\[\[ratelimits\]\]/gu) ?? []).length, 3);
   assert.equal((config.match(/\[observability\]/gu) ?? []).length, 1);
   assert.doesNotMatch(config, /DEV_ALLOWED_ORIGINS/u);
 });
@@ -565,4 +571,31 @@ test('AI receives the selected language even for an ambiguous greeting', async (
     assert.equal(llamaCalls(calls).length,1);
     assert(llamaCalls(calls)[0].input.messages[0].content.includes(instruction));
   }
+});
+
+test("contact requires a matching challenge, limits submissions and sends only to the owner", async () => {
+  const {sendContact} = await import("./contact.js");
+  const payload = { topic: "ariba", language: "pl", message: "Test", email: "sender@example.org", token: "fixture" };
+  const sent = [];
+  const env = {
+    TURNSTILE_SECRET: "fixture",
+    CONTACT_LIMITER: { limit: async () => ({success:true}) },
+    CONTACT_EMAIL: { send: async mail => {sent.push(mail); return {messageId:"queued"};} }
+  };
+  const valid = {success:true, action:"contact", hostname:"mamcarz.com"};
+  const submit = (body, result = valid) => sendContact(body, env, "fixture", async () => Response.json(result));
+  for (const data of [{action:"chat"},{hostname:"localhost"},{success:false}]) {
+    assert.equal(await submit(payload,{...valid,...data}),403);
+  }
+  for (const data of [{topic:"unknown"},{email:"a@b.pl\r\nBcc: other@example.org"},{message:" "},{message:"x".repeat(3001)}]) {
+    assert.equal(await submit({...payload,...data}),400);
+  }
+  assert.equal(sent.length,0);
+  assert.equal(await submit({...payload,to:"other@example.org"}),202);
+  assert.equal(sent[0].to,"pawel@mamcarz.com");
+  assert.equal(sent[0].replyTo,payload.email);
+  assert.match(sent[0].subject,/SAP Ariba/);
+  env.CONTACT_LIMITER.limit = async () => ({success:false});
+  assert.equal(await submit(payload),429);
+  assert.equal(sent.length,1);
 });

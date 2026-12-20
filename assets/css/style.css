@@ -1401,7 +1401,7 @@ body > nav.nav-scrolled:not(.breadcrumb) { background: var(--white); }
 .contact-form { min-width: 0; grid-column: 7 / -1; }
 
 /* Portret jest kadrowany na łokciach: dolna krawędź obrazu leży na dolnej krawędzi sekcji. */
-.contact-form--chat { display: flex; flex-direction: column; }
+.contact-info { display: flex; flex-direction: column; }
 
 .contact-portrait {
   width: min(100%, 26rem);
@@ -2132,7 +2132,7 @@ body > nav.nav-scrolled:not(.breadcrumb) { background: var(--white); }
 
 .chat-messages {
   display: flex;
-  min-height: 240px;
+  min-height: 160px;
   max-height: 420px;
   overflow-y: auto;
   flex-direction: column;
@@ -3544,3 +3544,134 @@ body > nav:not(.breadcrumb) {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 .demo-test p { margin-bottom: 1rem; }
+
+/* Contact choices and progressive disclosure */
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.service-hero .page-actions { align-items: center; column-gap: 24px; }
+.service-contact .service-actions { margin-top: 1.5rem; }
+.service-contact .btn-ghost { color: var(--white); border-color: var(--white); }
+.service-contact :focus-visible { outline-color: var(--white); }
+.contact-inner { column-gap: clamp(24px, 3vw, 48px); }
+.contact-details { border: 0; }
+.contact-details > a:first-child {
+  justify-content: center;
+  background: var(--white);
+  color: var(--runway-ink);
+  font-weight: 700;
+}
+.contact-details > a:first-child:hover { background: var(--sky-band); }
+.contact-details .js-email-text { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+.contact-details > a:last-child { font-size: .92rem; color: var(--sky-band); }
+.contact-inner summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding-block: .6rem;
+  cursor: pointer;
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 32%, transparent);
+}
+.contact-inner summary::-webkit-details-marker { display: none; }
+.contact-inner summary::after { content: '+'; font: 1.2rem var(--font-mono); }
+.contact-inner [open] > summary::after { content: '−'; }
+.contact-chat > summary { margin-top: 20px; border-top: 1px solid var(--sky-band); }
+#contact .contact-chat > summary:focus-visible { outline-color: var(--white); }
+.chat-actions { padding: .75rem 1rem; }
+.chat-actions button:disabled { opacity: .6; cursor: not-allowed; }
+#chat-cooldown { margin: 0; padding: 0 1rem; font-size: .9rem; color: var(--runway-ink); }
+.chat-msg { overflow-wrap: anywhere; }
+@media (max-width: 759px) {
+  .home-hero .hero-cta a, .service-actions, .service-actions a { width: 100%; }
+  .site-footer { padding-bottom: 76px; }
+  .contact-chat { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+  .contact-inner { row-gap: 24px; }
+  .contact-portrait { display: none; }
+  .chat-input { font-size: 1rem; }
+}
+.copy-email, .booking button {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+  text-decoration: underline;
+  min-height: 44px;
+  margin-left: auto;
+  border: 0;
+}
+#contact-form {
+  padding: clamp(18px, 3vw, 40px);
+  background: var(--white);
+  color: var(--runway-ink);
+}
+#contact-form fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+#contact-form legend, #contact-form > label { display: block; padding: 0; margin-bottom: .6rem; font-weight: 600; }
+#contact-form > label { margin-top: 1.25rem; }
+.contact-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.contact-choices label { position: relative; }
+.contact-choices input { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.contact-choices span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid var(--ink-secondary);
+  font-size: .88rem;
+}
+.contact-choices input:checked + span { background: var(--runway-ink); color: var(--white); font-weight: 700; }
+.contact-choices input:focus-visible + span { outline: 3px solid var(--signal-dark); outline-offset: 1px; }
+#contact-message, #contact-email {
+  display: block;
+  width: 100%;
+  background: var(--white);
+  color: var(--runway-ink);
+  font: inherit;
+  font-size: 1rem;
+  padding: .8rem;
+  border: 1px solid var(--ink-secondary);
+  resize: vertical;
+}
+#contact-form .contact-note { margin: .85rem 0; font-size: .86rem; color: var(--ink-secondary); }
+#contact-form button { width: 100%; cursor: pointer; }
+#contact-form button:hover { background: var(--runway-ink); }
+#contact-form button:disabled { opacity: .7; cursor: progress; }
+#contact-status { margin: .85rem 0 0; color: var(--runway-ink); font-weight: 600; }
+#contact-status:empty { margin: 0; }
+.booking {
+  width: min(96vw, 1100px);
+  max-width: 96vw;
+  margin: auto;
+  padding: 0 1rem 1rem;
+  border: none;
+  background: var(--white);
+  color: var(--runway-ink);
+}
+.booking::backdrop { background: rgb(16 40 49 / 75%); }
+.booking button { float: right; }
+.booking .text-link { line-height: 44px; }
+.booking iframe { display: block; width: 100%; height: min(76dvh, 760px); border: 0; clear: both; }
+body:has(.booking[open]) { overflow: hidden; }
+@media (max-width: 1150px) {
+  .contact-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) {
+  .contact-inner { display: flex; flex-direction: column; gap: 0; }
+  .contact-info { display: contents; }
+  .contact-form { margin-top: 1.5rem; }
+  .contact-details { order: 1; margin-top: 1.5rem; }
+  #contact-form { margin-inline: -8px; }
+}
+@media (max-width: 759px) {
+  .back-to-top.over-contact { visibility: hidden; }
+  #contact.home-contact { scroll-margin-top: var(--nav-height); padding-top: 1.5rem; }
+  #contact .section-title { margin-bottom: .75rem; font-size: clamp(2.3rem, 9.5vw, 3rem); }
+  #contact .contact-info > p { margin-block: 0 .4rem; }
+  #contact-message { height: 7rem; }
+  .contact-form { margin-top: .75rem; }
+  .booking { padding-inline: .35rem; }
+  #contact-form > label { margin-top: .8rem; }
+}

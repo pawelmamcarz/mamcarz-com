@@ -17,7 +17,9 @@ function initNavigation() {
   if (!toggle || !menu) return;
   document.documentElement.classList.add("js");
 
+  const group = menu.querySelector(".nav-group");
   const close = () => {
+    if (group) group.open = false;
     menu.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     overlay?.classList.remove("is-open");
@@ -32,18 +34,34 @@ function initNavigation() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    if (event.key !== "Escape") return;
+    if (group?.open) {
+      group.open = false;
+      group.querySelector("summary").focus();
+    } else if (menu.classList.contains("is-open")) {
       close();
       toggle.focus();
     }
   });
 
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
-  overlay?.addEventListener("click", close);
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 760) close();
+  document.addEventListener("click", event => {
+    if (group?.open && !group.contains(event.target)) group.open = false;
+  });
+  document.addEventListener("focusin", event => {
+    if (group?.open && !group.contains(event.target)) group.open = false;
+    if (menu.classList.contains("is-open") && !menu.contains(event.target) && !toggle.contains(event.target)) close();
   });
 
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+  overlay?.addEventListener("click", close);
+  let mobile = window.innerWidth < 760;
+  window.addEventListener("resize", () => {
+    const nextMobile = window.innerWidth < 760;
+    if (mobile === nextMobile) return;
+    mobile = nextMobile;
+    if (mobile && document.activeElement && menu.contains(document.activeElement)) toggle.focus();
+    close();
+  });
   const siteNav = document.querySelector(".site-nav");
   if (siteNav) {
     let navTicking = false;
@@ -119,13 +137,15 @@ function safeChatLink(value) {
   } catch { return false; }
 }
 
+const CHAT_API = "https://mamcarz-chat-api.pawel-767.workers.dev";
+
 function initChat() {
   const chatMessages = document.getElementById("chat-messages");
   const chatInput = document.getElementById("chat-input");
   const chatSendButton = document.getElementById("chat-send");
   if (!chatMessages || !chatInput || !chatSendButton) return;
 
-  const CHAT_API = "https://mamcarz-chat-api.pawel-767.workers.dev";
+
   let chatHistory = [];
   let pendingRequest = null;
   let generation = 0;
@@ -141,7 +161,7 @@ function initChat() {
       httpErrorBefore: {
         400: "Nie mogę przetworzyć tej rozmowy. Skróć pytanie lub rozpocznij rozmowę od nowa. Możesz napisać do Pawła na",
         413: "Wiadomość lub historia rozmowy jest zbyt długa. Skróć ją albo napisz do Pawła na",
-        429: "Limit zapytań został chwilowo wykorzystany. Spróbuj ponownie za minutę albo napisz do Pawła na",
+        429: "Limit zapytań został chwilowo wykorzystany. Możesz napisać do Pawła na",
         500: "Czat jest chwilowo niedostępny. Możesz napisać bezpośrednio do Pawła na"
       },
       fallbackAfter: ".",
@@ -154,7 +174,7 @@ function initChat() {
       httpErrorBefore: {
         400: "I cannot process this conversation. Shorten the question or start again. You can email Paweł at",
         413: "The message or conversation history is too long. Shorten it or email Paweł at",
-        429: "The request limit has been reached for now. Try again in one minute or email Paweł at",
+        429: "The request limit has been reached for now. You can email Paweł at",
         500: "The chat is temporarily unavailable. You can email Paweł directly at"
       },
       fallbackAfter: ".",
@@ -186,19 +206,41 @@ function initChat() {
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  function setChatBusy(busy) {
-    chatBusy = busy;
-    chatSendButton.disabled = busy;
-    chatInput.disabled = busy;
+  const cooldown = document.getElementById("chat-cooldown");
+  let retryAt = 0;
+
+  function updateControls() {
+    const waiting = Date.now() < retryAt;
+    chatSendButton.disabled = chatBusy || waiting;
+    chatInput.readOnly = chatBusy;
+    if (retryButton) {
+      retryButton.hidden = !retryText || chatInput.value !== retryText || chatBusy;
+      retryButton.disabled = waiting;
+    }
+  }
+
+  function countDown() {
+    const seconds = Math.ceil((retryAt - Date.now()) / 1000);
+    updateControls();
+    if (cooldown) {
+      cooldown.hidden = seconds <= 0;
+      cooldown.textContent = language === "pl"
+        ? `Możesz wysłać wiadomość za ${seconds} s.`
+        : `You can send a message in ${seconds} s.`;
+    }
+    if (seconds > 0) setTimeout(countDown, 1000);
   }
 
   async function sendMessage() {
     const text = chatInput.value.trim();
-    if (!text || chatBusy) return;
-
+    if (!text || chatBusy || Date.now() < retryAt) return;
+    if (document.activeElement === chatSendButton || document.activeElement === retryButton) {
+      chatInput.focus();
+    }
     addChatMessage(text, "user");
     chatInput.value = "";
-    setChatBusy(true);
+    chatBusy = true;
+    updateControls();
 
     const messages = chatRequestHistory(chatHistory, text);
     const requestGeneration = generation;
@@ -206,7 +248,6 @@ function initChat() {
     pendingRequest = controller;
     const timeout = setTimeout(() => controller.abort(), 30000);
     retryText = text;
-    if (retryButton) retryButton.hidden = true;
 
     const thinking = addChatMessage("", "bot");
     const status = document.createElement("span");
@@ -228,6 +269,12 @@ function initChat() {
       });
       if (requestGeneration !== generation) return;
       if (!response.ok) {
+        if (response.status === 429) {
+          const header = response.headers?.get("Retry-After")?.trim() || "60";
+          const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
+          retryAt = Date.now() + (Number.isFinite(delay) ? Math.max(0, delay) : 60000);
+          countDown();
+        }
         const before = copy.httpErrorBefore[response.status] ?? copy.httpErrorBefore[500];
         showFallback(thinking, before, copy.fallbackAfter);
         return;
@@ -258,22 +305,21 @@ function initChat() {
       clearTimeout(timeout);
       if (requestGeneration === generation) {
         pendingRequest = null;
-        setChatBusy(false);
-        if (retryButton) retryButton.hidden = !retryText;
-        chatInput.focus();
+        chatBusy = false;
+        if (retryText && !chatInput.value) chatInput.value = retryText;
+        updateControls();
       }
     }
   }
 
+  chatInput.addEventListener("input", updateControls);
   chatSendButton.addEventListener("click", sendMessage);
   chatInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") sendMessage();
   });
 
   retryButton?.addEventListener("click", () => {
-    if (chatBusy || !retryText) return;
-    chatInput.value = retryText;
-    sendMessage();
+    if (retryText && chatInput.value === retryText) return sendMessage();
   });
   resetButton?.addEventListener("click", () => {
     generation += 1;
@@ -283,8 +329,8 @@ function initChat() {
     retryText = "";
     chatInput.value = "";
     chatMessages.replaceChildren();
-    if (retryButton) retryButton.hidden = true;
-    setChatBusy(false);
+    chatBusy = false;
+    updateControls();
     addChatMessage(copy.greeting, "bot");
     chatInput.focus();
   });
@@ -294,6 +340,199 @@ function initChat() {
   document.querySelectorAll("[data-chat-fallback]").forEach(element => { element.hidden = true; });
 }
 
+function initContact() {
+  if (!document.getElementById("nav-menu") || typeof location === "undefined") return;
+  const language = document.documentElement.lang === "en" ? "en" : "pl";
+  const copy = (pl, en) => language === "en" ? en : pl;
+  const root = copy("/", "/en/");
+  const topics = {
+    procurement: ["procurement", "Co chcesz zmienić w zakupach?", "What would you like to change in procurement?"],
+    apps: ["apps", "Jaką pracę ma ułatwić aplikacja?", "What task should the app make easier?"],
+    aviation: ["aviation", "Opisz swój pomysł na projekt lotniczy.", "Tell me about your aviation project."],
+    other: ["other", "O czym chcesz porozmawiać?", "What would you like to discuss?"],
+    ariba: ["procurement", "Na jakim etapie wdrożenia SAP Ariba jesteście?", "Where are you in your SAP Ariba implementation?"],
+    public: ["procurement", "Czego dotyczy zamówienie publiczne?", "What is the public procurement project about?"],
+    transformation: ["procurement", "Co skłania Cię do zmiany procesu zakupowego?", "Why are you considering a change to procurement?"],
+    model: ["procurement", "Co chcesz omówić w modelu Procurement 2026?", "What would you like to discuss about Procurement 2026?"],
+    folwark: ["apps", "Opisz firmę i pomysł na pilotaż Folwark.", "Describe your company and the Folwark pilot."],
+    speaking: ["other", "Jaki jest temat i termin wydarzenia?", "What’s the event topic and date?"],
+    projects: ["other", "Który projekt Cię interesuje?", "Which project interests you?"]
+  };
+  const pageTopic = {
+    "aplikacje-operacyjne": "apps", lotnictwo: "aviation", "case-studies": "projects",
+    wystapienia: "speaking", folwark: "folwark", "procurement-2026": "model"
+  }[location.pathname.split("/").filter(Boolean).at(-1)];
+  if (pageTopic) {
+    for (const link of document.querySelectorAll('a[href^="mailto:pawel@mamcarz.com?subject="]')) {
+      link.href = root + "?topic=" + pageTopic + "#contact";
+    }
+  }
+
+  for (const link of document.querySelectorAll('a[href="https://cal.com/pawelmamcarz/rozmowa"]')) {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !window.HTMLDialogElement) return;
+      event.preventDefault();
+      const dialog = document.createElement("dialog");
+      dialog.className = "booking";
+      dialog.setAttribute("aria-label", link.textContent);
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = copy("Zamknij", "Close");
+      close.onclick = () => dialog.close();
+      const external = link.cloneNode(false);
+      external.className = "text-link";
+      external.textContent = copy("Otwórz w Cal.com", "Open in Cal.com");
+      const frame = document.createElement("iframe");
+      frame.title = link.textContent;
+      frame.src = link.href + "?theme=light&lang=" + language;
+      dialog.append(external, close, frame);
+      dialog.addEventListener("close", () => { dialog.remove(); link.focus(); });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  document.querySelector(".contact-chat").open = false;
+  const section = document.getElementById("contact");
+  const back = document.getElementById("backToTop");
+  if (back && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      back.classList.toggle("over-contact", entry.isIntersecting);
+    }).observe(section);
+  }
+  const address = document.querySelector(".contact-details .js-email");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy-email";
+  const label = copy("Kopiuj", "Copy");
+  button.textContent = label;
+  const line = document.createElement("div");
+  line.className = "contact-detail";
+  const text = address.querySelector("span");
+  line.append(text, button);
+  address.replaceWith(line);
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      button.textContent = copy("Skopiowano", "Copied");
+      setTimeout(() => { button.textContent = label; }, 2500);
+    } catch {
+      window.getSelection().selectAllChildren(text);
+      button.textContent = copy("Zaznaczono", "Selected");
+    }
+  };
+
+  const api = CHAT_API + "/contact";
+  const status = document.getElementById("contact-status");
+  const submit = form.querySelector("button");
+  const message = form.elements.message;
+  const email = form.elements.email;
+  const source = new URLSearchParams(location.search).get("topic");
+  const topic = Object.hasOwn(topics, source) ? source : null;
+  if (topic) form.elements.topic.value = topics[topic][0];
+  function updateHint() {
+    const selected = form.elements.topic.value;
+    const context = topic && topics[topic][0] === selected ? topic : selected || "other";
+    message.placeholder = topics[context][language === "pl" ? 1 : 2];
+    return context;
+  }
+  updateHint();
+  form.addEventListener("change", updateHint);
+  message.oninput = () => message.setCustomValidity("");
+
+  let check;
+  let widget;
+  let finishVerification;
+  let busy = false;
+  const unavailable = copy("Nie udało się uruchomić ochrony przed spamem. Spróbuj ponownie lub skopiuj adres e-mail.", "Spam protection could not load. Try again or copy the email address.");
+  function prepare() {
+    if (check) return check;
+    check = (async () => {
+      const config = await fetch(api, { signal: AbortSignal.timeout(10000) });
+      if (!config.ok) throw new Error();
+      const { sitekey } = await config.json();
+      if (!sitekey) throw new Error();
+      if (!window.turnstile) await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        const timer = setTimeout(reject, 15000);
+        script.onload = () => { clearTimeout(timer); resolve(); };
+        script.onerror = reject;
+        document.head.append(script);
+      });
+      widget = window.turnstile.render("#contact-check", {
+        sitekey, action: "contact", language, theme: "light",
+        size: form.clientWidth < 300 ? "compact" : "flexible",
+        appearance: "interaction-only",
+        callback: token => finishVerification?.(token),
+        "error-callback": () => { status.textContent = unavailable; finishVerification?.(""); }
+      });
+      return true;
+    })().catch(() => { check = null; status.textContent = unavailable; return false; });
+    return check;
+  }
+  form.addEventListener("focusin", prepare);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (busy) return;
+    if (!message.value.trim()) {
+      message.setCustomValidity(copy("Wpisz wiadomość.", "Enter a message."));
+      message.reportValidity();
+      return;
+    }
+    busy = true;
+    submit.disabled = true;
+    const fields = form.querySelectorAll("input:not([type=hidden]), textarea");
+    fields.forEach(field => { field.disabled = true; });
+    let sent = false;
+    status.textContent = copy("Sprawdzam formularz…", "Checking the form…");
+    try {
+      if (!await prepare()) return;
+      const token = window.turnstile.getResponse(widget) || await new Promise(resolve => {
+        const timeout = setTimeout(() => resolve(""), 30000);
+        finishVerification = value => { clearTimeout(timeout); resolve(value); };
+      });
+      if (!token) {
+        status.textContent = copy("Poczekaj na weryfikację i kliknij Wyślij ponownie.", "Wait for verification and press Send again.");
+        return;
+      }
+      const payload = { language, message: message.value, email: email.value, topic: updateHint(), token };
+      sent = true;
+      status.textContent = copy("Wysyłam…", "Sending…");
+      const response = await fetch(api, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(25000)
+      });
+      if (response.status === 202 && (await response.json()).accepted === true) {
+        form.reset();
+        updateHint();
+        status.textContent = copy("Dziękuję. Wiadomość została wysłana.", "Thank you. Your message has been sent.");
+        if (document.activeElement === document.body || form.contains(document.activeElement)) status.focus({ preventScroll: true });
+      } else if (response.status === 429) {
+        status.textContent = copy("Limit zgłoszeń. Spróbuj za minutę.", "Too many submissions. Try again in a minute.");
+      } else if (response.status === 403) {
+        status.textContent = copy("Weryfikacja wygasła. Spróbuj ponownie.", "Verification expired. Try again.");
+      } else if (response.status >= 500) {
+        throw new Error();
+      } else {
+        status.textContent = copy("Sprawdź adres e-mail i treść wiadomości.", "Check your email address and message.");
+      }
+    } catch {
+      status.textContent = copy("Brak potwierdzenia wysyłki. Wiadomość mogła dotrzeć. Treść pozostała w formularzu.", "Sending was not confirmed. Your message may have arrived. Your draft is still here.");
+    } finally {
+      fields.forEach(field => { field.disabled = false; });
+      busy = false;
+      submit.disabled = false;
+      finishVerification = null;
+      if (sent) window.turnstile.reset(widget);
+    }
+  };
+  form.hidden = false;
+}
+
 initNavigation();
 initBackToTop();
 initChat();
+initContact();

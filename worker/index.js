@@ -1,3 +1,4 @@
+import { sendContact } from "./contact.js";
 import factRegistry from "../content/site-facts.json" with { type: "json" };
 import { ALLOWED_URLS, DESTINATIONS, navigationAnswer, replyLinks } from './navigation.js';
 import { AREA_PROMPT_HINTS } from "./jev-policy.js";
@@ -213,6 +214,7 @@ function json(body, status, cors, requestId, extraHeaders = {}) {
   headers.set("Content-Type", "application/json; charset=utf-8");
   headers.set("Cache-Control", "no-store");
   headers.set("X-Request-Id", requestId);
+  if (status === 429) headers.set("Access-Control-Expose-Headers", "Retry-After");
   for (const [name, value] of Object.entries(extraHeaders)) headers.set(name, value);
   return new Response(JSON.stringify({ ...body, requestId }), { status, headers });
 }
@@ -265,6 +267,10 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
 
+    if (pathname === "/contact" && request.method === "GET") {
+      const ready = Boolean(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET && env.CONTACT_EMAIL && env.CONTACT_LIMITER);
+      return json({ sitekey: ready ? env.TURNSTILE_SITEKEY : null }, ready ? 200 : 503, cors, requestId);
+    }
     if (request.method !== "POST") {
       return json({ error: genericError(405, requestLanguage(request)) }, 405, cors, requestId, { Allow: "POST, OPTIONS" });
     }
@@ -280,6 +286,13 @@ export default {
         body = JSON.parse(rawBody);
       } catch {
         throw new RequestBoundaryError(400);
+      }
+      if (pathname === "/contact") {
+        if (request.headers.get("Origin") !== "https://mamcarz.com") return json({}, 403, cors, requestId);
+        const ip = request.headers.get("CF-Connecting-IP");
+        const network = ip && await rateKeyFor(`contact:${new Date().toISOString().slice(0, 10)}:${ip}`);
+        const status = await sendContact(body, env, network);
+        return json({ accepted: status === 202 }, status, cors, requestId, status === 429 ? { "Retry-After": "60" } : {});
       }
       const messages = validateMessages(body?.messages);
       const finalUserContent = [...messages].reverse().find((message) => message.role === "user")?.content ?? "";

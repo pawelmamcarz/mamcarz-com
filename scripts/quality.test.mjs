@@ -18,7 +18,7 @@ test('public scheduling link is approved and identical on both home pages', asyn
   const registry = JSON.parse(await readFile(resolve('content/site-facts.json'), 'utf8'));
   const fact = registry.facts.find((entry) => entry.id === 'contact.scheduling_link');
   assert.equal(fact?.status, 'approved');
-  assert.deepEqual(fact.surfaces, ['index.html', 'en/index.html', 'llms.txt']);
+  assert.deepEqual(fact.surfaces, ["index.html", "en/index.html", "uslugi/transformacja-zakupow/index.html", "en/uslugi/transformacja-zakupow/index.html", "uslugi/wdrozenie-sap-ariba/index.html", "en/uslugi/wdrozenie-sap-ariba/index.html", "uslugi/doradztwo-zamowienia-publiczne/index.html", "en/uslugi/doradztwo-zamowienia-publiczne/index.html", "llms.txt"]);
   assert.equal(fact.source_url, fact.value);
   for (const [path, label] of [['index.html', fact.display_pl], ['en/index.html', fact.display_en]]) {
     const html = await readFile(resolve(path), 'utf8');
@@ -75,8 +75,20 @@ test('chat retains bounded history with emoji, quotes and long multilingual mess
 test('chat excludes failed requests from the next request and exposes a retry', async () => {
   const bodies=[];
   const harness=chatHarness(async (_url, init)=>{bodies.push(JSON.parse(init.body)); return bodies.length===1?{ok:false,status:429}:{ok:true,json:async()=>({reply:'Odpowiedź',links:[]})};});
+  let now = Date.now();
+  harness.context.Date = {now: () => now};
   await harness.send('Nieudane pytanie');
-  assert.equal(harness.nodes.get('chat-retry').hidden,false);
+  assert.equal(harness.nodes.get('chat-input').value,'Nieudane pytanie');
+  assert.equal(harness.nodes.get('chat-retry').disabled,true);
+  await harness.send('Nowe pytanie');
+  harness.nodes.get('chat-input').events.input();
+  assert.equal(harness.nodes.get('chat-retry').hidden,true);
+  await harness.nodes.get('chat-retry').events.click();
+  assert.equal(harness.nodes.get('chat-input').value,'Nowe pytanie');
+  assert.equal(bodies.length,1);
+  now += 60000;
+  [...harness.timers.values()][0]();
+  assert.equal(harness.nodes.get('chat-send').disabled,false);
   await harness.send('Nowe pytanie');
   assert.deepEqual(bodies[1].messages,[{role:'user',content:'Nowe pytanie'}]);
   assert.equal(harness.nodes.get('chat-retry').hidden,true);
@@ -242,7 +254,7 @@ test('Neuroscience Design 2.3.0 links each plugin to the matching installation i
     const section = page.match(/<section\b[^>]*id="plugins"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
     const directoryLink = `href="${claudeDirectory}" data-fact-id="portfolio.neuroscience_design.claude_directory">${label}</a>`;
-    assert.ok(hero.includes(directoryLink), prefix + 'hero directory link');
+    assert.ok(!hero.includes(directoryLink), prefix + 'directory link belongs in installation');
     assert.ok(section.includes(directoryLink), prefix + 'installation directory link');
     for (const [name, anchor] of [['Codex', 'codex'], ['Grok Build CLI', 'grok-build-cli'], ['Claude Code', 'claude-code']]) {
       assert.ok(section.includes(`href="${repository}${readme}#${anchor}">${name}</a>`), prefix + name);

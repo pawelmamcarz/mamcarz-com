@@ -32,3 +32,16 @@ head_sampling_rate = 1
 [observability.traces]
 enabled = true
 head_sampling_rate = 0.01
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+allowed_sender_addresses = ["formularz@kontakt.mamcarz.com"]
+allowed_destination_addresses = ["pawel@mamcarz.com"]
+
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "2026122001"
+
+[ratelimits.simple]
+limit = 5
+period = 60
