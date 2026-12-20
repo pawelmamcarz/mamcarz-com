@@ -1,8 +1,8 @@
 /** Canonical product version: YEAR.WEEK.RELEASE (ISO week). Bump only when cutting a release. */
-export const VERSION = "2026.51.5";
+export const VERSION = "2026.51.6";
 
 /**
  * Query-string cache-bust for shared CSS/JS in public documents.
  * Distinct from VERSION; update both together at release time.
  */
-export const ASSET_CACHE_VERSION = "20261217-flightplan-12";
+export const ASSET_CACHE_VERSION = "20261220-flightplan-13";

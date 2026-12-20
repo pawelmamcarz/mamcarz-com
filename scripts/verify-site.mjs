@@ -114,8 +114,8 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/en/prywatnosc/": "2026-11-30",
   "/o-mnie/": "2026-12-17",
   "/en/o-mnie/": "2026-12-17",
-  "/neuroscience-design/": "2026-12-17",
-  "/en/neuroscience-design/": "2026-12-17",
+  "/neuroscience-design/": "2026-12-20",
+  "/en/neuroscience-design/": "2026-12-20",
 });
 
 const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
@@ -5101,8 +5101,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 210, digest: "6effc40af0e3dd24d983d1319a15074e0691ea257e8825d47c6561b2d302a54c" }),
-  en: Object.freeze({ elementCount: 210, digest: "8f9f1b532b31395b321b666f4792e6e5ae3d2f5a6c2fbf4de12935b9678d3a4d" })
+  pl: Object.freeze({ elementCount: 210, digest: "fdae39135cd88035734bc74422c909b3ab15f0ef43effd8d4277c184d00358a1" }),
+  en: Object.freeze({ elementCount: 210, digest: "982b98656cc834a1f93f176b014cf16ffe58b0dd01056556db61e7062a465bc9" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
@@ -6267,8 +6267,8 @@ const AVIATION_RESOURCE_LINKS = Object.freeze({
 });
 
 const AVIATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 200, digest: "09031c80bc5833483632583c350520e7617b3c1390249c4e6ef5d14cab7574bc" }),
-  en: Object.freeze({ elementCount: 200, digest: "61c5fd73bfc340823130579d4081d0243249840481f655931664ded083a886ac" })
+  pl: Object.freeze({ elementCount: 200, digest: "13812ac8b4e1df8d37c8b2e4096f2042edd0112033fa8a85a08338a7fd7efa9b" }),
+  en: Object.freeze({ elementCount: 200, digest: "ae5c0371b8a910bbaa0215427f23d2d00c397a83197ee404b46179446492bb43" })
 });
 
 const AVIATION_BODY_TEXT_LEAVES = Object.freeze({
@@ -7293,7 +7293,7 @@ const PROJECT_PAGE_CONTRACT = Object.freeze({
   pl: Object.freeze({ title: "Projekty", lead: "Wybrane wdrożenia i produkty: moja rola, zakres prac i wykorzystane rozwiązania.", description: "Wybrane wdrożenia i produkty: ORLEN, KGHM, Żabka Polska, PLL LOT i Motor Oil Hellas oraz aplikacje operacyjne i lotnicze. Rola, zakres prac i rozwiązania.", url: "https://mamcarz.com/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Projekt", ctaLabel: "Napisz o projekcie" }),
   en: Object.freeze({ title: "Projects", lead: "Selected implementations and products: my role, scope of work and the solutions used.", description: "Selected implementations and products: ORLEN, KGHM, Żabka Polska, PLL LOT and Motor Oil Hellas, plus operational and aviation products. Role, scope and solutions.", url: "https://mamcarz.com/en/case-studies/", ctaHref: "mailto:pawel@mamcarz.com?subject=Project%20enquiry", ctaLabel: "Write about the project" })
 });
-const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "8e168a5348ecebb02a64ecb47592488e84026af89d39dce1c978b268ece981c8", en: "15d6a4be76f70eeb0f5e558e5a726accc8cbca1a5241c03cda6965cd4528357c" });
+const PROJECT_DOCUMENT_MANIFEST = Object.freeze({ pl: "0f5676a122703391bca02819343841f0f8c53d256cc5abcb84906a21c0714ced", en: "45184d81f1f97f431dee6a9843878dcf3ab93bd721c5cae43b2aee0f007ad7bb" });
 
 function projectExpectedPublicSurfaces() {
   return SERVICE_PUBLIC_SURFACE_CONTRACT;
@@ -7674,9 +7674,9 @@ async function hasCompleteServiceDocumentContext(root) {
 }
 
 const SERVICE_DOCUMENT_MANIFEST = Object.freeze({
-  transformation: Object.freeze({ pl: "e28295e352c803c4e9d42ee9c86b0c1d5ce3c22f8e61509a06e57055c66da423", en: "7fdffd5dbbb2d029605b474a6355f8f42e7931fd22595dfab42df94b026e337b" }),
-  ariba: Object.freeze({ pl: "2ad75aba3472301687fc532f4025767a414d000cf76acd228167d53e83c8717e", en: "3da6c49cc3c76e13fef03c7f220c5a9fc087905c489aef4d2254a81e28823e3c" }),
-  publicProcurement: Object.freeze({ pl: "3fad8b241dda3696afd5c07033b11780dfb65ed45c7870cd5875227ba70f9b23", en: "59599c891c3a50940ab36387315e03a644b608ec41ac76a920a8765a6a9bc65f" })
+  transformation: Object.freeze({ pl: "25601ad393ff6336f1387a3bee02e381ef6675bb3318fce84d9a91d1a9a92301", en: "596ad91564bfea59f94337e67b1d9c0ded0799a8642e06eb3b9d34cc607570ae" }),
+  ariba: Object.freeze({ pl: "c3e02c63559db729882394a26ce0b9f246796bb69b9931bee45a7a43f2e35cfc", en: "aaa390abacfbe8c9d1cba50a2cfbd0520d74356d4872c77587d978a4ea4746bd" }),
+  publicProcurement: Object.freeze({ pl: "6798201e9abe5e40660435dd5eb6ffc8190e004b4388e7b188f608a9700320d0", en: "2bc1defded32afd8b6df4835e062205fbd48b8de5ddd1f40cd51e93080f4d06d" })
 });
 
 function serviceKeyForPath(path) {
@@ -8092,7 +8092,7 @@ const SPEAKING_FACT_CONTRACT = Object.freeze([
   })
 ]);
 
-const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "9df0b9212f672b4350d69268693bb8c02c56324d4f8c77192d73d415b4e832af", en: "60280f531f14b83f9948a36ddf8343ada7c97f686fc55859371fdcc1e8e7d8de" });
+const SPEAKING_DOCUMENT_MANIFEST = Object.freeze({ pl: "ca26b43bfd9cfdbe93e73cccf350cfaaee52c140d714dfd256afa7e5f8ebe234", en: "d2dc127d8b7a913da23da002933518fb7a7d95554e2842dce9996107ee02ca8d" });
 
 function verifySpeakingRegistryInventory(factData, errors, { required = false } = {}) {
   const records = Array.isArray(factData.facts) ? factData.facts : [];
@@ -8395,7 +8395,7 @@ const PROCUREMENT_PARENT = Object.freeze({
     ["/diagrams/diagram3_maturity", "Procurement Maturity Assessment", "Ocena dojrzałości zakupowej", "Materiał po angielsku · rozwiń"]
   ])
 });
-const PROCUREMENT_DOCUMENT_MANIFEST = "504af43f947b2152a118874f1bd1141221caa70ffcfebc8dfa856d1b33c01733";
+const PROCUREMENT_DOCUMENT_MANIFEST = "d7602bcc7406ac510e0fa8c813caedfad218abcad1f56073c810b292ff3b8a7a";
 
 function verifyProcurementSchema(parsedRoot, errors) {
   const scripts = elementDescendants(parsedRoot).filter((element) => element.name === "script" && elementAttribute(element, "type") === "application/ld+json");
@@ -10993,7 +10993,7 @@ async function verifyDiscovery(factData, context) {
     const expectedLastmod = SITEMAP_LASTMOD_BY_ROUTE[entry.route];
     const validLastmod = lastmods.length === 1
       && /^\d{4}-\d{2}-\d{2}$/.test(lastmods[0])
-      && lastmods[0] <= "2026-12-18"
+      && lastmods[0] <= "2026-12-20"
       && lastmods[0] === expectedLastmod;
     if (!validLastmod) {
       error(context.errors, "discovery-sitemap-lastmod", "sitemap.xml", `${entry.route} requires the reviewed content-change date ${expectedLastmod}`);

@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.51.6 z dnia 20 grudnia 2026
+
+Na obu stronach Neuroscience Design 2.3.0 można rozwinąć historię przykładowego zamówienia i sprawdzić, które informacje pozostają widoczne na telefonie i komputerze.
+
 ## Wersja 2026.51.5 z dnia 17 grudnia 2026
 
 Z polskiej i angielskiej strony Neuroscience Design można otworzyć wtyczkę w Claude Directory. Link znajduje się obok przycisku dema i w sekcji instalacji.
