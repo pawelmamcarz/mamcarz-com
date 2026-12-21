@@ -31,7 +31,7 @@ Kontrola offline jest wpięta w `npm run test:quality`. Komendy `verify:*` i ich
 
 1. `npm run seo:report -- --check` i `npm run verify:seo`. Błąd naprawiamy przed jakąkolwiek inną zmianą.
 2. `npm run seo:report -- --check --online`: wszystkie trasy, `robots.txt`, `sitemap.xml`, `llms.txt` i `llms-full.txt` odpowiadają `200` na produkcji.
-3. Google Search Console i Bing Webmaster Tools: stan indeksowania 27 adresów z sitemapy, nowe wykluczenia, błędy `hreflang`, zapytania z wyświetleniami bez kliknięć. Wnioski zapisujemy w raporcie tygodnia, bez danych osobowych.
+3. Google Search Console i Bing Webmaster Tools: stan indeksowania adresów z sitemapy zgodnej z `PUBLIC_PAGES`, nowe wykluczenia, błędy `hreflang`, zapytania z wyświetleniami bez kliknięć. Wnioski zapisujemy w raporcie tygodnia, bez danych osobowych.
 4. Ręcznie: przekierowanie `www` na apex zwraca `301` z zachowaniem ścieżki i query (konfiguracja Cloudflare poza repozytorium).
 5. Asystenci AI: zadajemy dwa lub trzy pytania kontrolne (np. „Kim jest Paweł Mamcarz?”, „Kto wdraża SAP Ariba w Polsce?”) i notujemy, czy odpowiedź cytuje mamcarz.com oraz czy fakty są zgodne z `llms-full.txt`. Rozbieżności nie poprawiamy dopisywaniem faktów; nowy fakt wymaga decyzji w rejestrze.
 6. Po każdej zmianie treści: `lastmod` w `sitemap.xml` tylko dla stron, które faktycznie się zmieniły, i aktualne opisy tras w `llms.txt`.
@@ -44,3 +44,4 @@ Kontrola offline jest wpięta w `npm run test:quality`. Komendy `verify:*` i ich
 - `raport-2026-11-02.md`: tygodniowy przegląd z 2026-11-02 bez zmian w serwisie, z trzema nowymi tematami treści.
 - `raport-2026-11-23.md`: tygodniowy przegląd z 2026-11-23. Wyrównano `twitter:description` do opisu kanonicznego na stronie głównej, profilu i projektach (PL i EN) oraz ustawiono `lastmod` tych sześciu tras na 2026-11-23.
 - `raport-2026-11-30.md`: poprawki z przeglądu 2026-11-30. Tytuły i opisy w zakresie, link treściowy do `/en/wiedza/`, karty prywatności zgodne z opisem kanonicznym, dwa zatwierdzone fakty w plikach llms.
+- `raport-2026-12-21.md`: przegląd z 2026-12-21 po Neuroscience Design 2.3.0 i Folwark. Opis aplikacji wymienia Folwark, a `llms.txt` opisuje aktualny zakres stron Neuroscience Design.
