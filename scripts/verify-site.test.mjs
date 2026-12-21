@@ -7093,7 +7093,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [portfolio.folwark.type] Folwark: AI ERP for Polish firms. Data stays with you.",
     "- [portfolio.neuroscience_design] Neuroscience Design",
     "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
-    "- [portfolio.neuroscience_design.scope] Version 2.3.0 includes 30 design heuristics and 22 playbooks. One helps you decide what to show immediately and what to collapse on phones and desktops.",
+    "- [portfolio.neuroscience_design.scope] Version 2.4.0 includes 30 design heuristics and 23 playbooks. The latest one helps you decide when a dropdown needs search and check whether filtering changes the selection.",
     "- [portfolio.neuroscience_design.demo] This simulation runs in your browser. It sends no requests and saves no data on a server."
   ];
   for (const line of requiredLines) {
@@ -7101,7 +7101,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "76e1d598a821af0666e879a1350cc94c6f477d5dc9b90420a56ecec104d3a8bf",
+    "3d565b076d5496d348c44c71640b101534237286cf2d2cfc3151663949636467",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
