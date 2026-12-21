@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.52.3 z dnia 21 grudnia 2026
+
+Obie wersje językowe strony Neuroscience Design opisują wydanie 2.4.0 i nowy przewodnik o wyszukiwaniu na długich listach.
+
 ## Wersja 2026.52.2 z dnia 21 grudnia 2026
 
 Znak fali Neuroscience Design pojawia się na polskiej i angielskiej stronie projektu oraz w podglądzie udostępnianego linku.
