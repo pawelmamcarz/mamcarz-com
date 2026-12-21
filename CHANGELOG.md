@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.52.1 z dnia 21 grudnia 2026
+
+Na stronie Neuroscience Design można otworzyć bezpłatny przegląd własnej strony w dwóch szerokościach, zapisać wynik do PDF i skopiować prompt do agenta.
+
 ## Wersja 2026.51.8 z dnia 20 grudnia 2026
 
 Po wypróbowaniu dema Neuroscience Design w obu językach można przejść do repozytorium i dodać projekt do ulubionych na GitHubie.

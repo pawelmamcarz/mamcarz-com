@@ -6,7 +6,7 @@ import { PUBLIC_PAGES } from './verify-site.mjs';
 import { publicationFiles } from './package-site.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-export const PRIVATE_PATHS = ['/AGENTS.md', '/CLAUDE.md', '/content/site-facts.json', '/worker/index.js', '/worker/wrangler.toml', '/scripts/verify-site.mjs', '/package.json'];
+export const PRIVATE_PATHS = ['/audit/public/index.html', '/audit/public/example.html', '/audit/worker.mjs', '/audit/wrangler.toml', '/AGENTS.md', '/CLAUDE.md', '/content/site-facts.json', '/worker/index.js', '/worker/wrangler.toml', '/scripts/verify-site.mjs', '/package.json'];
 export async function filesBelow(directory, prefix = '', includeHidden = false) {
   const files = [];
   for (const entry of await readdir(resolve(directory, prefix), { withFileTypes: true })) {
@@ -25,8 +25,11 @@ export async function verifyRelease({ source = root, live } = {}) {
   for (const file of expected) {
     assert((await readFile(resolve(source, file))).equals(await readFile(resolve(source, '.public', file))), `${file}: packaged bytes are stale`);
   }
+  // The UX preview runs on its own Worker and must never ship in Pages.
+  const workerDocuments = ['audit/public/example.html', 'audit/public/index.html'];
+  assert(!actual.some(file => file.startsWith('audit/')), 'Separate audit assets leaked into Pages');
   const htmlFiles = (await filesBelow(source)).filter(file => file.endsWith('.html'));
-  assert.deepEqual(htmlFiles.sort(), [...PUBLIC_PAGES.map(page => page.file), '404.html', 'infographic_procurement_2026_EN.html'].sort(), 'Every HTML file must be a canonical page or an explicit 404/legacy alias');
+  assert.deepEqual(htmlFiles.sort(), [...PUBLIC_PAGES.map(page => page.file), ...workerDocuments, '404.html', 'infographic_procurement_2026_EN.html'].sort(), 'Unregistered HTML file outside Pages and the audit Worker');
   const documents = new Map(await Promise.all(PUBLIC_PAGES.map(async page => [page.route, await readFile(resolve(source, page.file), 'utf8')])));
   for (const page of PUBLIC_PAGES) {
     assert(!page.route.endsWith('.html'), `Canonical route redirects on Pages: ${page.route}`);

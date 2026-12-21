@@ -135,7 +135,7 @@ test('chat renders only existing destinations as text and links', async () => {
 test('release package excludes private sources, hidden files and stale bytes', async t => {
   const root=await mkdtemp(resolve(tmpdir(),'mamcarz-release-test-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
-  for(const file of [...PUBLIC_ROOT_FILES,...DEMO_ASSETS,'infographic_procurement_2026_EN.html']) {
+  for(const file of [...PUBLIC_ROOT_FILES,...DEMO_ASSETS,'audit/public/index.html','audit/public/example.html','infographic_procurement_2026_EN.html']) {
     await mkdir(dirname(resolve(root,file)),{recursive:true});
     await copyFile(resolve(file),resolve(root,file));
   }
@@ -150,6 +150,7 @@ test('release package excludes private sources, hidden files and stale bytes', a
   await writeFile(resolve(root,'assets/img/.private.jpg'),'private');
   await writeFile(resolve(root,'assets/img/.private/photo.jpg'),'private');
   const result=await packageSite(root);
+  assert(!result.files.some(file=>file.startsWith('audit/')));
   assert(!result.files.includes('AGENTS.md'));
   assert(!result.files.includes('assets/js/private.json'));
   assert(!result.files.includes('assets/js/private.js'));
