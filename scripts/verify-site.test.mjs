@@ -229,8 +229,8 @@ const task9ProtectedContentHashes = Object.freeze({
   "en/uslugi/wdrozenie-sap-ariba/index.html": "9f7fa33a149bd626b89ef5fccc35e663691bb4a15751aa149565f35b8227ba31",
   "uslugi/doradztwo-zamowienia-publiczne/index.html": "38687b6031ae3cbb0c9ae4fe4da3c9961b6cd539d7801ebacba8b3ced202a1ea",
   "en/uslugi/doradztwo-zamowienia-publiczne/index.html": "1a9164af4797f4c303b3adccd2c7ce3022eb39bf140f6a674bcf5630f5c90a66",
-  "aplikacje-operacyjne/index.html": "17f530aaf162605cd6416b7ffe93f49c15b56027cb321d50628d2f864a63a428",
-  "en/aplikacje-operacyjne/index.html": "3718d2fb4523f54f839492cf8be4e3159b76ad0b07970cf53a35c7d7f0eac6e6",
+  "aplikacje-operacyjne/index.html": "28c319de2c0bacec22559c5adde9c462c5a25d4f7b8c93fd56f74e3c9fec72db",
+  "en/aplikacje-operacyjne/index.html": "e530e3516a3e904246f59304711888f86d257c35e5adcf53375f6d1439ab4233",
   "lotnictwo/index.html": "18665f8dc0c3425612b6052edd56abf8ca7e933464fcb306f6f0c9cf26e8e8a0",
   "en/lotnictwo/index.html": "248b837b757505ab1358930a3c8731537eb82d29a127a8708e308a951f665f68",
   "case-studies/index.html": "cb36bcfd865429ddc6afd0add565328f229bd7e90ffeb455b250b95fe11196b3",
@@ -1125,14 +1125,14 @@ const applicationContract = {
   pl: {
     title: "Aplikacje operacyjne",
     lead: "Buduję narzędzia wokół rzeczywistego procesu pracy. Zaczynam od decyzji, danych i odpowiedzialności użytkowników, a kończę na rozwiązaniu uruchomionym w codziennej operacji.",
-    description: "Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.",
+    description: "Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.",
     url: "https://mamcarz.com/aplikacje-operacyjne/",
     contactHref: "mailto:pawel@mamcarz.com?subject=Aplikacja%20operacyjna"
   },
   en: {
     title: "Operational applications",
     lead: "I build tools around the way an operation actually works. The starting point is the decision, data and user responsibility; the endpoint is a solution used in day-to-day work.",
-    description: "Operational applications designed around process, data and day-to-day work. Products: czympojade.pl, Przypominamy.com, ProcuraCost and silence-tax.com.",
+    description: "Operational applications designed around process, data and day-to-day work. Products: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com and Folwark.",
     url: "https://mamcarz.com/en/aplikacje-operacyjne/",
     contactHref: "mailto:pawel@mamcarz.com?subject=Operational%20application"
   }
@@ -2170,7 +2170,7 @@ test("Plan 2 Task 2 fix round 1 pins claim-safe body, footer and metadata conten
     ["fabricated body copy", "application-shell-copy", (html) => html.replace('<footer class="site-footer">', '<p>Project price: 100 PLN.</p><footer class="site-footer">')],
     ["fabricated footer copy", "application-shell-copy", (html) => html.replace("</footer>", "<p>Available now.</p></footer>")],
     ["changed search description", "application-metadata", (html) => html.replace(
-      '<meta name="description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.">',
+      '<meta name="description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.">',
       '<meta name="description" content="Applications delivered in two weeks.">'
     )],
     ["extra offer metadata", "application-metadata", (html) => html.replace("</head>", '<meta name="price" content="10000 PLN">\n</head>')]
@@ -2318,8 +2318,8 @@ test("Plan 2 Task 2 fix round 2 preserves case across exact page literals while 
     mutate: (html) => html
       .replace("<dt>Procurement</dt>", "<dt> \n Procurement\u200b \t</dt>")
       .replace(
-        'content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com."',
-        'content="  Aplikacje  operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.  "'
+        'content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark."',
+        'content="  Aplikacje  operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.  "'
       )
   });
   assert.deepEqual(semanticWhitespace.errors, []);
@@ -2468,12 +2468,12 @@ test("Plan 2 Task 2 fix round 3 compares metadata tokens raw and human fields se
         'content="  Aplikacje   operacyjne i produkty · Pawe&#322; Mamcarz  "'
       )
       .replace(
-        '<meta name="description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.">',
-        '<meta name="description" content="  Aplikacje  operacyjne projektowane wokół procesu, danych i pracy uz&#775;ytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.  ">'
+        '<meta name="description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.">',
+        '<meta name="description" content="  Aplikacje  operacyjne projektowane wokół procesu, danych i pracy uz&#775;ytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.  ">'
       )
       .replace(
-        '<meta property="og:description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.">',
-        '<meta property="og:description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy uz&#775;ytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.">'
+        '<meta property="og:description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.">',
+        '<meta property="og:description" content="Aplikacje operacyjne projektowane wokół procesu, danych i pracy uz&#775;ytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.">'
       )
   });
   assert.deepEqual(humanEquivalent.errors, []);
@@ -7392,8 +7392,8 @@ function plan3RealPresentationBody() {
 function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
-    const lastmod = ["/aplikacje-operacyjne/", "/en/aplikacje-operacyjne/", "/folwark/"].includes(entry.route) ? "2026-12-18"
-      : ["/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-21"
+    const lastmod = ["/folwark/"].includes(entry.route) ? "2026-12-18"
+      : ["/aplikacje-operacyjne/", "/en/aplikacje-operacyjne/", "/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-21"
       : ["/o-mnie/", "/en/o-mnie/"].includes(entry.route) ? "2026-12-17"
       : ["/", "/en/", "/prywatnosc/", "/en/prywatnosc/"].includes(entry.route) || entry.route.includes("/uslugi/") ? "2026-12-20"
       : ["/case-studies/", "/en/case-studies/"].includes(entry.route) ? "2026-11-23"

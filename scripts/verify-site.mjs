@@ -94,8 +94,8 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/en/uslugi/wdrozenie-sap-ariba/": "2026-12-20",
   "/uslugi/doradztwo-zamowienia-publiczne/": "2026-12-20",
   "/en/uslugi/doradztwo-zamowienia-publiczne/": "2026-12-20",
-  "/aplikacje-operacyjne/": "2026-12-18",
-  "/en/aplikacje-operacyjne/": "2026-12-18",
+  "/aplikacje-operacyjne/": "2026-12-21",
+  "/en/aplikacje-operacyjne/": "2026-12-21",
   "/folwark/": "2026-12-18",
   "/lotnictwo/": "2026-10-31",
   "/en/lotnictwo/": "2026-10-31",
@@ -155,8 +155,8 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Projects, knowledge and speaking",
   "- [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.",
   "- [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.",
-  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
-  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): interactive demo of save feedback, payment example and plugin installation instructions.",
+  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): version 2.3.0 plugin with project history, interactive demos and installation instructions.",
+  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): version 2.3.0 plugin with project history, interactive demos and installation instructions.",
   "- [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.",
@@ -4782,7 +4782,7 @@ const APPLICATION_PAGE_CONTRACT = {
     path: "aplikacje-operacyjne/index.html",
     title: "Aplikacje operacyjne",
     lead: "Buduję narzędzia wokół rzeczywistego procesu pracy. Zaczynam od decyzji, danych i odpowiedzialności użytkowników, a kończę na rozwiązaniu uruchomionym w codziennej operacji.",
-    description: "Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost i silence-tax.com.",
+    description: "Aplikacje operacyjne projektowane wokół procesu, danych i pracy użytkowników. Produkty: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com i Folwark.",
     url: "https://mamcarz.com/aplikacje-operacyjne/",
     contactHref: "mailto:pawel@mamcarz.com?subject=Aplikacja%20operacyjna",
     deliveryLabels: ["Discovery", "Model danych", "Workflow", "Uruchomienie"]
@@ -4791,7 +4791,7 @@ const APPLICATION_PAGE_CONTRACT = {
     path: "en/aplikacje-operacyjne/index.html",
     title: "Operational applications",
     lead: "I build tools around the way an operation actually works. The starting point is the decision, data and user responsibility; the endpoint is a solution used in day-to-day work.",
-    description: "Operational applications designed around process, data and day-to-day work. Products: czympojade.pl, Przypominamy.com, ProcuraCost and silence-tax.com.",
+    description: "Operational applications designed around process, data and day-to-day work. Products: czympojade.pl, Przypominamy.com, ProcuraCost, silence-tax.com and Folwark.",
     url: "https://mamcarz.com/en/aplikacje-operacyjne/",
     contactHref: "mailto:pawel@mamcarz.com?subject=Operational%20application",
     deliveryLabels: ["Discovery", "Data model", "Workflow", "Launch"]
@@ -5102,8 +5102,8 @@ const APPLICATION_SECTIONS = ["problem", "delivery", "evidence", "fit", "contact
 const APPLICATION_DELIVERY_STEPS = ["discovery", "data-model", "workflow", "launch"];
 const APPLICATION_SURFACES = ["aplikacje-operacyjne/index.html", "en/aplikacje-operacyjne/index.html"];
 const APPLICATION_DOCUMENT_MANIFEST = Object.freeze({
-  pl: Object.freeze({ elementCount: 210, digest: "49b1ae15391995bd10ccaed36a40817078db5746f0e2ab535e94c08262d268bd" }),
-  en: Object.freeze({ elementCount: 210, digest: "e0bc124ebf2e1fde76426269ced28c0750bbdf328331a4cf6844c7f1b040d274" })
+  pl: Object.freeze({ elementCount: 210, digest: "1a3c2e0fa0e2267ba5f9f1437b967034aac8cf6671ce52e26522f0daa6ab3461" }),
+  en: Object.freeze({ elementCount: 210, digest: "357d1ca1f19432f1f29f58d9af475fb95408f0cd7f29472d30a8365f0510155c" })
 });
 const APPLICATION_RESOURCE_LINK_MANIFEST = Object.freeze({
   pl: Object.freeze([
