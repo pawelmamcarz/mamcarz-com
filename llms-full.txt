@@ -88,7 +88,7 @@ Canonical pages, page descriptions and contact routes are listed in llms.txt.
 - [portfolio.folwark.type] Folwark: AI ERP for Polish firms. Data stays with you.
 - [portfolio.neuroscience_design] Neuroscience Design
 - [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.
-- [portfolio.neuroscience_design.scope] Version 2.4.1 includes 30 design heuristics and 23 playbooks. Reviewers can assess agent responses using 99 scenarios, including 28 new cases from practice. One asks whether the agent spots the risk of losing edits when someone adds an attachment.
+- [portfolio.neuroscience_design.scope] Version 2.5.0 includes 30 design heuristics and 24 playbooks. The new one covers landing pages and asks whether the offer is clear with the visuals removed. Reviewers can assess agent responses using 100 scenarios.
 - [portfolio.neuroscience_design.demo] This simulation runs in your browser. It sends no requests and saves no data on a server.
 
 ## Citation policy
