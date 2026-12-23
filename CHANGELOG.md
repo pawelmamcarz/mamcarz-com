@@ -4,6 +4,10 @@ Wersje mamcarz.com numerujemy jako **ROK.TYDZIEŃ.KOLEJNE-WYDANIE** (tydzień IS
 
 Konkretny build wskazujemy skrótem commita w runbooku albo tutaj, nie w HTML strony.
 
+## Wersja 2026.52.5 z dnia 23 grudnia 2026
+
+Strony Neuroscience Design PL i EN oraz indeksy llms opisują wydanie 2.5.0 z nowym przewodnikiem po stronach sprzedażowych. Do oceny odpowiedzi agenta służy teraz 100 scenariuszy.
+
 ## Wersja 2026.52.4 z dnia 21 grudnia 2026
 
 Na stronach Neuroscience Design PL i EN oraz w indeksach llms opisano wydanie 2.4.1. Do zestawu oceny odpowiedzi agenta dołączyło 28 scenariuszy z praktyki.
