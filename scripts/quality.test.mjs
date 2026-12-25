@@ -242,7 +242,7 @@ test('both profiles lead to the localised Neuroscience Design example and its pu
   }
 });
 
-test('Neuroscience Design 2.5.0 links each plugin to the matching installation instructions', async () => {
+test('Neuroscience Design 3.0.0 links each plugin to the matching installation instructions', async () => {
   const repository = 'https://github.com/pawelmamcarz/neuroscience-design';
   for (const [prefix, readme, label] of [
     ['', '/blob/main/README.pl.md', 'Otwórz w Claude Directory'],
@@ -250,7 +250,7 @@ test('Neuroscience Design 2.5.0 links each plugin to the matching installation i
   ]) {
     const page = await readFile(prefix + 'neuroscience-design/index.html', 'utf8');
     const hero = page.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
-    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 2\.5\.0</);
+    assert.match(hero, /data-fact-id="portfolio\.neuroscience_design\.version">(?:Wersja|Version) 3\.0\.0</);
     assert.ok(hero.includes('href="#plugins"'));
     const section = page.match(/<section\b[^>]*id="plugins"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
@@ -262,7 +262,36 @@ test('Neuroscience Design 2.5.0 links each plugin to the matching installation i
     }
     assert.ok(section.includes('data-fact-id="portfolio.neuroscience_design.grok_command">/neuroscience-design:audit</code>'));
     const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1];
-    for (const term of ['2.5.0', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
+    for (const term of ['3.0.0', 'Codex', 'Grok Build', 'Claude Code']) assert.ok(description.includes(term));
+  }
+});
+
+test('both project pages describe the Play the Bug gallery after the demos and link to it once', async () => {
+  const gallery = 'https://pawelmamcarz.github.io/neuroscience-design/';
+  const { facts } = JSON.parse(await readFile('content/site-facts.json', 'utf8'));
+  const fact = facts.find(item => item.id === 'portfolio.neuroscience_design.gallery');
+  assert.equal(fact.status, 'approved');
+  assert.deepEqual(fact.surfaces, ['neuroscience-design/index.html', 'en/neuroscience-design/index.html']);
+  const scope = facts.find(item => item.id === 'portfolio.neuroscience_design.scope');
+  for (const [lang, prefix, label] of [
+    ['pl', '', 'Otwórz galerię Play the Bug (EN)'],
+    ['en', 'en/', 'Open the Play the Bug gallery']
+  ]) {
+    const file = prefix + 'neuroscience-design/index.html';
+    const page = await readFile(file, 'utf8');
+    const section = page.match(/<section class="design-review" id="gallery" aria-labelledby="gallery-title">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, file);
+    assert.ok(page.indexOf('id="videos"') < page.indexOf(section) && page.indexOf(section) < page.indexOf('id="disclosure"'), file);
+    assert.equal(page.match(/ id="gallery-title"/g)?.length, 1, file);
+    assert.ok(section.includes(`data-fact-id="portfolio.neuroscience_design.gallery">${fact['display_' + lang]}</p>`), file);
+    assert.ok(section.includes(`<a class="text-link" href="${gallery}">${label}</a>`), file);
+    assert.equal(page.split(gallery).length, 2, file);
+    // Both sentences give the same count of defects and the scope names the command.
+    assert.ok(fact['display_' + lang].includes(lang === 'pl' ? 'siedem par' : 'seven pairs'), file);
+    assert.ok(scope['display_' + lang].includes(lang === 'pl' ? 'siedmiu wad' : 'seven playable defects'), file);
+    assert.ok(scope['display_' + lang].includes('npm run demo'), file);
+    // The runner is not on npm yet, so neither page may suggest an npx command.
+    assert.ok(!page.includes('npx'), file);
   }
 });
 

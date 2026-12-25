@@ -114,8 +114,8 @@ const SITEMAP_LASTMOD_BY_ROUTE = Object.freeze({
   "/en/prywatnosc/": "2026-12-20",
   "/o-mnie/": "2026-12-17",
   "/en/o-mnie/": "2026-12-17",
-  "/neuroscience-design/": "2026-12-23",
-  "/en/neuroscience-design/": "2026-12-23",
+  "/neuroscience-design/": "2026-12-25",
+  "/en/neuroscience-design/": "2026-12-25",
 });
 
 const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
@@ -155,8 +155,8 @@ const LLMS_NAVIGATION_STATIC_LINES = Object.freeze([
   "### Projects, knowledge and speaking",
   "- [Projekty (PL)](https://mamcarz.com/case-studies/): selected implementations and products with role, scope and solutions used.",
   "- [Projects (EN)](https://mamcarz.com/en/case-studies/): selected implementations and products with role, scope and solutions used.",
-  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): version 2.5.0 plugin with project history, interactive demos and installation instructions.",
-  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): version 2.5.0 plugin with project history, interactive demos and installation instructions.",
+  "- [Neuroscience Design (PL)](https://mamcarz.com/neuroscience-design/): version 3.0.0 plugin with project history, interactive demos and installation instructions.",
+  "- [Neuroscience Design (EN)](https://mamcarz.com/en/neuroscience-design/): version 3.0.0 plugin with project history, interactive demos and installation instructions.",
   "- [Wiedza (PL)](https://mamcarz.com/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Insights (EN)](https://mamcarz.com/en/wiedza/): catalogue of on-site materials on the procurement process and speaking.",
   "- [Wystąpienia (PL)](https://mamcarz.com/wystapienia/): speaking topics, formats, a recorded interview and a podcast.",
@@ -11018,7 +11018,7 @@ async function verifyDiscovery(factData, context) {
     const expectedLastmod = SITEMAP_LASTMOD_BY_ROUTE[entry.route];
     const validLastmod = lastmods.length === 1
       && /^\d{4}-\d{2}-\d{2}$/.test(lastmods[0])
-      && lastmods[0] <= "2026-12-23"
+      && lastmods[0] <= "2026-12-25"
       && lastmods[0] === expectedLastmod;
     if (!validLastmod) {
       error(context.errors, "discovery-sitemap-lastmod", "sitemap.xml", `${entry.route} requires the reviewed content-change date ${expectedLastmod}`);

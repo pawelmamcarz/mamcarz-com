@@ -7093,7 +7093,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
     "- [portfolio.folwark.type] Folwark: AI ERP for Polish firms. Data stays with you.",
     "- [portfolio.neuroscience_design] Neuroscience Design",
     "- [portfolio.neuroscience_design.type] I built a plugin for Codex, Grok Build and Claude Code. It helps check whether people can tell what happened after a click and what to do next.",
-    "- [portfolio.neuroscience_design.scope] Version 2.5.0 includes 30 design heuristics and 24 playbooks. The new one covers landing pages and asks whether the offer is clear with the visuals removed. Reviewers can assess agent responses using 100 scenarios.",
+    "- [portfolio.neuroscience_design.scope] Version 3.0.0 includes 30 design heuristics and 24 playbooks. It adds a gallery of seven playable defects and a browser check you can run from a clone with npm run demo, with no AI model and no API key. Reviewers can assess agent responses using 100 scenarios.",
     "- [portfolio.neuroscience_design.demo] This simulation runs in your browser. It sends no requests and saves no data on a server."
   ];
   for (const line of requiredLines) {
@@ -7101,7 +7101,7 @@ test("Plan 2 Task 10 freezes the registry-derived conservative llms-full index",
   }
   assert.equal(
     createHash("sha256").update(text).digest("hex"),
-    "0fa641066679edfa8696cdcfd0fa3ba7eb48b268f4d479b1bfafed3d5ffb91a5",
+    "d9bd34044474c0a0e7bcfacd8f7ef528bb32f199400a1077a15bc75e6056d6dc",
     "llms-full.txt must retain the exact approved fact index without regenerated biography"
   );
 });
@@ -7393,7 +7393,7 @@ function plan3Sitemap() {
   const blocks = plan3ExpectedPublicPages.map((entry) => {
     const links = plan3Hreflang(entry).replaceAll("<link", "<xhtml:link");
     const lastmod = ["/folwark/"].includes(entry.route) ? "2026-12-18"
-      : ["/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-23"
+      : ["/neuroscience-design/", "/en/neuroscience-design/"].includes(entry.route) ? "2026-12-25"
       : ["/aplikacje-operacyjne/", "/en/aplikacje-operacyjne/"].includes(entry.route) ? "2026-12-21"
       : ["/o-mnie/", "/en/o-mnie/"].includes(entry.route) ? "2026-12-17"
       : ["/", "/en/", "/prywatnosc/", "/en/prywatnosc/"].includes(entry.route) || entry.route.includes("/uslugi/") ? "2026-12-20"
